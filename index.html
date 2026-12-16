@@ -64,7 +64,7 @@ a{color:inherit}
 main{position:relative;z-index:1}
 section{padding:clamp(80px,12vw,180px) max(5vw,16px)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) var(--gap) minmax(0,1fr);gap:28px 0;max-width:1400px;margin:0 auto;align-items:start}
-.l{grid-column:1}.r{grid-column:3}.full{grid-column:1/-1}
+.l{grid-column:1}.r{grid-column:3}.full{grid-column:1/-1}@media(min-width:901px){#requisitos .row{grid-template-columns:minmax(0,1fr) 12vw minmax(0,1fr);max-width:1600px}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}
 .card+.card{margin-top:18px}
 .card.lead{border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(227,20,27,.14),rgba(36,42,50,.94) 55%)}
