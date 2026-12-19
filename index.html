@@ -170,7 +170,9 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
  #contacto .l,#contacto .r{background:var(--panel);border-radius:22px;padding:22px}
  #inicio .bottom{background:linear-gradient(to bottom,rgba(42,48,56,0),rgba(42,48,56,.94) 30%);margin-inline:-16px;padding:50px 16px 0}
  .line,.line.L,.line.R{left:16px;right:16px;top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:none;transform:none;text-align:left;font-size:clamp(20px,5.6vw,26px);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
- .first .para .st,.line.L .st,.line.R .st{margin-left:0;margin-right:0} .line.first{border:0;background:linear-gradient(to bottom,rgba(42,48,56,0),rgba(42,48,56,.9) 18%,rgba(42,48,56,.9) 78%,rgba(42,48,56,0));padding-bottom:40px}.steps-h{left:16px;right:16px;top:84px;transform:none;max-width:none}
+ .first .para .st,.line.L .st,.line.R .st{margin-left:0;margin-right:0}
+ .line.first{border:0;background:linear-gradient(to bottom,rgba(42,48,56,0),rgba(42,48,56,.9) 18%,rgba(42,48,56,.9) 78%,rgba(42,48,56,0));padding-bottom:40px}
+ .steps-h{left:16px;right:16px;top:84px;transform:none;max-width:none}
  .steps-h h2{font-size:34px;margin:0}
  .steps-h p{display:none}
  .stepsw{left:34px;right:16px;top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:auto;transform:none;gap:12px}
@@ -201,6 +203,59 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
  .prog{display:none}
  #tied{transition:none}
 }
+
+/* qué recibes con tu evaluación */
+#evaluacion .sec-h p{max-width:46ch}
+.ev-grid{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ev-grid li{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:600 15px/1.25 Archivo,Inter,sans-serif;min-height:52px}
+.ev-grid svg{width:22px;height:22px;flex:none;fill:none;stroke:#ff4148;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet{background:#f3f1ec;color:#1d2229;border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.sheet .tagline{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6a717c;margin:0 0 10px}
+.sh-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.sheet h3{font:800 21px/1.15 Archivo,sans-serif;margin:0}
+.sheet .who{font-size:14px;color:#4b525c;margin:6px 0 14px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13px;background:#fbe9c4;color:#6b4a00;padding:5px 11px;border-radius:999px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.dot.g{background:#2e9b5a}.dot.y{background:#e0a11b}.dot.n{background:#b9bec6}.dot.r{background:#d2353b}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpis div{background:#fff;border-radius:12px;padding:10px 12px;position:relative}
+.kpis .dot{position:absolute;top:12px;right:12px}
+.kpis small{display:block;font-size:12.5px;color:#5b626c;padding-right:14px}
+.kpis b{font:800 20px/1.2 Archivo,sans-serif}
+.opts{margin:10px 0 6px;padding:10px 14px 4px;background:#fff;border-radius:12px;border-left:4px solid var(--red)}
+.opts small{display:block;font-size:12.5px;color:#5b626c;margin-bottom:2px}
+.op{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eeeae3;font:600 15px/1.3 Archivo,Inter,sans-serif}
+.op:first-of-type{border-top:0}
+.op em{font:600 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.op .ok{color:#1f7a45}.op .adj{color:#8a5d00}.op .no{color:#a3262b}
+.op.op2{display:block}.opl{display:flex;align-items:center;justify-content:space-between;gap:10px}.opl em{font:800 15px Archivo,sans-serif}
+.bar{height:6px;background:#eeeae3;border-radius:99px;margin:6px 0 4px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}.bar .g{background:#2e9b5a}.bar .y{background:#e0a11b}.bar .r{background:#d2353b}
+.op .why{margin:0;font:400 12.5px/1.35 Inter,sans-serif;color:#5b626c}
+.sheet .subh{font-size:12.5px;color:#5b626c;margin:10px 0 0}
+@media(min-width:901px){#evaluacion .row{grid-template-columns:minmax(0,1fr) 8vw minmax(0,1fr);max-width:1500px}#evaluacion .r{position:sticky;top:90px}}
+.sheet .sd{border-bottom:1px solid #dcd8d0;padding:0}
+.sheet .sd summary{min-height:44px;padding:6px 0;font-size:15px;color:#1d2229}
+.sheet .sd summary::after{color:var(--red2)}
+.sr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e6e2da;font-size:14.5px}
+.sr em{font-style:normal;font-weight:600;text-align:right}
+.plan{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.plan li{background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4}
+.plan b{color:var(--red2);font:800 13px Archivo,sans-serif;margin-right:8px}
+.sheet .fine{font-size:12.5px;color:#6a717c;margin:12px 0 0}
+@media(max-width:480px){.sheet{padding:18px 16px 16px}.kpis{gap:6px}.kpis div{padding:9px 10px}.kpis b{font-size:17px}.ev-grid li{font-size:14px;padding:9px 10px;gap:8px}}
+#contacto{align-items:center}
+#contacto h2{margin-bottom:.35em}
+#contacto .l{max-width:440px}
+#contacto .info{gap:10px;font-size:17px}
+#contacto .info div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;overflow-wrap:anywhere}
+#contacto .btns{display:block;margin-top:10px}
+#contacto .btns .btn{display:flex;width:100%;border-radius:14px}
+#servicios .row{align-items:stretch}
+#servicios .l,#servicios .r{display:flex}
+#servicios .card{flex:1;width:100%;margin:0;min-height:250px}
+@media(min-width:901px){#servicios .row{grid-template-columns:minmax(0,1fr) 12vw minmax(0,1fr);max-width:1600px}}
+.ev-grid{grid-auto-rows:1fr}
+.ev-grid li{height:100%;min-height:56px}
 </style>
 </head>
 <body>
@@ -241,7 +296,7 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
 
 <header class="top">
  <a class="brand" href="#quienes"><svg viewBox="62 15 78 170" aria-hidden="true"><polygon points="101.7,61.7 134,79 137,91.7 126,94 105,80" fill="#b8111a"/><polygon points="78,17.5 99.5,17.5 108.7,32.5 99.7,48 89,51 78,48.3 68.7,32.5" fill="#e3141b"/><polygon points="78,53 89,56.5 89,182 63,148" fill="#c8121a"/><polygon points="89,56.5 100,53 115,148 89,182" fill="#e3141b"/></svg>Promotor Financiero</a>
- <nav><a href="#quienes">Quiénes somos</a><a href="#pasos">Cómo trabajamos</a><a href="#requisitos">Requisitos</a><a href="#preguntas">Preguntas</a></nav>
+ <nav><a href="#quienes">Quiénes somos</a><a href="#pasos">Cómo trabajamos</a><a href="#evaluacion">Tu evaluación</a><a href="#requisitos">Requisitos</a><a href="#preguntas">Preguntas</a></nav>
  <a class="btn outline js-cal" href="#agenda">Agendar</a>
 </header>
 
@@ -283,6 +338,55 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
   </div>
  </section>
 
+ <section id="evaluacion">
+  <div class="row">
+   <div class="l">
+    <div class="sec-h"><h2 class="split">Qué recibes con tu evaluación</h2>
+    <p class="mute">Un informe por escrito con tus números: dónde estás, qué te encaja y qué hacer si hoy no calificas. La evaluación tiene un costo, según tu perfil.</p></div>
+    <ul class="ev-grid"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0M12 16l4-5M3 20h18"/></svg><span>Historial de crédito (APC)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 14l2 2 3.5-4"/></svg><span>Requisitos que cumples</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><span>Aviso y declaraciones</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13.5h.01"/></svg><span>Movimientos bancarios</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Lo que suma puntos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span>Tus probabilidades</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Qué te falta</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Plan de 90 días</span></li></ul>
+    <div class="btns"><a class="btn js-cal" href="#agenda">Agendar mi evaluación</a></div>
+   </div>
+   <div class="r">
+    <div class="sheet" aria-label="Muestra del informe de evaluación">
+     <p class="tagline">Muestra del informe · datos de ejemplo</p>
+     <div class="sh-top"><h3>Negocio con aviso de operación</h3><span class="pill"><i class="dot y"></i>Listo con ajustes</span></div>
+     <p class="who">Persona natural · 3 años operando · busca capital de trabajo</p>
+     <div class="kpis">
+      <div><i class="dot g"></i><small>APC</small><b>640</b></div>
+      <div><i class="dot y"></i><small>Requisitos</small><b>4 de 5</b></div>
+      <div><i class="dot y"></i><small>Suman puntos</small><b>1 de 3</b></div>
+     </div>
+     <div class="opts"><small>Tus probabilidades de financiamiento</small>
+      <div class="op op2"><div class="opl"><span>Préstamo comercial</span><em class="ok">80%</em></div><div class="bar"><i class="g" style="width:80%"></i></div><p class="why">Cumples el APC y tienes aviso y declaraciones al día.</p></div>
+      <div class="op op2"><div class="opl"><span>Línea de crédito</span><em class="adj">60%</em></div><div class="bar"><i class="y" style="width:60%"></i></div><p class="why">Faltan 3 meses de movimientos bancarios para llegar a 6.</p></div>
+      <div class="op op2"><div class="opl"><span>Hipoteca con garantía</span><em class="adj">40%</em></div><div class="bar"><i class="y" style="width:40%"></i></div><p class="why">Pasas el APC de 600, pero falta una propiedad libre de gravamen.</p></div>
+      <div class="op op2"><div class="opl"><span>Crédito para independientes</span><em class="no">15%</em></div><div class="bar"><i class="r" style="width:15%"></i></div><p class="why">Pide APC de 700 y hoy tienes 640.</p></div>
+     </div>
+     <details class="sd"><summary>Ver tus requisitos</summary>
+      <div class="sr"><i class="dot g"></i><span>Aviso de operación, 2 años mínimo</span><em>3 años</em></div>
+      <div class="sr"><i class="dot g"></i><span>Declaraciones de renta de los 2 últimos años</span><em>Sí</em></div>
+      <div class="sr"><i class="dot y"></i><span>Movimientos bancarios de 6 meses</span><em>3 de 6</em></div>
+      <div class="sr"><i class="dot g"></i><span>Cédula o carnet de residencia</span><em>Sí</em></div>
+      <div class="sr"><i class="dot g"></i><span>Proyecto o plan para el dinero</span><em>Sí</em></div>
+      <div class="sr"><i class="dot n"></i><span>Propiedad libre de gravamen (para hipoteca)</span><em>No</em></div>
+      <p class="subh">Suman puntos, no son requisito:</p>
+      <div class="sr"><i class="dot g"></i><span>Oficina o local del negocio</span><em>Sí</em></div>
+      <div class="sr"><i class="dot n"></i><span>Página web</span><em>No</em></div>
+      <div class="sr"><i class="dot n"></i><span>Correo oficial del negocio</span><em>No</em></div>
+     </details>
+     <details class="sd"><summary>Ver el plan de 90 días</summary>
+      <ol class="plan">
+       <li><b>Mes 1</b>Pasar todas las ventas por la cuenta del negocio. En 3 meses completas los 6 de movimientos.</li>
+       <li><b>Mes 2</b>Abrir un correo oficial y una página web del negocio. Los bancos lo valoran.</li>
+       <li><b>Mes 3</b>Revisamos de nuevo tus porcentajes con los papeles al día.</li>
+      </ol>
+     </details>
+     <p class="fine">Porcentajes orientativos de ejemplo, no una promesa del banco. No es una aprobación: cada entidad decide con sus propios criterios.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
  <section id="por-que">
   <div class="row">
    <div class="full sec-h"><h2 class="split">Por qué elegirnos</h2></div>
@@ -304,30 +408,16 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
   </div>
  </section>
 
- <section id="agenda">
-  <div class="row">
-   <div class="l sec-h"><h2 class="split">Agenda una reunión</h2><p class="mute">Elige el día y la hora en nuestro calendario.</p></div>
-   <div class="r">
-    <div class="card cal">
-     <h3>Escoge tu día y hora</h3>
-     <p class="mute">Ves los espacios libres y confirmas tu reunión en un minuto.</p>
-     <a class="btn js-cal" href="#agenda" style="display:flex;width:100%;box-sizing:border-box">Abrir el calendario</a>
-     <p class="small js-calnote" style="margin:12px 0 0">Enlace del calendario pendiente.</p>
-    </div>
-   </div>
-  </div>
- </section>
-
  <section id="contacto">
   <div class="row">
    <div class="l">
     <h2 class="split">Contacto</h2>
-    <p class="mute">Escríbenos o visítanos.</p>
-    <div class="btns"><a class="btn wa js-wa" href="#contacto"><svg class="wai" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 4.5a11.5 11.5 0 0 0-9.9 17.4L4.6 27.4l5.7-1.5A11.5 11.5 0 1 0 16 4.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.2 10.5c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4.1 6.4 5.6 3.1 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.4-1.2c-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7z" fill="currentColor"/></svg>Escríbenos por WhatsApp</a></div>
-   </div>
-   <div class="r info">
-    <div><span>Correo</span><a href="mailto:info@promotorfinanciero.com">info@promotorfinanciero.com</a></div>
-    <div><span>Oficina</span>Panamá, Obarrio, Atrium Tower</div>
+    <div class="info">
+     <div><span>Correo</span><a href="mailto:info@promotorfinanciero.com">info@promotorfinanciero.com</a></div>
+     <div><span>Oficina</span>Panamá, Obarrio, Atrium Tower</div>
+    </div>
+    <div class="btns" id="agenda"><a class="btn js-cal" href="#contacto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Agendar reunión</a></div>
+    <p class="small" style="margin-top:12px;max-width:34ch;text-wrap:balance">Elige el día y la hora que prefieras.</p>
    </div>
   </div>
  </section>
@@ -477,7 +567,7 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
    [mid('por-que'),        P(100, 1, 1.5, 1)],       // media vuelta, mismo tamaño base
    [mid('requisitos'),     P(wide ? 140 : 120, 1.5, 2, 1)],   // la punta
    [mid('preguntas'),      P(108, 1, 2, 1)],
-   [mid('agenda'),         P(128, 2.4, 2, 1)],       // la costura del borde
+   [(mid('preguntas') + mid('contacto')) / 2, P(128, 2.4, 2, 1)],       // la costura del borde
    [Math.min(max, mid('contacto')), P(100, 1, 2, 1)]
   ];
   if (wide) k[16][1].cx += 14 / 2.4;                  // la costura queda un poco hacia el borde
