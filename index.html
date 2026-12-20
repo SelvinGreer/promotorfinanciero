@@ -524,10 +524,10 @@ html.pr-open,html.pr-open body{overflow:hidden}
      <div class="opts" aria-live="polite"><small>Tus probabilidades de financiamiento</small><div id="pr-res"></div></div>
      <div id="pr-falta"></div>
      <div class="pr-envio" id="pr-envio" hidden>
-      <p class="subh">Recibe tu informe completo</p>
+      <p class="subh">Envíanos tu informe</p>
       <p class="why">Con tus respuestas armamos un informe preliminar: requisitos, probabilidades, qué te falta, plan de 90 días y preguntas frecuentes.</p>
       <div class="pr-campos"><label>Nombre<input id="pr-nom" autocomplete="name" aria-describedby="pr-nom-e"><span class="pr-e" id="pr-nom-e"></span></label><label>WhatsApp<input id="pr-wa" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="pr-wa-e"><span class="pr-e" id="pr-wa-e"></span></label><label>Correo<input id="pr-mail" type="email" autocomplete="email" aria-describedby="pr-mail-e"><span class="pr-e" id="pr-mail-e"></span></label></div>
-      <div class="pr-cta"><button class="btn" type="button" id="pr-enviar">Enviar informe a mi correo</button><button class="btn ghost2" type="button" id="pr-pdf">Descargar informe</button></div>
+      <div class="pr-cta"><button class="btn" type="button" id="pr-enviar">Enviar mi informe</button><button class="btn ghost2" type="button" id="pr-pdf">Descargar informe</button></div>
       <p class="fine" id="pr-msg" aria-live="polite"></p>
      </div>
      <p class="why" id="pr-agnota" style="display:none"></p>
@@ -743,7 +743,8 @@ html.pr-open,html.pr-open body{overflow:hidden}
  const qz = document.getElementById('prueba');
  if (qz) {
   const out = document.getElementById('pr-res'), lst = document.getElementById('pr-falta'), cta = document.getElementById('pr-cta'), env = document.getElementById('pr-envio'), msg = document.getElementById('pr-msg'), rep = document.getElementById('pr-informe');
-  const DESTINO = 'selvingreer@gmail.com'; // a pedido de Selvin (20 dic): info@ no llega a su Gmail
+  // WEB3FORMS_V1: el informe se envía por Web3Forms (cuenta info@promotorfinanciero.com, plan gratis: sin PDF adjunto ni copia al cliente)
+  const WEB3_KEY = '19c770a4-c271-4a65-9af4-f0ba6aa8410f';
   const HIPOTECA_APC_600 = true; // true: la hipoteca pide APC de 600 o más; false: basta 570
   const DECL_CORTA = false; // true: sin las declaraciones de 2 años la prueba se detiene como con el aviso
   const PROD = [['com','Préstamo comercial'],['lin','Línea de crédito'],['tar','Tarjeta de crédito'],['hip','Hipoteca con garantía'],['ind','Crédito para independientes'],['int','Interino de construcción']];
@@ -1167,28 +1168,23 @@ html.pr-open,html.pr-open body{overflow:hidden}
     const el = document.getElementById(primero[0]);
     el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     el.focus({ preventScroll: true });
-    return aviso('Completa tus datos para enviarte el informe.');
+    return aviso('Completa tus datos para enviar tu informe.');
    }
    btnEnv.disabled = true; aviso('Preparando tu informe…');
    msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
-   const f = document.createElement('form');
-   f.method = 'POST'; f.action = 'https://formsubmit.co/' + DESTINO; f.enctype = 'multipart/form-data'; f.hidden = true;
-   const add = (n, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
-   add('_subject', 'Informe preliminar – ' + c.wa.replace(/[^\d+]/g, '') + ' – ' + c.nombre);
-   add('_template', 'table');
-   add('_autoresponse', 'Hola, ' + c.nombre + '. Gracias por hacer la prueba con Promotor Financiero. Abajo tienes la copia de tu informe preliminar. Es orientativo, no una aprobación del banco. Te escribiremos por WhatsApp para coordinar tu evaluación.');
-   add('_next', location.href.split('#')[0].split('?')[0] + '?informe=enviado#prueba');
-   add('Nombre', c.nombre); add('WhatsApp', c.wa); add('email', c.mail);
-   const tx = textos(a, res, c); Object.keys(tx).forEach(k => add(k, tx[k]));
+   // Web3Forms (plan gratis): llega al correo de la cuenta con todo el informe en texto; sin PDF adjunto ni copia al cliente
+   const fd = new FormData();
+   fd.append('access_key', WEB3_KEY);
+   fd.append('subject', 'Informe preliminar – ' + c.wa.replace(/[^\d+]/g, '') + ' – ' + c.nombre);
+   fd.append('from_name', 'Promotor Financiero · prueba en línea');
+   fd.append('Nombre', c.nombre); fd.append('WhatsApp', c.wa); fd.append('email', c.mail);
+   const tx = textos(a, res, c); Object.keys(tx).forEach(k => fd.append(k, tx[k]));
    try {
-    const blob = await hacerPdf(a, res, c);
-    const fi = document.createElement('input'); fi.type = 'file'; fi.name = 'attachment';
-    const dt = new DataTransfer(); dt.items.add(new File([blob], 'Informe preliminar - ' + c.nombre.replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g, '') + '.pdf', { type: 'application/pdf' }));
-    fi.files = dt.files; f.appendChild(fi);
-   } catch (e) { /* sin PDF adjunto: el informe completo va igual en el correo */ }
-   document.body.appendChild(f);
-   aviso('Enviando…');
-   f.submit();
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.success !== false) { aviso('Listo: recibimos tu informe y te escribiremos por WhatsApp. Guarda tu copia con Descargar informe.'); }
+    else { aviso('No se pudo enviar ahora. Intenta de nuevo en un momento o escríbenos por WhatsApp.'); btnEnv.disabled = false; }
+   } catch (e) { aviso('No se pudo enviar: revisa tu conexión e intenta de nuevo.'); btnEnv.disabled = false; }
   });
   // Enlace con datos del cliente: ?tel=50760000000&nombre=Juan#prueba rellena WhatsApp y nombre (se pueden editar)
   {
