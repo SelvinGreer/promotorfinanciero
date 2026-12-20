@@ -281,6 +281,24 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
 .pr-envio button[disabled]{opacity:.6;cursor:default}
 .pr-ok{background:#e3f3ea;color:#1d5b37;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
 #pr-informe{display:none}
+/* INFORME_ENLACE_V1: vista interna del informe completo, abierta desde el enlace del correo */
+#pr-interno{position:fixed;inset:0;z-index:1000;background:#e8e4dc;display:flex;flex-direction:column}
+#pr-interno[hidden]{display:none}
+#pr-interno .pi-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#1d2229;color:#fff}
+#pr-interno .pi-bar b{font:700 14px/1.2 Inter,sans-serif;margin-right:auto}
+#pr-interno .pi-bar button{border:0;border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;background:#fff;color:#1d2229}
+#pr-interno .pi-bar button.pi-pdf{background:#c8121a;color:#fff}
+#pr-interno .pi-bar button[disabled]{opacity:.6;cursor:default}
+#pr-interno .pi-msg{font-size:13px;color:#fff;flex-basis:100%}
+#pr-interno .pi-msg:empty{display:none}
+#pr-interno .pi-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 10px 40px}
+#pr-interno .pi-hoja{background:#fff;max-width:7.9in;margin:0 auto 14px;padding:.3in;box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#pr-interno .pf-rep{width:auto;max-width:7.3in}
+#pr-interno .pi-reco{border-left:4px solid #c8121a;background:#fbf8f2}
+#pr-interno .pi-reco h2{font:700 15px/1.3 Inter,sans-serif;color:#c8121a;margin:0 0 6px}
+#pr-interno .pi-reco p{margin:0 0 6px;font-size:14px;line-height:1.45;color:#1d2229}
+#pr-interno .pi-reco .sm{font-size:12.5px;color:#5b626c}
+@media(max-width:600px){#pr-interno .pi-hoja{padding:14px}#pr-interno .pf-rep table{font-size:8.5pt}}
 /* PRUEBA_VENTANA_V1: evaluación en ventana emergente, una pregunta a la vez */
 .pr-intro .who{margin-bottom:12px}
 .pr-pasos{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -499,6 +517,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
 </footer>
 
 <div id="pr-informe" aria-hidden="true"></div>
+<div id="pr-interno" role="dialog" aria-modal="true" aria-label="Informe completo, uso interno" hidden><div class="pi-bar"><b>Informe completo · uso interno</b><button type="button" class="pi-pdf" id="pi-pdf">Descargar informe</button><button type="button" id="pi-cerrar">Cerrar</button><span class="pi-msg" id="pi-msg" role="status"></span></div><div class="pi-body" id="pi-body"></div></div>
 <div class="pr-modal" id="pr-modal" hidden><!-- PRUEBA_VENTANA_V1 -->
  <div class="pr-fondo" data-cerrar></div>
  <div class="sheet pr-dlg" id="prueba" role="dialog" aria-modal="true" aria-labelledby="pr-titulo">
@@ -1141,10 +1160,10 @@ html.pr-open,html.pr-open body{overflow:hidden}
    addEventListener('afterprint', () => { document.title = t; }, { once: true });
    try { window.print(); } catch (e) { aviso('Tu navegador no abrió la vista de impresión. Prueba desde otro navegador.'); }
   };
-  btnPdf.addEventListener('click', async () => {
+  const bajarPdf = async (btn, decir) => {
    const a = read(), res = calc(a); if (!res) return;
-   const c = cliente(), txt = btnPdf.textContent;
-   btnPdf.disabled = true; btnPdf.textContent = 'Preparando PDF…';
+   const c = cliente(), txt = btn.textContent;
+   btn.disabled = true; btn.textContent = 'Preparando PDF…';
    try {
     const blob = await hacerPdf(a, res, c);
     const url = URL.createObjectURL(blob), l = document.createElement('a');
@@ -1152,10 +1171,11 @@ html.pr-open,html.pr-open body{overflow:hidden}
     l.href = url; l.download = 'Informe-preliminar' + (nom ? '-' + nom : '') + '.pdf';
     document.body.appendChild(l); l.click(); l.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    aviso('Listo: tu informe se descargó en PDF.');
+    decir('Listo: el informe se descargó en PDF.');
    } catch (e) { imprimir(a, res, c); }
-   btnPdf.disabled = false; btnPdf.textContent = txt;
-  });
+   btn.disabled = false; btn.textContent = txt;
+  };
+  btnPdf.addEventListener('click', () => bajarPdf(btnPdf, aviso));
 
   // Enviar: arma el PDF y lo manda por FormSubmit a Promotor Financiero, con copia al cliente
   const hacerPdf = async (a, res, c) => {
@@ -1193,6 +1213,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const tel = c.wa.replace(/[^\d+]/g, '');
    fd.append('from_name', 'Promotor Financiero · prueba en línea');
    fd.append('Nombre', c.nombre); fd.append('WhatsApp', c.wa); fd.append('email', c.mail);
+   try { fd.append('Ver informe completo', enlaceInforme(a, c)); } catch (e) {}
    if (agendo && yaEnviado) {
     // ya teníamos su informe: solo avisamos que agendó
     fd.append('subject', 'AGENDÓ reunión – ' + tel + ' – ' + c.nombre);
@@ -1242,6 +1263,59 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (tel) document.getElementById('pr-wa').value = tel;
    if (nom) document.getElementById('pr-nom').value = nom;
   }
+  // INFORME_ENLACE_V1: el correo a info@ trae un enlace que abre la web con las respuestas ya cargadas y el informe completo.
+  // Los datos van después del # (no llegan al servidor). El cliente nunca ve este enlace.
+  const CLAVES = ['busca','para','monto','aviso','apc','perfil','decl','mov','ing','ingp','ced','proy','prop','aval'];
+  const b64u = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const deB64u = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
+  const enlaceInforme = (a, c) => {
+   const o = { v: 1 };
+   CLAVES.forEach(k => { if (a[k]) o[k] = a[k]; });
+   if (a.extra && a.extra.length) o.x = a.extra.join('.');
+   if (a.para === 'otro' && a.paraTxt) o.pt = a.paraTxt.slice(0, 120);
+   if (c.nombre) o.n = c.nombre.slice(0, 80);
+   if (c.wa) o.w = c.wa.slice(0, 30);
+   if (c.mail) o.m = c.mail.slice(0, 100);
+   return 'https://promotorfinanciero.com/?interno=1#r=' + b64u(JSON.stringify(o));
+  };
+  const interno = document.getElementById('pr-interno'), piMsg = document.getElementById('pi-msg');
+  const cargarEnlace = () => {
+   const m = /^#r=([A-Za-z0-9_-]+)/.exec(location.hash);
+   if (!m) return false;
+   let o;
+   try { o = JSON.parse(deB64u(m[1])); } catch (e) { o = null; }
+   const cuerpo = document.getElementById('pi-body');
+   interno.hidden = false; document.documentElement.classList.add('pr-open');
+   btnPdf.hidden = false;
+   if (!o || typeof o !== 'object') { document.getElementById('pi-pdf').hidden = true; cuerpo.innerHTML = '<div class="pi-hoja pi-reco"><h2>No se pudo abrir este informe</h2><p>El enlace llegó incompleto. Copia el enlace entero del correo y vuelve a abrirlo.</p></div>'; return true; }
+   qz.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(i => { i.checked = false; });
+   CLAVES.forEach(k => { if (typeof o[k] !== 'string') return; const i = [...qz.querySelectorAll('input[type=radio][name="' + k + '"]')].find(x => x.value === o[k]); if (i) i.checked = true; });
+   String(o.x || '').split('.').forEach(v => { const i = [...qz.querySelectorAll('input[name=extra]')].find(x => x.value === v); if (i) i.checked = true; });
+   const otro = document.getElementById('pr-para-otro'); if (otro) otro.value = typeof o.pt === 'string' ? o.pt : '';
+   if (typeof o.n === 'string') document.getElementById('pr-nom').value = o.n;
+   if (typeof o.w === 'string') document.getElementById('pr-wa').value = o.w;
+   if (typeof o.m === 'string') document.getElementById('pr-mail').value = o.m;
+   const a = read(), res = calc(a);
+   draw();
+   if (!res) { document.getElementById('pi-pdf').hidden = true; cuerpo.innerHTML = '<div class="pi-hoja pi-reco"><h2>Este enlace no trae respuestas</h2><p>Abre el enlace entero del correo.</p></div>'; return true; }
+   const c = cliente();
+   document.title = 'Informe completo' + (c.nombre ? ' - ' + c.nombre : '') + ' - Promotor Financiero';
+   cuerpo.innerHTML = '<div class="pi-hoja pi-reco"><h2>Recomendaciones para mejorar (solo para el equipo)</h2>' + recos(a, res).map(t => '<p>' + esc(t) + '</p>').join('') + '<p class="sm">Esto no va en el informe del cliente. Descargar informe baja el PDF de 2 hojas.</p></div><div class="pi-hoja"><div class="pf-rep">' + informe(a, res, c) + '</div></div>';
+   cuerpo.scrollTop = 0;
+   document.getElementById('pi-cerrar').focus({ preventScroll: true });
+   return true;
+  };
+  const piPdf = document.getElementById('pi-pdf');
+  piPdf.addEventListener('click', () => bajarPdf(piPdf, t => { piMsg.textContent = t; }));
+  const cerrarInterno = () => {
+   if (interno.hidden) return;
+   interno.hidden = true; document.documentElement.classList.remove('pr-open');
+   history.replaceState(null, '', location.pathname + location.search);
+  };
+  document.getElementById('pi-cerrar').addEventListener('click', cerrarInterno);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !interno.hidden) cerrarInterno(); });
+  addEventListener('hashchange', () => { if (/^#r=/.test(location.hash)) cargarEnlace(); });
+  const porInforme = cargarEnlace();
   const enviado = /[?&]informe=enviado/.test(location.search);
   if (enviado) document.querySelector('#prueba-inicio .who').insertAdjacentHTML('afterend', '<p class="pr-ok">Listo: enviamos tu informe a tu correo. Si no lo ves, revisa la carpeta de spam.</p>');
   qz.addEventListener('change', draw);
@@ -1354,7 +1428,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const porEnlace = () => { if (location.hash === '#prueba') abrirV(); };
   addEventListener('hashchange', porEnlace);
   if (enviado) document.getElementById('prueba-inicio').scrollIntoView({ block: 'center' });
-  else porEnlace();
+  else if (!porInforme) porEnlace();
  }
 }
 </script>
