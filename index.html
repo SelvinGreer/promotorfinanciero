@@ -951,14 +951,28 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const cliente = () => ({ nombre: (document.getElementById('pr-nom').value || '').trim(), wa: (document.getElementById('pr-wa').value || '').trim(), mail: (document.getElementById('pr-mail').value || '').trim() });
   const aviso = t => { msg.textContent = t; };
 
-  // Descargar: abre la vista de impresión (Guardar como PDF), hoja legal
-  document.getElementById('pr-pdf').addEventListener('click', () => {
-   const a = read(), res = calc(a); if (!res) return;
-   const c = cliente();
+  // Descargar: baja directo el PDF del informe (hoja legal, mismo diseño); si no se puede, abre la vista de impresión
+  const btnPdf = document.getElementById('pr-pdf');
+  const imprimir = (a, res, c) => {
    rep.innerHTML = '<div class="pf-rep">' + informe(a, res, c) + '</div>';
    const t = document.title; document.title = 'Informe preliminar' + (c.nombre ? ' - ' + c.nombre : '') + ' - Promotor Financiero';
    addEventListener('afterprint', () => { document.title = t; }, { once: true });
    try { window.print(); } catch (e) { aviso('Tu navegador no abrió la vista de impresión. Prueba desde otro navegador.'); }
+  };
+  btnPdf.addEventListener('click', async () => {
+   const a = read(), res = calc(a); if (!res) return;
+   const c = cliente(), txt = btnPdf.textContent;
+   btnPdf.disabled = true; btnPdf.textContent = 'Preparando PDF…';
+   try {
+    const blob = await hacerPdf(informe(a, res, c));
+    const url = URL.createObjectURL(blob), l = document.createElement('a');
+    const nom = c.nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '-').replace(/^-+|-+$/g, '');
+    l.href = url; l.download = 'Informe-preliminar' + (nom ? '-' + nom : '') + '.pdf';
+    document.body.appendChild(l); l.click(); l.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    aviso('Listo: tu informe se descargó en PDF.');
+   } catch (e) { imprimir(a, res, c); }
+   btnPdf.disabled = false; btnPdf.textContent = txt;
   });
 
   // Enviar: arma el PDF y lo manda por FormSubmit a Promotor Financiero, con copia al cliente
