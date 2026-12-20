@@ -906,6 +906,149 @@ html.pr-open,html.pr-open body{overflow:hidden}
    h += '<div class="pf-foot"><span>promotorfinanciero.com · Panamá, Obarrio, Atrium Tower</span><span>Informe preliminar</span></div>';
    return h;
   };
+  // INFORME_PDF_V2: el PDF se dibuja directo con jsPDF (texto real, 2 hojas legales), sin captura de pantalla
+  const JSPDF_URL = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+  const AUTOTABLE_URL = 'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js';
+  const cargarJs = src => new Promise((ok, no) => {
+   const s = document.createElement('script'); s.src = src; s.onload = () => ok(); s.onerror = () => no(new Error('no cargó ' + src));
+   document.head.appendChild(s); setTimeout(() => no(new Error('tardó ' + src)), 15000);
+  });
+  const cargarJsPdf = async () => {
+   if (!(window.jspdf && window.jspdf.jsPDF)) await cargarJs(JSPDF_URL);
+   if (!window.jspdf.jsPDF.API.autoTable) await cargarJs(AUTOTABLE_URL);
+  };
+  const informeDoc = (a, res, c) => {
+   const { jsPDF } = window.jspdf;
+   const doc = new jsPDF({ unit: 'pt', format: 'legal', orientation: 'portrait' });
+   const W = 612, H = 1008, M = 34, CW = W - M * 2, BOT = H - 40;
+   const K = { ink: [29, 34, 41], mut: [91, 98, 108], red: [200, 18, 26], z: [243, 241, 236], ln: [201, 204, 209], g: [46, 155, 90], y: [224, 161, 27], r: [200, 18, 26], bar: [232, 228, 220] };
+   const R = resumenDe(a, res), nat = a.perfil !== 'soc', fecha = fechaHoy();
+   const nom = c.nombre || 'Sin nombre';
+   const req = [['aviso','Aviso de operación (o idoneidad profesional), 2 años mínimo'],['ced','Cédula panameña o carnet de residencia vigente'],['decl','Declaraciones de renta de los 2 últimos años'],['mov','Movimientos bancarios de 6 meses'],['proy','Proyecto o plan para el dinero']];
+   const nReq = req.filter(([k]) => a[k] === 'si' || (k === 'aviso' && a[k] === 'ido')).length;
+   const SP = [['ofi','Oficina o local del negocio'],['mail','Correo oficial del negocio'],['tel','Teléfono del negocio'],['web','Página web del negocio']];
+   const nSp = SP.filter(([k]) => a.extra.includes(k)).length;
+   const lb = (k, v) => { const x = (LB[k] || {})[v]; return x ? { t: x[1], d: x[0] } : { t: 'Sin respuesta' }; };
+   let y = M;
+   const color = (k, f) => (f ? doc.setFillColor : doc.setTextColor).apply(doc, K[k]);
+   const salto = need => { if (y + need > BOT) { doc.addPage(); y = M; } };
+   // texto con partes en negrita y enlaces, que se acomoda en varias líneas
+   const rico = (partes, size, opt) => {
+    opt = opt || {}; const lh = size * 1.32, x0 = M, max = CW;
+    doc.setFontSize(size);
+    const pal = [];
+    partes.forEach(p => { let primera = true; String(p.t).split(/(\s+)/).forEach(w => { if (w) { pal.push({ w, b: p.b, i: p.i, url: p.url, dot: primera ? p.dot : null }); primera = false; } }); });
+    let x = x0, lineas = [[]], ancho = 0;
+    const medir = p => { doc.setFont('helvetica', p.b ? 'bold' : p.i ? 'italic' : 'normal'); return doc.getTextWidth(p.w) + (p.dot ? 9 : 0); };
+    pal.forEach(p => { const w = medir(p); if (ancho + w > max && /\S/.test(p.w) && ancho > 0) { lineas.push([]); ancho = 0; } if (!(ancho === 0 && !/\S/.test(p.w))) { lineas[lineas.length - 1].push(p); ancho += w; } });
+    salto(lineas.length * lh + 2);
+    lineas.forEach(ln => {
+     x = x0; y += lh * 0.78;
+     ln.forEach(p => {
+      if (p.dot) { color(p.dot, true); doc.circle(x + 3.2, y - size * 0.32, 2.9, 'F'); x += 9; }
+      doc.setFont('helvetica', p.b ? 'bold' : p.i ? 'italic' : 'normal'); color(opt.c || 'ink');
+      doc.text(p.w, x, y);
+      const w = doc.getTextWidth(p.w);
+      if (p.url && /\S/.test(p.w)) doc.link(x, y - size, w, size * 1.2, { url: p.url });
+      x += w;
+     });
+     y += lh * 0.22;
+    });
+    y += opt.after == null ? 3 : opt.after;
+   };
+   const h2 = (t, need) => { salto(need || 60); y += 9; doc.setFont('helvetica', 'bold'); doc.setFontSize(11); color('red'); doc.text(t, M, y + 9); y += 15; };
+   const tabla = (head, body, cols, extra) => {
+    doc.autoTable(Object.assign({
+     startY: y, head: [head], body, margin: { left: M, right: M, top: M, bottom: H - BOT }, theme: 'grid',
+     styles: { font: 'helvetica', fontSize: 8.3, cellPadding: { top: 2.6, bottom: 2.6, left: 5, right: 5 }, textColor: K.ink, lineColor: K.ln, lineWidth: 0.5, valign: 'middle', overflow: 'linebreak' },
+     headStyles: { fillColor: K.ink, textColor: [255, 255, 255], fontStyle: 'bold' },
+     alternateRowStyles: { fillColor: K.z },
+     columnStyles: cols || {}, rowPageBreak: 'avoid',
+     didParseCell: d => { const v = d.cell.raw; if (v && typeof v === 'object' && !Array.isArray(v) && 'd' in v && v.d) d.cell.styles.cellPadding = { top: 2.6, bottom: 2.6, left: 15, right: 5 }; if (v && typeof v === 'object' && v.b) d.cell.styles.fontStyle = 'bold'; },
+     didDrawCell: d => { if (d.section !== 'body') return; const v = d.cell.raw; if (v && typeof v === 'object' && v.d) { color(v.d, true); doc.circle(d.cell.x + 8.5, d.cell.y + d.cell.height / 2, 2.9, 'F'); } if (v && typeof v === 'object' && v.bar != null) { const bw = d.cell.width - 12, bx = d.cell.x + 6, by = d.cell.y + d.cell.height / 2 - 2.5; color('bar', true); doc.roundedRect(bx, by, bw, 5, 2.5, 2.5, 'F'); if (v.bar > 0) { color(v.bc, true); doc.roundedRect(bx, by, Math.max(5, bw * v.bar / 100), 5, 2.5, 2.5, 'F'); } } }
+    }, extra || {}));
+    y = doc.lastAutoTable.finalY + 2;
+   };
+   const cel = v => (v && typeof v === 'object') ? Object.assign({ content: v.t }, v) : v;
+   // cabecera
+   color('red', true); doc.rect(M, y, CW, 17, 'F');
+   doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(255, 255, 255); doc.text('INFORME PRELIMINAR', W - M - 8, y + 11.5, { align: 'right' });
+   y += 30;
+   doc.setFontSize(8.5); color('ink'); doc.text('PROMOTOR FINANCIERO', M, y);
+   doc.setFont('helvetica', 'normal'); doc.setFontSize(8); color('mut'); doc.text('Informe preliminar · ' + fecha, W - M, y, { align: 'right' });
+   y += 22; doc.setFont('helvetica', 'bold'); doc.setFontSize(19); color('ink'); doc.text('Informe preliminar', M, y); y += 4;
+   rico([{ t: 'Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.' }], 8, { c: 'mut' });
+   const enc = [['Cliente', nom]];
+   if (c.wa) enc.push(['WhatsApp', c.wa]);
+   if (c.mail) enc.push(['Correo', c.mail]);
+   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', paraDe(a)]);
+   enc.push(['Tipo', a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural con aviso de operación' : 'Sin respuesta'], ['Fecha', fecha], ['Preparado por', 'Promotor Financiero']);
+   h2('Encabezado'); tabla(['Campo', 'Dato'], enc, { 0: { cellWidth: CW * 0.32 } });
+   // 1. resumen
+   let txt;
+   if (res.stop) txt = res.stop.replace('Hoy no aplica: p', 'P') + ' Cuando lo tengas, vuelve a hacer la prueba y te decimos con qué producto avanzar.';
+   else {
+    const f1 = res.falta.find(x => x.t.indexOf('Suma puntos') !== 0);
+    txt = (c.nombre ? c.nombre + ', c' : 'C') + 'umples ' + nReq + ' de 5 requisitos. Tu mejor probabilidad hoy es ' + R.best[1].toLowerCase() + ', con ' + R.best[2] + '%.' + (f1 ? ' Lo primero que te falta: ' + (/^[A-ZÁÉÍÓÚ]{2}/.test(f1.t) ? f1.t : f1.t.charAt(0).toLowerCase() + f1.t.slice(1)) + '.' : ' No te falta nada de lo que preguntamos.');
+   }
+   if (!res.stop && a.busca && a.busca !== 'otro') txt += res.r[a.busca] === null ? ' Lo que buscas, ' + BUSCA[a.busca].toLowerCase() + ', no aplica a sociedades.' : ' Para lo que buscas, ' + BUSCA[a.busca].toLowerCase() + ', tienes ' + res.r[a.busca] + '%.';
+   h2('1. Resumen');
+   rico([{ t: 'Resultado: ', b: true }, { t: R.t, b: true, dot: R.c }], 9.5, { after: 1 });
+   rico([{ t: txt }], 8.5);
+   const apcD = (LB.apc[a.apc] || ['y'])[0];
+   tabla(['APC', 'Requisitos', 'Suman puntos'], [[cel({ t: stTxt('apc', a.apc), d: apcD }), cel({ t: nReq + ' de 5', d: nReq === 5 ? 'g' : nReq >= 3 ? 'y' : 'r' }), cel({ t: nSp + ' de 4', d: nSp >= 3 ? 'g' : nSp ? 'y' : 'r' })]], { 0: { cellWidth: CW / 3 }, 1: { cellWidth: CW / 3 } });
+   // 2. APC
+   const pasa = min => a.apc === 'ns' ? { t: 'Por confirmar', d: 'y' } : ({ a: 0, b: 570, c: 600, d: 700 }[a.apc] || 0) >= min ? { t: 'Lo pasas', d: 'g' } : { t: 'Aún no llegas', d: 'r' };
+   h2('2. Tu historial de crédito (APC)');
+   tabla(['Punto', 'Resultado'], [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', cel(pasa(570))], ['Hipoteca con garantía: 600 o más', cel(pasa(600))], ['Crédito para independientes: 700', nat ? cel(pasa(700)) : 'No aplica a sociedades']], { 0: { cellWidth: CW * 0.5 } });
+   // 3. requisitos
+   h2('3. Requisitos');
+   tabla(['Requisito', 'Tu estado'], req.map(([k, n]) => [n, cel(lb(k, a[k]))]).concat([['Propiedad libre de gravamen (sobre todo para hipoteca)', cel(lb('prop', a.prop))]]), { 0: { cellWidth: CW * 0.6 } });
+   // 4. suma puntos
+   h2('4. Lo que suma puntos');
+   rico([{ t: 'No son requisito, pero los bancos lo valoran. La oficina es la que más suma.' }], 8, { c: 'mut', after: 1 });
+   tabla(['Punto', 'Tu estado'], SP.map(([k, n]) => [n, a.extra.includes(k) ? cel({ t: 'Sí', d: 'g' }) : 'No']), { 0: { cellWidth: CW * 0.6 } });
+   // 5. probabilidades
+   h2('5. Tus probabilidades de financiamiento');
+   rico([{ t: 'Qué tan cerca estás de cada producto, según los requisitos que cumples hoy.' }], 8.5, { after: 1 });
+   const prow = PROD.map(([k, n]) => {
+    const nombre = k === a.busca ? cel({ t: n + '\nLo que buscas', b: true }) : n;
+    if (res.stop) return [nombre, cel({ t: '0%', b: true }), cel({ t: '', bar: 0 }), 'Hoy no aplica.'];
+    const v = res.r[k];
+    if (v === null) return [nombre, '—', '', porque(k, a)];
+    return [nombre, cel({ t: v + '%', b: true }), cel({ t: '', bar: v, bc: tone(v)[0] }), porque(k, a)];
+   });
+   tabla(['Producto', 'Probab.', '', 'Qué falta o por qué'], prow, { 0: { cellWidth: CW * 0.25 }, 1: { cellWidth: CW * 0.1, halign: 'center' }, 2: { cellWidth: CW * 0.17 } });
+   rico([{ t: 'Los porcentajes son orientativos, no una promesa del banco. Cada entidad decide con sus propios criterios.', i: true }], 8, { c: 'mut', after: 1 });
+   rico([{ t: 'Ruta recomendada: ', b: true }, { t: res.stop ? 'primero resolver lo que hoy impide iniciar; después revisamos tus porcentajes.' : 'banca. Empezamos por ' + R.best[1].toLowerCase() + ' y en 90 días revisamos los demás productos.' }], 8.5);
+   // 6. qué te falta
+   const fl = res.stop ? [['1', res.stop.replace('Hoy no aplica: p', 'P')]] : res.falta.map((x, i) => [String(i + 1), x.t]);
+   h2('6. Qué te falta', 50 + Math.max(1, fl.length) * 15);
+   if (fl.length) tabla(['#', 'Qué arreglar'], fl, { 0: { cellWidth: 24, halign: 'center' } }); else rico([{ t: 'No te falta nada de lo que preguntamos. El siguiente paso es tu evaluación.' }], 8.5);
+   // 7. plan
+   h2('7. Tu plan de 90 días', 110);
+   tabla(['Mes', 'Qué hacer', 'Qué mejora'], planDe(a, res), { 0: { cellWidth: 46 }, 2: { cellWidth: CW * 0.32 } });
+   // 8. preguntas frecuentes
+   h2('8. Preguntas frecuentes');
+   FAQS.forEach(q => { rico([{ t: q[0], b: true }], 8.3, { after: 0 }); rico([{ t: q[1] }], 8.1, { after: 3 }); });
+   // 9. siguiente paso
+   h2('9. Siguiente paso con Promotor Financiero');
+   const sig = puedeAgendar(a, res)
+    ? [{ t: 'Ya puedes agendar tu reunión con Promotor Financiero en ' }, { t: 'calendly.com/promotorfinanciero/30min', b: true, url: CAL_URL }, { t: '. Ahí revisamos tus documentos, confirmamos tu APC y te decimos con qué banco y producto ir. La evaluación tiene un costo, según tu perfil.' }]
+    : [{ t: 'Primero completa lo que te falta (punto 6). Cuando llegues a ' + AGENDA_MIN + '% en lo que buscas, podrás agendar tu reunión.' }];
+   rico(sig.concat([{ t: ' Escríbenos a info@promotorfinanciero.com o por WhatsApp al +507 6881-2937.' }]), 8.5);
+   h2('Aviso');
+   rico([{ t: 'Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
+   // pie en cada hoja
+   const n = doc.getNumberOfPages();
+   for (let i = 1; i <= n; i++) {
+    doc.setPage(i); doc.setDrawColor.apply(doc, K.ln); doc.setLineWidth(0.5); doc.line(M, H - 30, W - M, H - 30);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); color('mut');
+    doc.text('promotorfinanciero.com · Panamá, Obarrio, Atrium Tower', M, H - 19);
+    doc.text('Informe preliminar · Hoja ' + i + ' de ' + n, W - M, H - 19, { align: 'right' });
+   }
+   return doc;
+  };
   // Lo mismo en texto, para el correo
   const textos = (a, res) => {
    const R = resumenDe(a, res);
@@ -964,7 +1107,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const c = cliente(), txt = btnPdf.textContent;
    btnPdf.disabled = true; btnPdf.textContent = 'Preparando PDF…';
    try {
-    const blob = await hacerPdf(informe(a, res, c));
+    const blob = await hacerPdf(a, res, c);
     const url = URL.createObjectURL(blob), l = document.createElement('a');
     const nom = c.nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '-').replace(/^-+|-+$/g, '');
     l.href = url; l.download = 'Informe-preliminar' + (nom ? '-' + nom : '') + '.pdf';
@@ -976,35 +1119,9 @@ html.pr-open,html.pr-open body{overflow:hidden}
   });
 
   // Enviar: arma el PDF y lo manda por FormSubmit a Promotor Financiero, con copia al cliente
-  const cargarPdfLib = () => new Promise((ok, no) => {
-   if (window.html2pdf) return ok();
-   const s = document.createElement('script');
-   s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-   s.onload = () => ok(); s.onerror = () => no();
-   document.head.appendChild(s); setTimeout(no, 10000);
-  });
-  // PDF_VISIBLE_V1: el PDF se arma desde una copia visible del informe, arriba de la página y con la página en 0,
-  // porque con la página bajada (la ventana abierta) html2canvas captaba un área vacía y salían hojas en blanco
-  const hacerPdf = async html => {
-   await cargarPdfLib();
-   if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
-   const caja = document.createElement('div');
-   caja.style.cssText = 'position:absolute;left:0;top:0;width:7.3in;background:#fff;z-index:-1;pointer-events:none';
-   caja.innerHTML = '<div class="pf-rep">' + html + '</div>';
-   document.body.appendChild(caja);
-   const x = window.scrollX, y = window.scrollY;
-   window.scrollTo(0, 0);
-   try {
-    return await window.html2pdf().set({
-     margin: [0.45, 0.5, 0.5, 0.5], image: { type: 'jpeg', quality: 0.92 },
-     html2canvas: { scale: 2, scrollX: 0, scrollY: 0, windowWidth: 1000, backgroundColor: '#ffffff', useCORS: true },
-     jsPDF: { unit: 'in', format: 'legal', orientation: 'portrait' },
-     pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', 'h2', 'dt'] }
-    }).from(caja.firstChild).outputPdf('blob');
-   } finally {
-    caja.remove();
-    window.scrollTo(x, y);
-   }
+  const hacerPdf = async (a, res, c) => {
+   await cargarJsPdf();
+   return informeDoc(a, res, c).output('blob');
   };
   const btnEnv = document.getElementById('pr-enviar');
   const marcar = (id, t) => {
@@ -1042,7 +1159,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    add('Nombre', c.nombre); add('WhatsApp', c.wa); add('email', c.mail);
    const tx = textos(a, res, c); Object.keys(tx).forEach(k => add(k, tx[k]));
    try {
-    const blob = await hacerPdf(informe(a, res, c));
+    const blob = await hacerPdf(a, res, c);
     const fi = document.createElement('input'); fi.type = 'file'; fi.name = 'attachment';
     const dt = new DataTransfer(); dt.items.add(new File([blob], 'Informe preliminar - ' + c.nombre.replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g, '') + '.pdf', { type: 'application/pdf' }));
     fi.files = dt.files; f.appendChild(fi);
