@@ -505,20 +505,21 @@ html.pr-open,html.pr-open body{overflow:hidden}
   <div class="pr-prog"><span id="pr-paso" aria-live="polite">Pregunta 1 de 11</span><div class="pr-barra"><i id="pr-barra"></i></div></div>
   <div class="pr-body" id="pr-body" tabindex="-1">
      <form class="prueba" onsubmit="return false">
-      <fieldset><legend>1. ¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Préstamo con garantía de tu propiedad</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="int">Interino de construcción</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
-      <fieldset><legend>2. ¿Para qué es el financiamiento?</legend><div class="chips"><label class="ch"><input type="radio" name="para" value="capital">Capital de trabajo</label><label class="ch"><input type="radio" name="para" value="equipo">Equipo o inventario</label><label class="ch"><input type="radio" name="para" value="expandir">Expandir o remodelar</label><label class="ch"><input type="radio" name="para" value="propiedad">Comprar una propiedad</label><label class="ch"><input type="radio" name="para" value="deudas">Consolidar deudas</label><label class="ch"><input type="radio" name="para" value="otro">Otro</label></div><input class="pr-txt" id="pr-para-otro" maxlength="120" placeholder="Cuéntanos en pocas palabras (opcional)" aria-label="Para qué es el financiamiento, en pocas palabras"></fieldset>
-      <fieldset><legend>3. ¿Cuánto necesitas, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="monto" value="a">Menos de $10,000</label><label class="ch"><input type="radio" name="monto" value="b">$10,000 a $25,000</label><label class="ch"><input type="radio" name="monto" value="c">$25,000 a $50,000</label><label class="ch"><input type="radio" name="monto" value="d">$50,000 a $100,000</label><label class="ch"><input type="radio" name="monto" value="e">$100,000 a $250,000</label><label class="ch"><input type="radio" name="monto" value="f">Más de $250,000</label><label class="ch"><input type="radio" name="monto" value="ns">Aún no lo sé</label></div></fieldset>
-      <fieldset><legend>4. ¿Tienes aviso de operación con 2 años o más? Si tu profesión no lleva aviso, cuenta tu idoneidad profesional.</legend><div class="chips"><label class="ch"><input type="radio" name="aviso" value="si">Sí, aviso de 2 años o más</label><label class="ch"><input type="radio" name="aviso" value="ido">Sí, idoneidad vigente con 2 años o más de ejercicio</label><label class="ch"><input type="radio" name="aviso" value="menos">Menos de 2 años</label><label class="ch"><input type="radio" name="aviso" value="no">No tengo</label></div></fieldset>
-      <fieldset><legend>5. ¿Cuál es tu score de la APC?</legend><div class="chips"><label class="ch"><input type="radio" name="apc" value="a">Menos de 570</label><label class="ch"><input type="radio" name="apc" value="b">570 a 599</label><label class="ch"><input type="radio" name="apc" value="c">600 a 699</label><label class="ch"><input type="radio" name="apc" value="d">700 o más</label><label class="ch"><input type="radio" name="apc" value="ns">No lo sé</label></div></fieldset>
-      <fieldset><legend>6. ¿Cómo operas?</legend><div class="chips"><label class="ch"><input type="radio" name="perfil" value="nat">Persona natural</label><label class="ch"><input type="radio" name="perfil" value="soc">Sociedad anónima</label></div></fieldset>
-      <fieldset><legend>7. ¿Tienes las declaraciones de renta de los 2 últimos años?</legend><div class="chips"><label class="ch"><input type="radio" name="decl" value="si">Sí</label><label class="ch"><input type="radio" name="decl" value="una">Solo una</label><label class="ch"><input type="radio" name="decl" value="no">No</label></div></fieldset>
-      <fieldset><legend>8. ¿Tienes 6 meses de movimientos en la cuenta del negocio?</legend><div class="chips"><label class="ch"><input type="radio" name="mov" value="si">Sí</label><label class="ch"><input type="radio" name="mov" value="parcial">Menos de 6 meses</label><label class="ch"><input type="radio" name="mov" value="no">No</label></div></fieldset>
-      <fieldset><legend>9. ¿Cuánto genera tu negocio al mes, en promedio?</legend><div class="chips"><label class="ch"><input type="radio" name="ing" value="a">Menos de $2,000</label><label class="ch"><input type="radio" name="ing" value="b">$2,000 a $5,000</label><label class="ch"><input type="radio" name="ing" value="c">$5,000 a $10,000</label><label class="ch"><input type="radio" name="ing" value="d">$10,000 a $25,000</label><label class="ch"><input type="radio" name="ing" value="e">Más de $25,000</label><label class="ch"><input type="radio" name="ing" value="nd">Prefiero no decirlo</label></div></fieldset>
-      <fieldset><legend>10. ¿Y cuánto ganas tú al mes? Tus ingresos personales, en promedio.</legend><div class="chips"><label class="ch"><input type="radio" name="ingp" value="a">Menos de $1,000</label><label class="ch"><input type="radio" name="ingp" value="b">$1,000 a $2,500</label><label class="ch"><input type="radio" name="ingp" value="c">$2,500 a $5,000</label><label class="ch"><input type="radio" name="ingp" value="d">$5,000 a $10,000</label><label class="ch"><input type="radio" name="ingp" value="e">Más de $10,000</label><label class="ch"><input type="radio" name="ingp" value="nd">Prefiero no decirlo</label></div></fieldset>
-      <fieldset><legend>11. ¿Tienes cédula panameña, o carnet de residencia vigente si eres extranjero?</legend><div class="chips"><label class="ch"><input type="radio" name="ced" value="si">Sí</label><label class="ch"><input type="radio" name="ced" value="no">No</label></div></fieldset>
-      <fieldset><legend>12. ¿Tienes un proyecto o plan claro para el dinero?</legend><div class="chips"><label class="ch"><input type="radio" name="proy" value="si">Sí</label><label class="ch"><input type="radio" name="proy" value="no">No</label></div></fieldset>
-      <fieldset><legend>13. ¿Tienes una propiedad para dar en garantía?</legend><div class="chips"><label class="ch"><input type="radio" name="prop" value="si">Sí, libre de gravamen</label><label class="ch"><input type="radio" name="prop" value="hip">Sí, pero está hipotecada</label><label class="ch"><input type="radio" name="prop" value="no">No tengo</label></div></fieldset>
-      <fieldset><legend>14. Suman puntos: ¿qué tiene tu negocio? Marca todo lo que aplique.</legend><div class="chips"><label class="ch"><input type="checkbox" name="extra" value="ofi">Oficina o local</label><label class="ch"><input type="checkbox" name="extra" value="mail">Correo oficial</label><label class="ch"><input type="checkbox" name="extra" value="tel">Teléfono del negocio</label><label class="ch"><input type="checkbox" name="extra" value="web">Página web</label></div></fieldset>
+      <fieldset><legend>¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Préstamo con garantía de tu propiedad</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="int">Interino de construcción</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
+      <fieldset><legend>¿Para qué es el financiamiento?</legend><div class="chips"><label class="ch"><input type="radio" name="para" value="capital">Capital de trabajo</label><label class="ch"><input type="radio" name="para" value="equipo">Equipo o inventario</label><label class="ch"><input type="radio" name="para" value="expandir">Expandir o remodelar</label><label class="ch"><input type="radio" name="para" value="propiedad">Comprar una propiedad</label><label class="ch"><input type="radio" name="para" value="deudas">Consolidar deudas</label><label class="ch"><input type="radio" name="para" value="otro">Otro</label></div><input class="pr-txt" id="pr-para-otro" maxlength="120" placeholder="Cuéntanos en pocas palabras (opcional)" aria-label="Para qué es el financiamiento, en pocas palabras"></fieldset>
+      <fieldset><legend>¿Cuánto necesitas, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="monto" value="a">Menos de $10,000</label><label class="ch"><input type="radio" name="monto" value="b">$10,000 a $25,000</label><label class="ch"><input type="radio" name="monto" value="c">$25,000 a $50,000</label><label class="ch"><input type="radio" name="monto" value="d">$50,000 a $100,000</label><label class="ch"><input type="radio" name="monto" value="e">$100,000 a $250,000</label><label class="ch"><input type="radio" name="monto" value="f">Más de $250,000</label><label class="ch"><input type="radio" name="monto" value="ns">Aún no lo sé</label></div></fieldset>
+      <fieldset><legend>¿Tienes aviso de operación con 2 años o más? Si tu profesión no lleva aviso, cuenta tu idoneidad profesional.</legend><div class="chips"><label class="ch"><input type="radio" name="aviso" value="si">Sí, aviso de 2 años o más</label><label class="ch"><input type="radio" name="aviso" value="ido">Sí, idoneidad vigente con 2 años o más de ejercicio</label><label class="ch"><input type="radio" name="aviso" value="menos">Menos de 2 años</label><label class="ch"><input type="radio" name="aviso" value="no">No tengo</label></div></fieldset>
+      <fieldset><legend>¿Cuál es tu score de la APC?</legend><div class="chips"><label class="ch"><input type="radio" name="apc" value="a">Menos de 570</label><label class="ch"><input type="radio" name="apc" value="b">570 a 599</label><label class="ch"><input type="radio" name="apc" value="c">600 a 699</label><label class="ch"><input type="radio" name="apc" value="d">700 o más</label><label class="ch"><input type="radio" name="apc" value="ns">No lo sé</label></div></fieldset>
+      <fieldset><legend>¿Cómo operas?</legend><div class="chips"><label class="ch"><input type="radio" name="perfil" value="nat">Persona natural</label><label class="ch"><input type="radio" name="perfil" value="soc">Sociedad anónima</label></div></fieldset>
+      <fieldset><legend>¿Tienes las declaraciones de renta de los 2 últimos años?</legend><div class="chips"><label class="ch"><input type="radio" name="decl" value="si">Sí</label><label class="ch"><input type="radio" name="decl" value="una">Solo una</label><label class="ch"><input type="radio" name="decl" value="no">No</label></div></fieldset>
+      <fieldset><legend>¿Tienes 6 meses de movimientos en la cuenta del negocio?</legend><div class="chips"><label class="ch"><input type="radio" name="mov" value="si">Sí</label><label class="ch"><input type="radio" name="mov" value="parcial">Menos de 6 meses</label><label class="ch"><input type="radio" name="mov" value="no">No</label></div></fieldset>
+      <fieldset><legend>¿Cuánto genera tu negocio al mes, en promedio?</legend><div class="chips"><label class="ch"><input type="radio" name="ing" value="a">Menos de $2,000</label><label class="ch"><input type="radio" name="ing" value="b">$2,000 a $5,000</label><label class="ch"><input type="radio" name="ing" value="c">$5,000 a $10,000</label><label class="ch"><input type="radio" name="ing" value="d">$10,000 a $25,000</label><label class="ch"><input type="radio" name="ing" value="e">Más de $25,000</label><label class="ch"><input type="radio" name="ing" value="nd">Prefiero no decirlo</label></div></fieldset>
+      <fieldset><legend>¿Y cuánto ganas tú al mes? Tus ingresos personales, en promedio.</legend><div class="chips"><label class="ch"><input type="radio" name="ingp" value="a">Menos de $1,000</label><label class="ch"><input type="radio" name="ingp" value="b">$1,000 a $2,500</label><label class="ch"><input type="radio" name="ingp" value="c">$2,500 a $5,000</label><label class="ch"><input type="radio" name="ingp" value="d">$5,000 a $10,000</label><label class="ch"><input type="radio" name="ingp" value="e">Más de $10,000</label><label class="ch"><input type="radio" name="ingp" value="nd">Prefiero no decirlo</label></div></fieldset>
+      <fieldset><legend>¿Tienes cédula panameña, o carnet de residencia vigente si eres extranjero?</legend><div class="chips"><label class="ch"><input type="radio" name="ced" value="si">Sí</label><label class="ch"><input type="radio" name="ced" value="no">No</label></div></fieldset>
+      <fieldset><legend>¿Tienes un proyecto o plan claro para el dinero?</legend><div class="chips"><label class="ch"><input type="radio" name="proy" value="si">Sí</label><label class="ch"><input type="radio" name="proy" value="no">No</label></div></fieldset>
+      <fieldset><legend>¿Tienes una propiedad para dar en garantía?</legend><div class="chips"><label class="ch"><input type="radio" name="prop" value="si">Sí, libre de gravamen</label><label class="ch"><input type="radio" name="prop" value="hip">Sí, pero está hipotecada</label><label class="ch"><input type="radio" name="prop" value="no">No tengo</label></div></fieldset>
+      <fieldset data-si-busca="hip"><legend>¿Cuentas con el avalúo de la propiedad?</legend><div class="chips"><label class="ch"><input type="radio" name="aval" value="si">Sí, tengo el avalúo</label><label class="ch"><input type="radio" name="aval" value="no">No todavía</label></div></fieldset>
+      <fieldset><legend>Suman puntos: ¿qué tiene tu negocio? Marca todo lo que aplique.</legend><div class="chips"><label class="ch"><input type="checkbox" name="extra" value="ofi">Oficina o local</label><label class="ch"><input type="checkbox" name="extra" value="mail">Correo oficial</label><label class="ch"><input type="checkbox" name="extra" value="tel">Teléfono del negocio</label><label class="ch"><input type="checkbox" name="extra" value="web">Página web</label></div></fieldset>
      </form>
      <div id="pr-final" hidden>
      <div class="opts" aria-live="polite"><small>Tus probabilidades de financiamiento</small><div id="pr-res"></div></div>
@@ -806,7 +807,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    r.com = p + 6;
    r.lin = p - 6 + (a.mov === 'si' ? 10 : 0);
    r.tar = p + 2;
-   r.hip = p - 4 + (a.prop === 'si' ? 14 : 0);
+   r.hip = p - 4 + (a.prop === 'si' ? 14 : 0) + (a.busca === 'hip' && a.aval === 'si' ? 6 : 0); // AVALUO_V1: con avalúo sube un poco; sin él no se descarta
    r.ind = p - 6;
    r.int = p + 6; // INTERINO_V1: misma base que el préstamo comercial; lo de la obra se ve en la reunión
    ['com','lin','tar','ind','int'].forEach(k => { r[k] += ajMonto; });
@@ -826,6 +827,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (a.proy === 'no') falta.push(F('Un proyecto o plan claro para el dinero', 'Escribir para qué usarás el dinero y cómo lo pagarás.', 'El banco ve un destino claro.'));
    if (a.prop === 'no') falta.push(F('Una propiedad libre de gravamen, para el préstamo con garantía de tu propiedad', 'Si buscas un préstamo con garantía, ubicar una propiedad libre de gravamen.', 'Abre el préstamo con garantía de tu propiedad.'));
    if (a.prop === 'hip') falta.push(F('La propiedad en garantía debe estar libre de gravamen: hoy está hipotecada', 'Ver si puedes liberar el gravamen o usar otra propiedad.', 'Abre el préstamo con garantía de tu propiedad.'));
+   if (a.busca === 'hip' && a.aval === 'no') falta.push(F('Avalúo de la propiedad', 'Conseguir el avalúo de la propiedad que darías en garantía.', 'Agiliza el préstamo con garantía de tu propiedad.'));
    if (HIPOTECA_APC_600 && a.apc === 'b') falta.push(F('APC de 600 o más, para el préstamo con garantía', 'Pagar a tiempo y bajar saldos para subir tu APC a 600.', 'Abre el préstamo con garantía de tu propiedad.'));
    if (nat && a.apc && a.apc !== 'd') falta.push(F('APC de 700, para crédito para independientes', 'Pagar a tiempo y bajar saldos para llegar a 700 de APC.', 'Abre el crédito para independientes.'));
    if (ajMonto < 0) falta.push(F('Un monto más acorde a lo que genera tu negocio', 'Pedir un monto menor por ahora, o mostrar más ingresos del negocio en tus declaraciones y movimientos.', 'Sube el préstamo comercial, la línea y la tarjeta.'));
@@ -843,6 +845,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    decl: { si: ['g','Sí, los 2 años'], una: ['y','Solo una'], no: ['r','No'] },
    mov: { si: ['g','Sí, 6 meses'], parcial: ['y','Menos de 6 meses'], no: ['r','No'] },
    proy: { si: ['g','Sí'], no: ['y','No todavía'] },
+   aval: { si: ['g','Sí, tiene avalúo'], no: ['y','No todavía'] },
    prop: { si: ['g','Sí, libre de gravamen'], hip: ['r','Sí, pero está hipotecada'], no: ['', 'No tiene'] }
   };
   const dot = c => c ? '<span class="d ' + c + '"></span>' : '';
@@ -905,7 +908,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const pasa = (min) => a.apc === 'ns' ? dot('y') + 'Por confirmar' : ({ a: 0, b: 570, c: 600, d: 700 }[a.apc] || 0) >= min ? dot('g') + 'Lo pasas' : dot('r') + 'Aún no llegas';
    const apcRows = [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', pasa(570)], ['Préstamo con garantía de tu propiedad: 600 o más', pasa(600)], ['Crédito para independientes: 700', nat ? pasa(700) : 'No aplica a sociedades']];
    h += '<h2>2. Tu historial de crédito (APC)</h2>' + tabla(['Punto','Resultado'], apcRows, 'c2');
-   h += '<h2>3. Requisitos</h2>' + tabla(['Requisito','Tu estado'], req.map(([k, n]) => [n, st(k, a[k])]).concat([['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', st('prop', a.prop)]]), 'c2');
+   h += '<h2>3. Requisitos</h2>' + tabla(['Requisito','Tu estado'], req.map(([k, n]) => [n, st(k, a[k])]).concat([['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', st('prop', a.prop)]]).concat(a.busca === 'hip' ? [['Avalúo de la propiedad', st('aval', a.aval)]] : []), 'c2');
    h += '<h2>4. Lo que suma puntos</h2><p class="sm">No son requisito, pero los bancos lo valoran. La oficina es la que más suma.</p>' + tabla(['Punto','Tu estado'], SP.map(([k, n]) => [n, a.extra.includes(k) ? dot('g') + 'Sí' : 'No']), 'c2');
    const prow = PROD.map(([k, n]) => {
     if (res.stop) return [n, '<b>0%</b>', '<span class="pb"><i style="width:0"></i></span>', 'Hoy no aplica.'];
@@ -1023,7 +1026,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    tabla(['Punto', 'Resultado'], [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', cel(pasa(570))], ['Préstamo con garantía de tu propiedad: 600 o más', cel(pasa(600))], ['Crédito para independientes: 700', nat ? cel(pasa(700)) : 'No aplica a sociedades']], { 0: { cellWidth: CW * 0.6 } });
    // 3. requisitos
    h2('3. Requisitos');
-   tabla(['Requisito', 'Tu estado'], req.map(([k, n]) => [n, cel(lb(k, a[k]))]).concat([['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', cel(lb('prop', a.prop))]]), { 0: { cellWidth: CW * 0.6 } });
+   tabla(['Requisito', 'Tu estado'], req.map(([k, n]) => [n, cel(lb(k, a[k]))]).concat([['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', cel(lb('prop', a.prop))]]).concat(a.busca === 'hip' ? [['Avalúo de la propiedad', cel(lb('aval', a.aval))]] : []), { 0: { cellWidth: CW * 0.6 } });
    // 4. suma puntos
    h2('4. Lo que suma puntos');
    rico([{ t: 'No son requisito, pero los bancos lo valoran. La oficina es la que más suma.' }], 8, { c: 'mut', after: 1 });
@@ -1095,7 +1098,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
     'Qué te falta': res.stop ? res.stop : res.falta.length ? res.falta.map(x => x.t).join('; ') : 'Nada de lo que preguntamos',
     'Recomendaciones para mejorar (en orden)': recos(a, res).join('\n'),
     'Plan de 90 días': planDe(a, res).map(m => m[0] + ': ' + m[1] + ' (' + m[2] + ')').join('\n'),
-    'Respuestas': ['Lo que busca: ' + (a.busca ? BUSCA[a.busca] : 'Sin respuesta'), 'Monto: ' + montoDe(a), 'Negocio genera: ' + ingDe(a), 'Ingresos personales: ' + ingpDe(a), 'Tipo: ' + (a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural' : 'Sin respuesta')].join('\n'),
+    'Respuestas': ['Lo que busca: ' + (a.busca ? BUSCA[a.busca] : 'Sin respuesta'), 'Monto: ' + montoDe(a), 'Negocio genera: ' + ingDe(a), 'Ingresos personales: ' + ingpDe(a), 'Tipo: ' + (a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural' : 'Sin respuesta')].concat(a.busca === 'hip' ? ['Avalúo de la propiedad: ' + stTxt('aval', a.aval)] : []).join('\n'),
     'Preguntas frecuentes': FAQS.map(q => q[0] + ' ' + q[1]).join(' || '),
     'Aviso': 'Informe preliminar hecho con las respuestas de la prueba en línea. No es una aprobación ni una oferta de ningún banco. Los porcentajes son orientativos.'
    };
@@ -1247,6 +1250,10 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const lblPaso = document.getElementById('pr-paso'), barra = document.getElementById('pr-barra'), cuerpo = document.getElementById('pr-body');
   const TOTAL = pasos.length;
   let paso = 0, antes = 0, volverA = null;
+  const activo = i => { const c = pasos[i] && pasos[i].dataset.siBusca; return !c || read().busca === c; };
+  const visibles = () => pasos.map((_, i) => i).filter(activo);
+  const sigDe = i => { for (let j = i + 1; j < TOTAL; j++) if (activo(j)) return j; return TOTAL; };
+  const antDe = i => { for (let j = i - 1; j >= 0; j--) if (activo(j)) return j; return 0; };
   const respondido = i => {
    const fs = pasos[i];
    if (fs.querySelector('input[type=checkbox]')) return true; // los extras son opcionales
@@ -1256,11 +1263,12 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const enFin = paso === TOTAL;
    pasos.forEach((fs, i) => fs.classList.toggle('act', i === paso));
    fin.hidden = !enFin;
-   lblPaso.textContent = enFin ? 'Tu resultado' : 'Pregunta ' + (paso + 1) + ' de ' + TOTAL;
-   barra.style.width = (enFin ? 100 : Math.round(paso / TOTAL * 100)) + '%';
+   const vis = visibles(), pos = vis.indexOf(paso);
+   lblPaso.textContent = enFin ? 'Tu resultado' : 'Pregunta ' + (pos + 1) + ' de ' + vis.length;
+   barra.style.width = (enFin ? 100 : Math.round(pos / vis.length * 100)) + '%';
    bAtras.disabled = paso === 0;
    bSig.hidden = enFin;
-   if (!enFin) { bSig.textContent = paso === TOTAL - 1 ? 'Ver mi resultado' : 'Siguiente'; bSig.disabled = !respondido(paso); }
+   if (!enFin) { bSig.textContent = sigDe(paso) === TOTAL ? 'Ver mi resultado' : 'Siguiente'; bSig.disabled = !respondido(paso); }
    cuerpo.scrollTop = 0;
    if (enFin) draw();
    pie();
@@ -1295,12 +1303,11 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (paso < TOTAL && !respondido(paso)) return;
    const res = calc(read());
    if (res && res.stop) { antes = paso; ir(TOTAL); } // corte: va directo al resultado
-   else if (paso === TOTAL - 1) { antes = paso; ir(TOTAL); }
-   else ir(paso + 1);
+   else { const j = sigDe(paso); if (j === TOTAL) antes = paso; ir(j); }
    enfocar();
   };
   bSig.addEventListener('click', siguiente);
-  bAtras.addEventListener('click', () => { ir(paso === TOTAL ? antes : paso - 1); enfocar(); });
+  bAtras.addEventListener('click', () => { ir(paso === TOTAL ? antes : antDe(paso)); enfocar(); });
   qz.querySelector('.prueba').addEventListener('change', e => {
    const t = e.target;
    if (paso < TOTAL) bSig.disabled = !respondido(paso);
