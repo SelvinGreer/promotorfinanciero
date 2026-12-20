@@ -312,7 +312,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
 #pr-sig{margin-left:auto}
 /* PRUEBA_VENTANA_V2: botones del informe en el pie, aviso de más abajo, campos obligatorios */
 .pr-nav{flex-wrap:wrap;align-items:center}
-#pr-agenda{margin-left:auto;text-align:center}
+#pr-agenda,#pr-enviar-pie{margin-left:auto;text-align:center}
 .pr-body:focus{outline:0}
 .pr-mas{position:sticky;bottom:0;display:flex;width:calc(100% + 40px);margin:-64px -20px -16px;padding:34px 20px 14px;border:0;justify-content:center;align-items:center;gap:6px;background:linear-gradient(rgba(243,241,236,0),#f3f1ec 55%);color:#1d2229;font:600 14px Inter,sans-serif;cursor:pointer}
 .pr-mas[hidden]{display:none}
@@ -324,7 +324,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
 .pr-e{color:#a3262b;font-size:12.5px;min-height:0}
 .pr-e:empty{display:none}
 @media(prefers-reduced-motion:reduce){.pr-mas svg{animation:none}}
-@media(max-width:600px){.pr-nav{flex-wrap:nowrap}.pr-nav .btn{padding:10px 16px}#pr-agenda{flex:1}}
+@media(max-width:600px){.pr-nav{flex-wrap:nowrap}.pr-nav .btn{padding:10px 16px}#pr-agenda,#pr-enviar-pie{flex:1}}
 .pr-dlg .prueba fieldset{display:none;border-top:0;padding:4px 0 0}
 .pr-dlg .prueba fieldset.act{display:block;animation:prIn .25s ease}
 .pr-dlg .prueba legend{font:700 20px/1.3 Archivo,Inter,sans-serif;margin-bottom:16px}
@@ -529,7 +529,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
       <p class="subh">Envíanos tus resultados</p>
       <p class="why">El informe completo de tu evaluación financiera, con tu plan para mejorar paso a paso, lo prepara un promotor. Envíanos tus resultados y te escribimos por WhatsApp.</p>
       <div class="pr-campos"><label>Nombre<input id="pr-nom" autocomplete="name" aria-describedby="pr-nom-e"><span class="pr-e" id="pr-nom-e"></span></label><label>WhatsApp<input id="pr-wa" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="pr-wa-e"><span class="pr-e" id="pr-wa-e"></span></label><label>Correo<input id="pr-mail" type="email" autocomplete="email" aria-describedby="pr-mail-e"><span class="pr-e" id="pr-mail-e"></span></label></div>
-      <div class="pr-cta"><button class="btn" type="button" id="pr-enviar">Enviar mis resultados</button><button class="btn ghost2" type="button" id="pr-pdf" hidden>Descargar informe</button></div>
+      <div class="pr-cta"><button class="btn" type="button" id="pr-enviar" hidden>Enviar resultados</button><button class="btn ghost2" type="button" id="pr-pdf" hidden>Descargar informe</button></div>
       <p class="fine" id="pr-msg" aria-live="polite"></p>
      </div>
      <p class="why" id="pr-agnota" style="display:none"></p>
@@ -538,7 +538,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
      </div>
      <button class="pr-mas" type="button" id="pr-mas" hidden><span>Desliza para ver más: recibe tu informe</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <div class="pr-nav"><button class="btn ghost2" type="button" id="pr-atras">Atrás</button><a class="btn" id="pr-agenda" href="https://calendly.com/promotorfinanciero/30min" target="_blank" rel="noopener" style="display:none">Agendar mi reunión</a><button class="btn" type="button" id="pr-sig">Siguiente</button></div>
+  <div class="pr-nav"><button class="btn ghost2" type="button" id="pr-atras">Atrás</button><a class="btn" id="pr-agenda" href="https://calendly.com/promotorfinanciero/30min" target="_blank" rel="noopener" style="display:none">Enviar resultados y agendar cita</a><button class="btn" type="button" id="pr-enviar-pie" hidden>Enviar resultados</button><button class="btn" type="button" id="pr-sig">Siguiente</button></div>
  </div>
 </div>
 <a class="float js-wa" href="#contacto" aria-label="Escríbenos por WhatsApp">
@@ -1126,7 +1126,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const ok = puedeAgendar(a0, res), nota = document.getElementById('pr-agnota');
    document.getElementById('pr-agenda').style.display = ok ? '' : 'none';
    nota.style.display = completo(a0) ? '' : 'none';
-   nota.textContent = ok ? 'Con tu resultado ya puedes agendar tu reunión con el botón de abajo. Envía tu informe primero para que lo tengamos en la cita.' : 'Para agendar tu reunión necesitas llegar a ' + AGENDA_MIN + '% en lo que buscas. Revisa qué te falta.';
+   nota.textContent = ok ? 'Con tu resultado ya puedes agendar tu cita: completa tus datos y toca "Enviar resultados y agendar cita".' : 'Para agendar tu cita necesitas llegar a ' + AGENDA_MIN + '% en lo que buscas. Revisa qué te falta y envíanos tus resultados.';
   };
   const cliente = () => ({ nombre: (document.getElementById('pr-nom').value || '').trim(), wa: (document.getElementById('pr-wa').value || '').trim(), mail: (document.getElementById('pr-mail').value || '').trim() });
   const aviso = t => { msg.textContent = t; };
@@ -1210,22 +1210,25 @@ html.pr-open,html.pr-open body{overflow:hidden}
     return ok;
    } catch (e) { return false; }
   };
-  btnEnv.addEventListener('click', async () => {
+  const btnPie = document.getElementById('pr-enviar-pie');
+  const enviarResultados = async () => {
    const a = read(), res = calc(a); if (!res) return;
    const c = validar();
    if (!c) return aviso('Completa tus datos para enviar tus resultados.');
-   btnEnv.disabled = true; aviso('Enviando…');
+   btnEnv.disabled = btnPie.disabled = true; aviso('Enviando…');
    msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
    const ok = await enviarW3(a, res, c, false);
    if (ok) aviso('Listo: recibimos tus resultados. Te escribiremos por WhatsApp para coordinar tu evaluación financiera.');
-   else { aviso('No se pudo enviar ahora. Intenta de nuevo en un momento o escríbenos por WhatsApp.'); btnEnv.disabled = false; }
-  });
+   else { aviso('No se pudo enviar ahora. Intenta de nuevo en un momento o escríbenos por WhatsApp.'); btnEnv.disabled = btnPie.disabled = false; }
+  };
+  btnEnv.addEventListener('click', enviarResultados);
+  btnPie.addEventListener('click', enviarResultados);
   // AGENDA_ENVIA_V1: al tocar Agendar, primero pide los datos que falten, abre el calendario y manda el informe a info@
   document.getElementById('pr-agenda').addEventListener('click', e => {
    e.preventDefault();
    const a = read(), res = calc(a); if (!res) return;
    const c = validar();
-   if (!c) return aviso('Antes de agendar, completa tus datos para que tengamos tu informe en la cita.');
+   if (!c) return aviso('Completa tus datos para enviar tus resultados y agendar tu cita.');
    const win = window.open(CAL_URL, '_blank');
    if (win) { try { win.opener = null; } catch (er) {} }
    aviso('Abrimos el calendario para que elijas tu cita. También enviamos tus resultados.');
@@ -1280,7 +1283,9 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const pie = () => {
    const enFin = paso === TOTAL && !fin.hidden;
    const a = read(), res = calc(a);
-   agPie.style.display = enFin && !!res && !res.stop && puedeAgendar(a, res) ? '' : 'none';
+   const ok = enFin && !!res && !res.stop && puedeAgendar(a, res);
+   agPie.style.display = ok ? '' : 'none';
+   document.getElementById('pr-enviar-pie').hidden = !(enFin && !ok && !env.hidden);
    cta.hidden = true;
   };
   qz.addEventListener('change', pie);
