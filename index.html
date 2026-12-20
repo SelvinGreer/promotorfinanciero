@@ -505,7 +505,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   <div class="pr-prog"><span id="pr-paso" aria-live="polite">Pregunta 1 de 11</span><div class="pr-barra"><i id="pr-barra"></i></div></div>
   <div class="pr-body" id="pr-body" tabindex="-1">
      <form class="prueba" onsubmit="return false">
-      <fieldset><legend>1. ¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Hipoteca</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="int">Interino de construcción</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
+      <fieldset><legend>1. ¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Préstamo con garantía de tu propiedad</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="int">Interino de construcción</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
       <fieldset><legend>2. ¿Para qué es el financiamiento?</legend><div class="chips"><label class="ch"><input type="radio" name="para" value="capital">Capital de trabajo</label><label class="ch"><input type="radio" name="para" value="equipo">Equipo o inventario</label><label class="ch"><input type="radio" name="para" value="expandir">Expandir o remodelar</label><label class="ch"><input type="radio" name="para" value="propiedad">Comprar una propiedad</label><label class="ch"><input type="radio" name="para" value="deudas">Consolidar deudas</label><label class="ch"><input type="radio" name="para" value="otro">Otro</label></div><input class="pr-txt" id="pr-para-otro" maxlength="120" placeholder="Cuéntanos en pocas palabras (opcional)" aria-label="Para qué es el financiamiento, en pocas palabras"></fieldset>
       <fieldset><legend>3. ¿Cuánto necesitas, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="monto" value="a">Menos de $10,000</label><label class="ch"><input type="radio" name="monto" value="b">$10,000 a $25,000</label><label class="ch"><input type="radio" name="monto" value="c">$25,000 a $50,000</label><label class="ch"><input type="radio" name="monto" value="d">$50,000 a $100,000</label><label class="ch"><input type="radio" name="monto" value="e">$100,000 a $250,000</label><label class="ch"><input type="radio" name="monto" value="f">Más de $250,000</label><label class="ch"><input type="radio" name="monto" value="ns">Aún no lo sé</label></div></fieldset>
       <fieldset><legend>4. ¿Tienes aviso de operación con 2 años o más? Si tu profesión no lleva aviso, cuenta tu idoneidad profesional.</legend><div class="chips"><label class="ch"><input type="radio" name="aviso" value="si">Sí, aviso de 2 años o más</label><label class="ch"><input type="radio" name="aviso" value="ido">Sí, idoneidad vigente con 2 años o más de ejercicio</label><label class="ch"><input type="radio" name="aviso" value="menos">Menos de 2 años</label><label class="ch"><input type="radio" name="aviso" value="no">No tengo</label></div></fieldset>
@@ -747,19 +747,19 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const WEB3_KEY = '19c770a4-c271-4a65-9af4-f0ba6aa8410f';
   const HIPOTECA_APC_600 = true; // true: la hipoteca pide APC de 600 o más; false: basta 570
   const DECL_CORTA = false; // true: sin las declaraciones de 2 años la prueba se detiene como con el aviso
-  const PROD = [['com','Préstamo comercial'],['lin','Línea de crédito'],['tar','Tarjeta de crédito'],['hip','Hipoteca con garantía'],['ind','Crédito para independientes'],['int','Interino de construcción']];
+  const PROD = [['com','Préstamo comercial'],['lin','Línea de crédito'],['tar','Tarjeta de crédito'],['hip','Préstamo con garantía de tu propiedad'],['ind','Crédito para independientes'],['int','Interino de construcción']];
   const FAQS = [
    ['¿Qué es una línea de crédito?','Es un monto que el banco te aprueba y deja disponible. Usas lo que necesitas, cuando lo necesitas, y pagas intereses solo por lo que usas. Lo que vas pagando vuelve a quedar disponible. Sirve mucho para capital de trabajo.'],
    ['¿Qué diferencia hay entre un préstamo comercial y un préstamo personal?','El préstamo comercial es para el negocio: capital de trabajo, equipo, inventario o crecer, y el banco mira las declaraciones y los movimientos del negocio. El préstamo personal que gestionamos se llama crédito para independientes: va a tu nombre como persona natural con aviso de operación y pide un APC de 700. No es para asalariados.'],
-   ['¿Qué es una hipoteca con garantía?','Es un préstamo respaldado con una propiedad tuya. La propiedad tiene que estar libre de gravamen, es decir, sin otra hipoteca encima. Pide un APC de 600 o más.'],
-   ['¿Qué es la APC y por qué importa?','Es tu historial de crédito en Panamá: muestra cómo has pagado tus deudas. Para iniciar cualquier proceso pedimos 570 o más; la hipoteca pide 600 o más y el crédito para independientes, 700.'],
+   ['¿Qué es un préstamo con garantía de tu propiedad?','Es un préstamo respaldado con una propiedad tuya, como una casa o un local. La propiedad tiene que estar libre de gravamen, es decir, sin otra hipoteca encima. Pide un APC de 600 o más.'],
+   ['¿Qué es la APC y por qué importa?','Es tu historial de crédito en Panamá: muestra cómo has pagado tus deudas. Para iniciar cualquier proceso pedimos 570 o más; el préstamo con garantía de tu propiedad pide 600 o más y el crédito para independientes, 700.'],
    ['¿Cuáles son los requisitos?','Aviso de operación con mínimo 2 años (o, si tu profesión no lleva aviso, idoneidad profesional vigente con 2 años de ejercicio), cédula panameña o carnet de residencia vigente, APC de 570 o más, declaraciones de renta de los 2 últimos años, 6 meses de movimientos bancarios del negocio y un plan claro para el dinero. Suman puntos: oficina o local, correo oficial, teléfono del negocio y página web.'],
    ['¿Cuánto tarda el trámite?','Depende de cada banco y de que tus papeles estén completos. Si llegas con todo listo, el proceso avanza mucho más rápido. En tu evaluación te damos una idea según tu caso.'],
    ['¿Atienden a asalariados?','No. Atendemos independientes con aviso de operación y sociedades anónimas.']
   ];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const F = (t, hacer, mejora) => ({ t, hacer, mejora });
-  const BUSCA = { com: 'Préstamo comercial', lin: 'Línea de crédito', hip: 'Hipoteca con garantía', tar: 'Tarjeta de crédito', ind: 'Crédito para independientes (préstamo personal)', int: 'Interino de construcción', otro: 'Otro' };
+  const BUSCA = { com: 'Préstamo comercial', lin: 'Línea de crédito', hip: 'Préstamo con garantía de tu propiedad', tar: 'Tarjeta de crédito', ind: 'Crédito para independientes (préstamo personal)', int: 'Interino de construcción', otro: 'Otro' };
   const PARA = { capital: 'Capital de trabajo', equipo: 'Comprar equipo o inventario', expandir: 'Expandir o remodelar', propiedad: 'Comprar una propiedad', deudas: 'Consolidar deudas', otro: 'Otro' };
   const ING = { a: 'Menos de US$2,000 al mes', b: 'US$2,000 a US$5,000 al mes', c: 'US$5,000 a US$10,000 al mes', d: 'US$10,000 a US$25,000 al mes', e: 'Más de US$25,000 al mes', nd: 'Prefirió no decirlo' }; // INGRESOS_V1: solo se muestra, no cambia los porcentajes
   const ingDe = a => ING[a.ing] || 'Sin respuesta';
@@ -824,9 +824,9 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (a.decl && a.decl !== 'si') falta.push(F('Declaraciones de renta de los 2 últimos años', 'Presentar o ponerte al día con tus declaraciones de renta.', 'Es lo que más sube tus porcentajes.'));
    if (a.mov && a.mov !== 'si') falta.push(F('6 meses de movimientos bancarios del negocio', 'Pasar todas las ventas por la cuenta del negocio.', 'Sube la línea de crédito y el préstamo comercial.'));
    if (a.proy === 'no') falta.push(F('Un proyecto o plan claro para el dinero', 'Escribir para qué usarás el dinero y cómo lo pagarás.', 'El banco ve un destino claro.'));
-   if (a.prop === 'no') falta.push(F('Una propiedad libre de gravamen, para la hipoteca con garantía', 'Si buscas hipoteca, ubicar una propiedad libre de gravamen.', 'Abre la hipoteca con garantía.'));
-   if (a.prop === 'hip') falta.push(F('La propiedad en garantía debe estar libre de gravamen: hoy está hipotecada', 'Ver si puedes liberar el gravamen o usar otra propiedad.', 'Abre la hipoteca con garantía.'));
-   if (HIPOTECA_APC_600 && a.apc === 'b') falta.push(F('APC de 600 o más, para la hipoteca', 'Pagar a tiempo y bajar saldos para subir tu APC a 600.', 'Abre la hipoteca con garantía.'));
+   if (a.prop === 'no') falta.push(F('Una propiedad libre de gravamen, para el préstamo con garantía de tu propiedad', 'Si buscas un préstamo con garantía, ubicar una propiedad libre de gravamen.', 'Abre el préstamo con garantía de tu propiedad.'));
+   if (a.prop === 'hip') falta.push(F('La propiedad en garantía debe estar libre de gravamen: hoy está hipotecada', 'Ver si puedes liberar el gravamen o usar otra propiedad.', 'Abre el préstamo con garantía de tu propiedad.'));
+   if (HIPOTECA_APC_600 && a.apc === 'b') falta.push(F('APC de 600 o más, para el préstamo con garantía', 'Pagar a tiempo y bajar saldos para subir tu APC a 600.', 'Abre el préstamo con garantía de tu propiedad.'));
    if (nat && a.apc && a.apc !== 'd') falta.push(F('APC de 700, para crédito para independientes', 'Pagar a tiempo y bajar saldos para llegar a 700 de APC.', 'Abre el crédito para independientes.'));
    if (ajMonto < 0) falta.push(F('Un monto más acorde a lo que genera tu negocio', 'Pedir un monto menor por ahora, o mostrar más ingresos del negocio en tus declaraciones y movimientos.', 'Sube el préstamo comercial, la línea y la tarjeta.'));
    const sp = [['ofi','oficina o local'],['mail','correo oficial'],['tel','teléfono del negocio'],['web','página web']].filter(([k]) => !a.extra.includes(k)).map(x => x[1]);
@@ -903,9 +903,9 @@ html.pr-open,html.pr-open body{overflow:hidden}
    h += '<h2>1. Resumen</h2><p><b>Resultado: ' + dot(R.c) + R.t + '</b></p><p>' + txt + '</p>';
    h += tabla(['APC','Requisitos','Suman puntos'], [[dot(apcC) + stTxt('apc', a.apc), dot(nReq === 5 ? 'g' : nReq >= 3 ? 'y' : 'r') + nReq + ' de 5', dot(nSp >= 3 ? 'g' : nSp ? 'y' : 'r') + nSp + ' de 4']], 'c3');
    const pasa = (min) => a.apc === 'ns' ? dot('y') + 'Por confirmar' : ({ a: 0, b: 570, c: 600, d: 700 }[a.apc] || 0) >= min ? dot('g') + 'Lo pasas' : dot('r') + 'Aún no llegas';
-   const apcRows = [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', pasa(570)], ['Hipoteca con garantía: 600 o más', pasa(600)], ['Crédito para independientes: 700', nat ? pasa(700) : 'No aplica a sociedades']];
+   const apcRows = [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', pasa(570)], ['Préstamo con garantía de tu propiedad: 600 o más', pasa(600)], ['Crédito para independientes: 700', nat ? pasa(700) : 'No aplica a sociedades']];
    h += '<h2>2. Tu historial de crédito (APC)</h2>' + tabla(['Punto','Resultado'], apcRows, 'c2');
-   h += '<h2>3. Requisitos</h2>' + tabla(['Requisito','Tu estado'], req.map(([k, n]) => [n, st(k, a[k])]).concat([['Propiedad libre de gravamen (sobre todo para hipoteca)', st('prop', a.prop)]]), 'c2');
+   h += '<h2>3. Requisitos</h2>' + tabla(['Requisito','Tu estado'], req.map(([k, n]) => [n, st(k, a[k])]).concat([['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', st('prop', a.prop)]]), 'c2');
    h += '<h2>4. Lo que suma puntos</h2><p class="sm">No son requisito, pero los bancos lo valoran. La oficina es la que más suma.</p>' + tabla(['Punto','Tu estado'], SP.map(([k, n]) => [n, a.extra.includes(k) ? dot('g') + 'Sí' : 'No']), 'c2');
    const prow = PROD.map(([k, n]) => {
     if (res.stop) return [n, '<b>0%</b>', '<span class="pb"><i style="width:0"></i></span>', 'Hoy no aplica.'];
@@ -1020,10 +1020,10 @@ html.pr-open,html.pr-open body{overflow:hidden}
    // 2. APC
    const pasa = min => a.apc === 'ns' ? { t: 'Por confirmar', d: 'y' } : ({ a: 0, b: 570, c: 600, d: 700 }[a.apc] || 0) >= min ? { t: 'Lo pasas', d: 'g' } : { t: 'Aún no llegas', d: 'r' };
    h2('2. Tu historial de crédito (APC)');
-   tabla(['Punto', 'Resultado'], [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', cel(pasa(570))], ['Hipoteca con garantía: 600 o más', cel(pasa(600))], ['Crédito para independientes: 700', nat ? cel(pasa(700)) : 'No aplica a sociedades']], { 0: { cellWidth: CW * 0.6 } });
+   tabla(['Punto', 'Resultado'], [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', cel(pasa(570))], ['Préstamo con garantía de tu propiedad: 600 o más', cel(pasa(600))], ['Crédito para independientes: 700', nat ? cel(pasa(700)) : 'No aplica a sociedades']], { 0: { cellWidth: CW * 0.6 } });
    // 3. requisitos
    h2('3. Requisitos');
-   tabla(['Requisito', 'Tu estado'], req.map(([k, n]) => [n, cel(lb(k, a[k]))]).concat([['Propiedad libre de gravamen (sobre todo para hipoteca)', cel(lb('prop', a.prop))]]), { 0: { cellWidth: CW * 0.6 } });
+   tabla(['Requisito', 'Tu estado'], req.map(([k, n]) => [n, cel(lb(k, a[k]))]).concat([['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', cel(lb('prop', a.prop))]]), { 0: { cellWidth: CW * 0.6 } });
    // 4. suma puntos
    h2('4. Lo que suma puntos');
    rico([{ t: 'No son requisito, pero los bancos lo valoran. La oficina es la que más suma.' }], 8, { c: 'mut', after: 1 });
@@ -1074,7 +1074,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const recos = (a, res) => {
    if (res.stop) return planDe(a, res).map((m, i) => (i + 1) + '. ' + m[1] + ' (' + m[2] + ')');
    const out = res.falta.map(f => f.t + ': ' + f.hacer + ' ' + f.mejora);
-   if ((a.apc === 'b' || a.apc === 'c') && !res.falta.some(f => /APC/.test(f.t))) out.push('Historial de crédito: seguir pagando a tiempo y bajar saldos de tarjetas y préstamos. Un APC más alto abre la hipoteca (600) y el crédito para independientes (700).');
+   if ((a.apc === 'b' || a.apc === 'c') && !res.falta.some(f => /APC/.test(f.t))) out.push('Historial de crédito: seguir pagando a tiempo y bajar saldos de tarjetas y préstamos. Un APC más alto abre el préstamo con garantía (600) y el crédito para independientes (700).');
    if (a.monto === 'ns') out.push('Monto: definir cuánto necesita y para qué, con números, antes de presentarlo al banco.');
    return out.length ? out.map((t, i) => (i + 1) + '. ' + t) : ['Cumple todo lo que preguntamos: reunir documentos y presentar al banco que mejor encaje.'];
   };
