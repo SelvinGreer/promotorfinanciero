@@ -449,7 +449,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
      <p class="tagline">Haz la prueba · 1 minuto</p>
      <h3>¿Qué tan cerca estás de tu financiamiento?</h3>
      <p class="who">Responde una pregunta a la vez y mira tus probabilidades por producto.</p>
-     <ul class="pr-pasos"><li><b>14</b>preguntas cortas</li><li><b>6</b>productos con tu porcentaje</li><li><b>Informe</b>preliminar a tu correo</li></ul>
+     <ul class="pr-pasos"><li><b>14</b>preguntas cortas</li><li><b>6</b>productos con tu porcentaje</li><li><b>Plan</b>para mejorar, en tu evaluación</li></ul>
      <button class="btn pr-abrir" type="button" id="pr-abrir" aria-haspopup="dialog">Iniciar evaluación</button>
      <p class="fine">Porcentajes orientativos, no una promesa del banco. No es una aprobación: cada entidad decide con sus propios criterios.</p>
     </div>
@@ -524,10 +524,10 @@ html.pr-open,html.pr-open body{overflow:hidden}
      <div class="opts" aria-live="polite"><small>Tus probabilidades de financiamiento</small><div id="pr-res"></div></div>
      <div id="pr-falta"></div>
      <div class="pr-envio" id="pr-envio" hidden>
-      <p class="subh">Envíanos tu informe</p>
-      <p class="why">Con tus respuestas armamos un informe preliminar: requisitos, probabilidades, qué te falta, plan de 90 días y preguntas frecuentes.</p>
+      <p class="subh">Envíanos tus resultados</p>
+      <p class="why">El informe completo de tu evaluación financiera, con tu plan para mejorar paso a paso, lo prepara un promotor. Envíanos tus resultados y te escribimos por WhatsApp.</p>
       <div class="pr-campos"><label>Nombre<input id="pr-nom" autocomplete="name" aria-describedby="pr-nom-e"><span class="pr-e" id="pr-nom-e"></span></label><label>WhatsApp<input id="pr-wa" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="pr-wa-e"><span class="pr-e" id="pr-wa-e"></span></label><label>Correo<input id="pr-mail" type="email" autocomplete="email" aria-describedby="pr-mail-e"><span class="pr-e" id="pr-mail-e"></span></label></div>
-      <div class="pr-cta"><button class="btn" type="button" id="pr-enviar">Enviar mi informe</button><button class="btn ghost2" type="button" id="pr-pdf">Descargar informe</button></div>
+      <div class="pr-cta"><button class="btn" type="button" id="pr-enviar">Enviar mis resultados</button><button class="btn ghost2" type="button" id="pr-pdf" hidden>Descargar informe</button></div>
       <p class="fine" id="pr-msg" aria-live="polite"></p>
      </div>
      <p class="why" id="pr-agnota" style="display:none"></p>
@@ -1070,6 +1070,14 @@ html.pr-open,html.pr-open body{overflow:hidden}
    return doc;
   };
   // Lo mismo en texto, para el correo
+  // Recomendaciones para el equipo, en orden de prioridad, solo con las reglas de Promotor Financiero
+  const recos = (a, res) => {
+   if (res.stop) return planDe(a, res).map((m, i) => (i + 1) + '. ' + m[1] + ' (' + m[2] + ')');
+   const out = res.falta.map(f => f.t + ': ' + f.hacer + ' ' + f.mejora);
+   if ((a.apc === 'b' || a.apc === 'c') && !res.falta.some(f => /APC/.test(f.t))) out.push('Historial de crédito: seguir pagando a tiempo y bajar saldos de tarjetas y préstamos. Un APC más alto abre la hipoteca (600) y el crédito para independientes (700).');
+   if (a.monto === 'ns') out.push('Monto: definir cuánto necesita y para qué, con números, antes de presentarlo al banco.');
+   return out.length ? out.map((t, i) => (i + 1) + '. ' + t) : ['Cumple todo lo que preguntamos: reunir documentos y presentar al banco que mejor encaje.'];
+  };
   const textos = (a, res) => {
    const R = resumenDe(a, res);
    return {
@@ -1085,7 +1093,9 @@ html.pr-open,html.pr-open body{overflow:hidden}
     'Requisitos': ['Aviso: ' + stTxt('aviso', a.aviso), 'APC: ' + stTxt('apc', a.apc), 'Cédula o carnet: ' + stTxt('ced', a.ced), 'Declaraciones: ' + stTxt('decl', a.decl), 'Movimientos: ' + stTxt('mov', a.mov), 'Proyecto: ' + stTxt('proy', a.proy), 'Propiedad: ' + stTxt('prop', a.prop)].join(' | '),
     'Suma puntos': [['ofi','Oficina'],['mail','Correo oficial'],['tel','Teléfono'],['web','Página web']].map(([k, n]) => n + ': ' + (a.extra.includes(k) ? 'Sí' : 'No')).join(' | '),
     'Qué te falta': res.stop ? res.stop : res.falta.length ? res.falta.map(x => x.t).join('; ') : 'Nada de lo que preguntamos',
-    'Plan de 90 días': planDe(a, res).map(m => m[0] + ': ' + m[1]).join(' | '),
+    'Recomendaciones para mejorar (en orden)': recos(a, res).join('\n'),
+    'Plan de 90 días': planDe(a, res).map(m => m[0] + ': ' + m[1] + ' (' + m[2] + ')').join('\n'),
+    'Respuestas': ['Lo que busca: ' + (a.busca ? BUSCA[a.busca] : 'Sin respuesta'), 'Monto: ' + montoDe(a), 'Negocio genera: ' + ingDe(a), 'Ingresos personales: ' + ingpDe(a), 'Tipo: ' + (a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural' : 'Sin respuesta')].join('\n'),
     'Preguntas frecuentes': FAQS.map(q => q[0] + ' ' + q[1]).join(' || '),
     'Aviso': 'Informe preliminar hecho con las respuestas de la prueba en línea. No es una aprobación ni una oferta de ningún banco. Los porcentajes son orientativos.'
    };
@@ -1119,6 +1129,8 @@ html.pr-open,html.pr-open body{overflow:hidden}
 
   // Descargar: baja directo el PDF del informe (hoja legal, mismo diseño); si no se puede, abre la vista de impresión
   const btnPdf = document.getElementById('pr-pdf');
+  // INFORME_INTERNO_V1: el cliente no descarga el informe completo; el equipo lo baja abriendo la web con ?interno=1
+  btnPdf.hidden = !/[?&]interno=1\b/.test(location.search);
   const imprimir = (a, res, c) => {
    rep.innerHTML = '<div class="pf-rep">' + informe(a, res, c) + '</div>';
    const t = document.title; document.title = 'Informe preliminar' + (c.nombre ? ' - ' + c.nombre : '') + ' - Promotor Financiero';
@@ -1168,7 +1180,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
     const el = document.getElementById(primero[0]);
     el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     el.focus({ preventScroll: true });
-    return aviso('Completa tus datos para enviar tu informe.');
+    return aviso('Completa tus datos para enviar tus resultados.');
    }
    btnEnv.disabled = true; aviso('Preparando tu informe…');
    msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -1182,7 +1194,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    try {
     const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.success !== false) { aviso('Listo: recibimos tu informe y te escribiremos por WhatsApp. Guarda tu copia con Descargar informe.'); }
+    if (r.ok && j.success !== false) { aviso('Listo: recibimos tus resultados. Te escribiremos por WhatsApp para coordinar tu evaluación financiera.'); }
     else { aviso('No se pudo enviar ahora. Intenta de nuevo en un momento o escríbenos por WhatsApp.'); btnEnv.disabled = false; }
    } catch (e) { aviso('No se pudo enviar: revisa tu conexión e intenta de nuevo.'); btnEnv.disabled = false; }
   });
