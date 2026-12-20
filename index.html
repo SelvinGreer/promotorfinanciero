@@ -449,7 +449,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
      <p class="tagline">Haz la prueba · 1 minuto</p>
      <h3>¿Qué tan cerca estás de tu financiamiento?</h3>
      <p class="who">Responde una pregunta a la vez y mira tus probabilidades por producto.</p>
-     <ul class="pr-pasos"><li><b>14</b>preguntas cortas</li><li><b>5</b>productos con tu porcentaje</li><li><b>Informe</b>preliminar a tu correo</li></ul>
+     <ul class="pr-pasos"><li><b>14</b>preguntas cortas</li><li><b>6</b>productos con tu porcentaje</li><li><b>Informe</b>preliminar a tu correo</li></ul>
      <button class="btn pr-abrir" type="button" id="pr-abrir" aria-haspopup="dialog">Iniciar evaluación</button>
      <p class="fine">Porcentajes orientativos, no una promesa del banco. No es una aprobación: cada entidad decide con sus propios criterios.</p>
     </div>
@@ -505,7 +505,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   <div class="pr-prog"><span id="pr-paso" aria-live="polite">Pregunta 1 de 11</span><div class="pr-barra"><i id="pr-barra"></i></div></div>
   <div class="pr-body" id="pr-body" tabindex="-1">
      <form class="prueba" onsubmit="return false">
-      <fieldset><legend>1. ¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Hipoteca</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
+      <fieldset><legend>1. ¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Hipoteca</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="int">Interino de construcción</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
       <fieldset><legend>2. ¿Para qué es el financiamiento?</legend><div class="chips"><label class="ch"><input type="radio" name="para" value="capital">Capital de trabajo</label><label class="ch"><input type="radio" name="para" value="equipo">Equipo o inventario</label><label class="ch"><input type="radio" name="para" value="expandir">Expandir o remodelar</label><label class="ch"><input type="radio" name="para" value="propiedad">Comprar una propiedad</label><label class="ch"><input type="radio" name="para" value="deudas">Consolidar deudas</label><label class="ch"><input type="radio" name="para" value="otro">Otro</label></div><input class="pr-txt" id="pr-para-otro" maxlength="120" placeholder="Cuéntanos en pocas palabras (opcional)" aria-label="Para qué es el financiamiento, en pocas palabras"></fieldset>
       <fieldset><legend>3. ¿Cuánto necesitas, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="monto" value="a">Menos de $10,000</label><label class="ch"><input type="radio" name="monto" value="b">$10,000 a $25,000</label><label class="ch"><input type="radio" name="monto" value="c">$25,000 a $50,000</label><label class="ch"><input type="radio" name="monto" value="d">$50,000 a $100,000</label><label class="ch"><input type="radio" name="monto" value="e">$100,000 a $250,000</label><label class="ch"><input type="radio" name="monto" value="f">Más de $250,000</label><label class="ch"><input type="radio" name="monto" value="ns">Aún no lo sé</label></div></fieldset>
       <fieldset><legend>4. ¿Tienes aviso de operación con 2 años o más? Si tu profesión no lleva aviso, cuenta tu idoneidad profesional.</legend><div class="chips"><label class="ch"><input type="radio" name="aviso" value="si">Sí, aviso de 2 años o más</label><label class="ch"><input type="radio" name="aviso" value="ido">Sí, idoneidad vigente con 2 años o más de ejercicio</label><label class="ch"><input type="radio" name="aviso" value="menos">Menos de 2 años</label><label class="ch"><input type="radio" name="aviso" value="no">No tengo</label></div></fieldset>
@@ -746,7 +746,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const DESTINO = 'selvingreer@gmail.com'; // a pedido de Selvin (20 dic): info@ no llega a su Gmail
   const HIPOTECA_APC_600 = true; // true: la hipoteca pide APC de 600 o más; false: basta 570
   const DECL_CORTA = false; // true: sin las declaraciones de 2 años la prueba se detiene como con el aviso
-  const PROD = [['com','Préstamo comercial'],['lin','Línea de crédito'],['tar','Tarjeta de crédito'],['hip','Hipoteca con garantía'],['ind','Crédito para independientes']];
+  const PROD = [['com','Préstamo comercial'],['lin','Línea de crédito'],['tar','Tarjeta de crédito'],['hip','Hipoteca con garantía'],['ind','Crédito para independientes'],['int','Interino de construcción']];
   const FAQS = [
    ['¿Qué es una línea de crédito?','Es un monto que el banco te aprueba y deja disponible. Usas lo que necesitas, cuando lo necesitas, y pagas intereses solo por lo que usas. Lo que vas pagando vuelve a quedar disponible. Sirve mucho para capital de trabajo.'],
    ['¿Qué diferencia hay entre un préstamo comercial y un préstamo personal?','El préstamo comercial es para el negocio: capital de trabajo, equipo, inventario o crecer, y el banco mira las declaraciones y los movimientos del negocio. El préstamo personal que gestionamos se llama crédito para independientes: va a tu nombre como persona natural con aviso de operación y pide un APC de 700. No es para asalariados.'],
@@ -758,7 +758,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   ];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const F = (t, hacer, mejora) => ({ t, hacer, mejora });
-  const BUSCA = { com: 'Préstamo comercial', lin: 'Línea de crédito', hip: 'Hipoteca con garantía', tar: 'Tarjeta de crédito', ind: 'Crédito para independientes (préstamo personal)', otro: 'Otro' };
+  const BUSCA = { com: 'Préstamo comercial', lin: 'Línea de crédito', hip: 'Hipoteca con garantía', tar: 'Tarjeta de crédito', ind: 'Crédito para independientes (préstamo personal)', int: 'Interino de construcción', otro: 'Otro' };
   const PARA = { capital: 'Capital de trabajo', equipo: 'Comprar equipo o inventario', expandir: 'Expandir o remodelar', propiedad: 'Comprar una propiedad', deudas: 'Consolidar deudas', otro: 'Otro' };
   const ING = { a: 'Menos de US$2,000 al mes', b: 'US$2,000 a US$5,000 al mes', c: 'US$5,000 a US$10,000 al mes', d: 'US$10,000 a US$25,000 al mes', e: 'Más de US$25,000 al mes', nd: 'Prefirió no decirlo' }; // INGRESOS_V1: solo se muestra, no cambia los porcentajes
   const ingDe = a => ING[a.ing] || 'Sin respuesta';
@@ -796,11 +796,19 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (a.proy === 'si') p += 8;
    const EXTRA = { ofi: 10, mail: 4, tel: 4, web: 3 }; // la oficina es la que más suma
    a.extra.forEach(k => { p += EXTRA[k] || 0; });
+   // MONTO_VS_INGRESO_V1: lo que pide comparado con lo que genera el negocio (meses de ingresos que representa).
+   // Monto: punto medio del rango. Ingreso: el piso del rango, para no inflarlo. No aplica a la hipoteca (depende de la garantía).
+   const MONTO_MED = { a: 5000, b: 17500, c: 37500, d: 75000, e: 175000, f: 300000 };
+   const ING_PISO = { a: 1000, b: 2000, c: 5000, d: 10000, e: 25000 };
+   const meses = (MONTO_MED[a.monto] && ING_PISO[a.ing]) ? MONTO_MED[a.monto] / ING_PISO[a.ing] : null;
+   const ajMonto = meses == null ? 0 : meses <= 12 ? 3 : meses <= 24 ? 0 : meses <= 36 ? -10 : -20;
    r.com = p + 6;
    r.lin = p - 6 + (a.mov === 'si' ? 10 : 0);
    r.tar = p + 2;
    r.hip = p - 4 + (a.prop === 'si' ? 14 : 0);
    r.ind = p - 6;
+   r.int = p + 6; // INTERINO_V1: misma base que el préstamo comercial; lo de la obra se ve en la reunión
+   ['com','lin','tar','ind','int'].forEach(k => { r[k] += ajMonto; });
    const cap = (ks, m) => ks.forEach(k => { r[k] = Math.min(r[k], m); });
    if (a.decl === 'una') cap(all, 30);
    if (a.decl === 'no') cap(all, 15);
@@ -819,6 +827,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (a.prop === 'hip') falta.push(F('La propiedad en garantía debe estar libre de gravamen: hoy está hipotecada', 'Ver si puedes liberar el gravamen o usar otra propiedad.', 'Abre la hipoteca con garantía.'));
    if (HIPOTECA_APC_600 && a.apc === 'b') falta.push(F('APC de 600 o más, para la hipoteca', 'Pagar a tiempo y bajar saldos para subir tu APC a 600.', 'Abre la hipoteca con garantía.'));
    if (nat && a.apc && a.apc !== 'd') falta.push(F('APC de 700, para crédito para independientes', 'Pagar a tiempo y bajar saldos para llegar a 700 de APC.', 'Abre el crédito para independientes.'));
+   if (ajMonto < 0) falta.push(F('Un monto más acorde a lo que genera tu negocio', 'Pedir un monto menor por ahora, o mostrar más ingresos del negocio en tus declaraciones y movimientos.', 'Sube el préstamo comercial, la línea y la tarjeta.'));
    const sp = [['ofi','oficina o local'],['mail','correo oficial'],['tel','teléfono del negocio'],['web','página web']].filter(([k]) => !a.extra.includes(k)).map(x => x[1]);
    if (sp.length && a.decl && a.mov) falta.push(F('Suma puntos: ' + sp.join(', '), 'Sumar al negocio: ' + sp.join(', ') + '.', 'Los bancos lo valoran.'));
    return { r, falta };
@@ -841,6 +850,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const tabla = (head, rows, cls) => '<table' + (cls ? ' class="' + cls + '"' : '') + '><thead><tr>' + head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   const porque = (k, a) => {
    const d = a.decl !== 'si', m = a.mov !== 'si';
+   if (k === 'int') return (d ? 'Faltan las declaraciones de renta de 2 años.' : m ? 'Faltan 6 meses de movimientos bancarios.' : 'Cumples lo principal: aviso, declaraciones y movimientos.') + ' Lo de la obra se revisa en la reunión.';
    if (k === 'com') return d ? 'Faltan las declaraciones de renta de 2 años.' : m ? 'Faltan 6 meses de movimientos bancarios.' : 'Cumples lo principal: aviso, declaraciones y movimientos.';
    if (k === 'lin') return m ? 'Pide 6 meses de movimientos en la cuenta del negocio.' : d ? 'Faltan las declaraciones de renta de 2 años.' : 'Tus movimientos bancarios la respaldan.';
    if (k === 'tar') return d ? 'Faltan las declaraciones de renta de 2 años.' : 'Va de la mano con tu APC y tus ingresos declarados.';
@@ -1094,7 +1104,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
     const v = res.r[k];
     if (v === null) return '<div class="op op2"><div class="opl"><span>' + n + '</span><em class="no" style="font-size:13px">No aplica</em></div><p class="why">Es para personas naturales con aviso de operación.</p></div>';
     const [c, e] = tone(v);
-    return '<div class="op op2"><div class="opl"><span>' + (k === a0.busca ? '<b>' + n + '</b> · lo que buscas' : n) + '</span><em class="' + e + '">' + v + '%</em></div><div class="bar"><i class="' + c + '" style="width:' + v + '%"></i></div></div>';
+    return '<div class="op op2"><div class="opl"><span>' + (k === a0.busca ? '<b>' + n + '</b> · lo que buscas' : n) + '</span><em class="' + e + '">' + v + '%</em></div><div class="bar"><i class="' + c + '" style="width:' + v + '%"></i></div>' + (k === 'int' ? '<p class="why">Los requisitos de la obra se revisan en la reunión.</p>' : '') + '</div>';
    }).join('');
    lst.innerHTML = res.falta.length ? '<p class="subh">Qué te falta</p><ul>' + res.falta.map(f => '<li>' + f.t + '</li>').join('') + '</ul>' : '<p class="subh">Vas muy bien: con tus papeles listos, el siguiente paso es tu evaluación.</p>';
    cta.hidden = false;
