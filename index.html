@@ -307,6 +307,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
 .pr-nav .btn.ghost2{background:transparent;color:#1d2229;border:1.5px solid #1d2229}
 .pr-nav .btn[disabled]{opacity:.4;cursor:default}
 .pr-nav .btn[hidden]{display:none}
+.btn[hidden]{display:none!important} /* un botón oculto queda oculto aunque .btn le ponga display */
 .pr-dlg .btn:focus-visible,.pr-intro .btn:focus-visible{outline-color:var(--red)}
 #pr-sig{margin-left:auto}
 /* PRUEBA_VENTANA_V2: botones del informe en el pie, aviso de más abajo, campos obligatorios */
