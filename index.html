@@ -1165,10 +1165,9 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (e) e.textContent = t;
   };
   ['pr-nom', 'pr-wa', 'pr-mail'].forEach(id => document.getElementById(id).addEventListener('input', () => { if (document.getElementById(id).classList.contains('pr-mal')) marcar(id, ''); }));
-  btnEnv.addEventListener('click', async () => {
-   const a = read(), res = calc(a); if (!res) return;
+  // Los tres datos son obligatorios: lleva al primero que falte. Devuelve los datos, o null si falta alguno.
+  const validar = () => {
    const c = cliente(), mailIn = document.getElementById('pr-mail');
-   // Los tres datos son obligatorios: lleva al primero que falte
    const faltan = [
     ['pr-nom', !c.nombre, 'Escribe tu nombre.'],
     ['pr-wa', c.wa.replace(/\D/g, '').length < 7, 'Escribe tu número de WhatsApp.'],
@@ -1176,27 +1175,57 @@ html.pr-open,html.pr-open body{overflow:hidden}
    ];
    faltan.forEach(([id, mal, t]) => marcar(id, mal ? t : ''));
    const primero = faltan.find(x => x[1]);
-   if (primero) {
-    const el = document.getElementById(primero[0]);
-    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    el.focus({ preventScroll: true });
-    return aviso('Completa tus datos para enviar tus resultados.');
-   }
-   btnEnv.disabled = true; aviso('Preparando tu informe…');
-   msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
-   // Web3Forms (plan gratis): llega al correo de la cuenta con todo el informe en texto; sin PDF adjunto ni copia al cliente
+   if (!primero) return c;
+   const el = document.getElementById(primero[0]);
+   el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+   el.focus({ preventScroll: true });
+   return null;
+  };
+  // Web3Forms (plan gratis): llega al correo de la cuenta con todo el informe en texto; sin PDF adjunto ni copia al cliente
+  let yaEnviado = false;
+  const enviarW3 = async (a, res, c, agendo) => {
    const fd = new FormData();
    fd.append('access_key', WEB3_KEY);
-   fd.append('subject', 'Informe preliminar – ' + c.wa.replace(/[^\d+]/g, '') + ' – ' + c.nombre);
+   const tel = c.wa.replace(/[^\d+]/g, '');
    fd.append('from_name', 'Promotor Financiero · prueba en línea');
    fd.append('Nombre', c.nombre); fd.append('WhatsApp', c.wa); fd.append('email', c.mail);
-   const tx = textos(a, res, c); Object.keys(tx).forEach(k => fd.append(k, tx[k]));
+   if (agendo && yaEnviado) {
+    // ya teníamos su informe: solo avisamos que agendó
+    fd.append('subject', 'AGENDÓ reunión – ' + tel + ' – ' + c.nombre);
+    fd.append('Aviso', 'El cliente tocó Agendar mi reunión. Su informe completo llegó antes en otro correo.');
+   } else {
+    fd.append('subject', (agendo ? 'AGENDÓ · ' : '') + 'Informe preliminar – ' + tel + ' – ' + c.nombre);
+    if (agendo) fd.append('Agendó', 'Sí: tocó Agendar mi reunión y se le abrió el calendario.');
+    const tx = textos(a, res, c); Object.keys(tx).forEach(k => fd.append(k, tx[k]));
+   }
    try {
-    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' }, keepalive: true });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.success !== false) { aviso('Listo: recibimos tus resultados. Te escribiremos por WhatsApp para coordinar tu evaluación financiera.'); }
-    else { aviso('No se pudo enviar ahora. Intenta de nuevo en un momento o escríbenos por WhatsApp.'); btnEnv.disabled = false; }
-   } catch (e) { aviso('No se pudo enviar: revisa tu conexión e intenta de nuevo.'); btnEnv.disabled = false; }
+    const ok = r.ok && j.success !== false;
+    if (ok) yaEnviado = true;
+    return ok;
+   } catch (e) { return false; }
+  };
+  btnEnv.addEventListener('click', async () => {
+   const a = read(), res = calc(a); if (!res) return;
+   const c = validar();
+   if (!c) return aviso('Completa tus datos para enviar tus resultados.');
+   btnEnv.disabled = true; aviso('Enviando…');
+   msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+   const ok = await enviarW3(a, res, c, false);
+   if (ok) aviso('Listo: recibimos tus resultados. Te escribiremos por WhatsApp para coordinar tu evaluación financiera.');
+   else { aviso('No se pudo enviar ahora. Intenta de nuevo en un momento o escríbenos por WhatsApp.'); btnEnv.disabled = false; }
+  });
+  // AGENDA_ENVIA_V1: al tocar Agendar, primero pide los datos que falten, abre el calendario y manda el informe a info@
+  document.getElementById('pr-agenda').addEventListener('click', e => {
+   e.preventDefault();
+   const a = read(), res = calc(a); if (!res) return;
+   const c = validar();
+   if (!c) return aviso('Antes de agendar, completa tus datos para que tengamos tu informe en la cita.');
+   const win = window.open(CAL_URL, '_blank');
+   if (win) { try { win.opener = null; } catch (er) {} }
+   aviso('Abrimos el calendario para que elijas tu cita. También enviamos tus resultados.');
+   enviarW3(a, res, c, true).then(() => { if (!win) location.href = CAL_URL; });
   });
   // Enlace con datos del cliente: ?tel=50760000000&nombre=Juan#prueba rellena WhatsApp y nombre (se pueden editar)
   {
