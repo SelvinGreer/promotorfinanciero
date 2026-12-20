@@ -1000,7 +1000,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    // 2. APC
    const pasa = min => a.apc === 'ns' ? { t: 'Por confirmar', d: 'y' } : ({ a: 0, b: 570, c: 600, d: 700 }[a.apc] || 0) >= min ? { t: 'Lo pasas', d: 'g' } : { t: 'Aún no llegas', d: 'r' };
    h2('2. Tu historial de crédito (APC)');
-   tabla(['Punto', 'Resultado'], [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', cel(pasa(570))], ['Hipoteca con garantía: 600 o más', cel(pasa(600))], ['Crédito para independientes: 700', nat ? cel(pasa(700)) : 'No aplica a sociedades']], { 0: { cellWidth: CW * 0.5 } });
+   tabla(['Punto', 'Resultado'], [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', cel(pasa(570))], ['Hipoteca con garantía: 600 o más', cel(pasa(600))], ['Crédito para independientes: 700', nat ? cel(pasa(700)) : 'No aplica a sociedades']], { 0: { cellWidth: CW * 0.6 } });
    // 3. requisitos
    h2('3. Requisitos');
    tabla(['Requisito', 'Tu estado'], req.map(([k, n]) => [n, cel(lb(k, a[k]))]).concat([['Propiedad libre de gravamen (sobre todo para hipoteca)', cel(lb('prop', a.prop))]]), { 0: { cellWidth: CW * 0.6 } });
