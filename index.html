@@ -449,7 +449,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
      <p class="tagline">Haz la prueba · 1 minuto</p>
      <h3>¿Qué tan cerca estás de tu financiamiento?</h3>
      <p class="who">Responde una pregunta a la vez y mira tus probabilidades por producto.</p>
-     <ul class="pr-pasos"><li><b>11</b>preguntas cortas</li><li><b>5</b>productos con tu porcentaje</li><li><b>Informe</b>preliminar a tu correo</li></ul>
+     <ul class="pr-pasos"><li><b>14</b>preguntas cortas</li><li><b>5</b>productos con tu porcentaje</li><li><b>Informe</b>preliminar a tu correo</li></ul>
      <button class="btn pr-abrir" type="button" id="pr-abrir" aria-haspopup="dialog">Iniciar evaluación</button>
      <p class="fine">Porcentajes orientativos, no una promesa del banco. No es una aprobación: cada entidad decide con sus propios criterios.</p>
     </div>
@@ -507,15 +507,18 @@ html.pr-open,html.pr-open body{overflow:hidden}
      <form class="prueba" onsubmit="return false">
       <fieldset><legend>1. ¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Hipoteca</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
       <fieldset><legend>2. ¿Para qué es el financiamiento?</legend><div class="chips"><label class="ch"><input type="radio" name="para" value="capital">Capital de trabajo</label><label class="ch"><input type="radio" name="para" value="equipo">Equipo o inventario</label><label class="ch"><input type="radio" name="para" value="expandir">Expandir o remodelar</label><label class="ch"><input type="radio" name="para" value="propiedad">Comprar una propiedad</label><label class="ch"><input type="radio" name="para" value="deudas">Consolidar deudas</label><label class="ch"><input type="radio" name="para" value="otro">Otro</label></div><input class="pr-txt" id="pr-para-otro" maxlength="120" placeholder="Cuéntanos en pocas palabras (opcional)" aria-label="Para qué es el financiamiento, en pocas palabras"></fieldset>
-      <fieldset><legend>3. ¿Tienes aviso de operación con 2 años o más? Si tu profesión no lleva aviso, cuenta tu idoneidad profesional.</legend><div class="chips"><label class="ch"><input type="radio" name="aviso" value="si">Sí, aviso de 2 años o más</label><label class="ch"><input type="radio" name="aviso" value="ido">Sí, idoneidad vigente con 2 años o más de ejercicio</label><label class="ch"><input type="radio" name="aviso" value="menos">Menos de 2 años</label><label class="ch"><input type="radio" name="aviso" value="no">No tengo</label></div></fieldset>
-      <fieldset><legend>4. ¿Cuál es tu score de la APC?</legend><div class="chips"><label class="ch"><input type="radio" name="apc" value="a">Menos de 570</label><label class="ch"><input type="radio" name="apc" value="b">570 a 599</label><label class="ch"><input type="radio" name="apc" value="c">600 a 699</label><label class="ch"><input type="radio" name="apc" value="d">700 o más</label><label class="ch"><input type="radio" name="apc" value="ns">No lo sé</label></div></fieldset>
-      <fieldset><legend>5. ¿Cómo operas?</legend><div class="chips"><label class="ch"><input type="radio" name="perfil" value="nat">Persona natural</label><label class="ch"><input type="radio" name="perfil" value="soc">Sociedad anónima</label></div></fieldset>
-      <fieldset><legend>6. ¿Tienes las declaraciones de renta de los 2 últimos años?</legend><div class="chips"><label class="ch"><input type="radio" name="decl" value="si">Sí</label><label class="ch"><input type="radio" name="decl" value="una">Solo una</label><label class="ch"><input type="radio" name="decl" value="no">No</label></div></fieldset>
-      <fieldset><legend>7. ¿Tienes 6 meses de movimientos en la cuenta del negocio?</legend><div class="chips"><label class="ch"><input type="radio" name="mov" value="si">Sí</label><label class="ch"><input type="radio" name="mov" value="parcial">Menos de 6 meses</label><label class="ch"><input type="radio" name="mov" value="no">No</label></div></fieldset>
-      <fieldset><legend>8. ¿Tienes cédula panameña, o carnet de residencia vigente si eres extranjero?</legend><div class="chips"><label class="ch"><input type="radio" name="ced" value="si">Sí</label><label class="ch"><input type="radio" name="ced" value="no">No</label></div></fieldset>
-      <fieldset><legend>9. ¿Tienes un proyecto o plan claro para el dinero?</legend><div class="chips"><label class="ch"><input type="radio" name="proy" value="si">Sí</label><label class="ch"><input type="radio" name="proy" value="no">No</label></div></fieldset>
-      <fieldset><legend>10. ¿Tienes una propiedad para dar en garantía?</legend><div class="chips"><label class="ch"><input type="radio" name="prop" value="si">Sí, libre de gravamen</label><label class="ch"><input type="radio" name="prop" value="hip">Sí, pero está hipotecada</label><label class="ch"><input type="radio" name="prop" value="no">No tengo</label></div></fieldset>
-      <fieldset><legend>11. Suman puntos: ¿qué tiene tu negocio? Marca todo lo que aplique.</legend><div class="chips"><label class="ch"><input type="checkbox" name="extra" value="ofi">Oficina o local</label><label class="ch"><input type="checkbox" name="extra" value="mail">Correo oficial</label><label class="ch"><input type="checkbox" name="extra" value="tel">Teléfono del negocio</label><label class="ch"><input type="checkbox" name="extra" value="web">Página web</label></div></fieldset>
+      <fieldset><legend>3. ¿Cuánto necesitas, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="monto" value="a">Menos de $10,000</label><label class="ch"><input type="radio" name="monto" value="b">$10,000 a $25,000</label><label class="ch"><input type="radio" name="monto" value="c">$25,000 a $50,000</label><label class="ch"><input type="radio" name="monto" value="d">$50,000 a $100,000</label><label class="ch"><input type="radio" name="monto" value="e">$100,000 a $250,000</label><label class="ch"><input type="radio" name="monto" value="f">Más de $250,000</label><label class="ch"><input type="radio" name="monto" value="ns">Aún no lo sé</label></div></fieldset>
+      <fieldset><legend>4. ¿Tienes aviso de operación con 2 años o más? Si tu profesión no lleva aviso, cuenta tu idoneidad profesional.</legend><div class="chips"><label class="ch"><input type="radio" name="aviso" value="si">Sí, aviso de 2 años o más</label><label class="ch"><input type="radio" name="aviso" value="ido">Sí, idoneidad vigente con 2 años o más de ejercicio</label><label class="ch"><input type="radio" name="aviso" value="menos">Menos de 2 años</label><label class="ch"><input type="radio" name="aviso" value="no">No tengo</label></div></fieldset>
+      <fieldset><legend>5. ¿Cuál es tu score de la APC?</legend><div class="chips"><label class="ch"><input type="radio" name="apc" value="a">Menos de 570</label><label class="ch"><input type="radio" name="apc" value="b">570 a 599</label><label class="ch"><input type="radio" name="apc" value="c">600 a 699</label><label class="ch"><input type="radio" name="apc" value="d">700 o más</label><label class="ch"><input type="radio" name="apc" value="ns">No lo sé</label></div></fieldset>
+      <fieldset><legend>6. ¿Cómo operas?</legend><div class="chips"><label class="ch"><input type="radio" name="perfil" value="nat">Persona natural</label><label class="ch"><input type="radio" name="perfil" value="soc">Sociedad anónima</label></div></fieldset>
+      <fieldset><legend>7. ¿Tienes las declaraciones de renta de los 2 últimos años?</legend><div class="chips"><label class="ch"><input type="radio" name="decl" value="si">Sí</label><label class="ch"><input type="radio" name="decl" value="una">Solo una</label><label class="ch"><input type="radio" name="decl" value="no">No</label></div></fieldset>
+      <fieldset><legend>8. ¿Tienes 6 meses de movimientos en la cuenta del negocio?</legend><div class="chips"><label class="ch"><input type="radio" name="mov" value="si">Sí</label><label class="ch"><input type="radio" name="mov" value="parcial">Menos de 6 meses</label><label class="ch"><input type="radio" name="mov" value="no">No</label></div></fieldset>
+      <fieldset><legend>9. ¿Cuánto genera tu negocio al mes, en promedio?</legend><div class="chips"><label class="ch"><input type="radio" name="ing" value="a">Menos de $2,000</label><label class="ch"><input type="radio" name="ing" value="b">$2,000 a $5,000</label><label class="ch"><input type="radio" name="ing" value="c">$5,000 a $10,000</label><label class="ch"><input type="radio" name="ing" value="d">$10,000 a $25,000</label><label class="ch"><input type="radio" name="ing" value="e">Más de $25,000</label><label class="ch"><input type="radio" name="ing" value="nd">Prefiero no decirlo</label></div></fieldset>
+      <fieldset><legend>10. ¿Y cuánto ganas tú al mes? Tus ingresos personales, en promedio.</legend><div class="chips"><label class="ch"><input type="radio" name="ingp" value="a">Menos de $1,000</label><label class="ch"><input type="radio" name="ingp" value="b">$1,000 a $2,500</label><label class="ch"><input type="radio" name="ingp" value="c">$2,500 a $5,000</label><label class="ch"><input type="radio" name="ingp" value="d">$5,000 a $10,000</label><label class="ch"><input type="radio" name="ingp" value="e">Más de $10,000</label><label class="ch"><input type="radio" name="ingp" value="nd">Prefiero no decirlo</label></div></fieldset>
+      <fieldset><legend>11. ¿Tienes cédula panameña, o carnet de residencia vigente si eres extranjero?</legend><div class="chips"><label class="ch"><input type="radio" name="ced" value="si">Sí</label><label class="ch"><input type="radio" name="ced" value="no">No</label></div></fieldset>
+      <fieldset><legend>12. ¿Tienes un proyecto o plan claro para el dinero?</legend><div class="chips"><label class="ch"><input type="radio" name="proy" value="si">Sí</label><label class="ch"><input type="radio" name="proy" value="no">No</label></div></fieldset>
+      <fieldset><legend>13. ¿Tienes una propiedad para dar en garantía?</legend><div class="chips"><label class="ch"><input type="radio" name="prop" value="si">Sí, libre de gravamen</label><label class="ch"><input type="radio" name="prop" value="hip">Sí, pero está hipotecada</label><label class="ch"><input type="radio" name="prop" value="no">No tengo</label></div></fieldset>
+      <fieldset><legend>14. Suman puntos: ¿qué tiene tu negocio? Marca todo lo que aplique.</legend><div class="chips"><label class="ch"><input type="checkbox" name="extra" value="ofi">Oficina o local</label><label class="ch"><input type="checkbox" name="extra" value="mail">Correo oficial</label><label class="ch"><input type="checkbox" name="extra" value="tel">Teléfono del negocio</label><label class="ch"><input type="checkbox" name="extra" value="web">Página web</label></div></fieldset>
      </form>
      <div id="pr-final" hidden>
      <div class="opts" aria-live="polite"><small>Tus probabilidades de financiamiento</small><div id="pr-res"></div></div>
@@ -757,6 +760,12 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const F = (t, hacer, mejora) => ({ t, hacer, mejora });
   const BUSCA = { com: 'Préstamo comercial', lin: 'Línea de crédito', hip: 'Hipoteca con garantía', tar: 'Tarjeta de crédito', ind: 'Crédito para independientes (préstamo personal)', otro: 'Otro' };
   const PARA = { capital: 'Capital de trabajo', equipo: 'Comprar equipo o inventario', expandir: 'Expandir o remodelar', propiedad: 'Comprar una propiedad', deudas: 'Consolidar deudas', otro: 'Otro' };
+  const ING = { a: 'Menos de US$2,000 al mes', b: 'US$2,000 a US$5,000 al mes', c: 'US$5,000 a US$10,000 al mes', d: 'US$10,000 a US$25,000 al mes', e: 'Más de US$25,000 al mes', nd: 'Prefirió no decirlo' }; // INGRESOS_V1: solo se muestra, no cambia los porcentajes
+  const ingDe = a => ING[a.ing] || 'Sin respuesta';
+  const INGP = { a: 'Menos de US$1,000 al mes', b: 'US$1,000 a US$2,500 al mes', c: 'US$2,500 a US$5,000 al mes', d: 'US$5,000 a US$10,000 al mes', e: 'Más de US$10,000 al mes', nd: 'Prefirió no decirlo' };
+  const ingpDe = a => INGP[a.ingp] || 'Sin respuesta';
+  const MONTO = { a: 'Menos de US$10,000', b: 'US$10,000 a US$25,000', c: 'US$25,000 a US$50,000', d: 'US$50,000 a US$100,000', e: 'US$100,000 a US$250,000', f: 'Más de US$250,000', ns: 'Aún no lo sabe' };
+  const montoDe = a => MONTO[a.monto] || 'Sin respuesta';
   const paraDe = a => a.para ? PARA[a.para] + (a.paraTxt ? ': ' + a.paraTxt : '') : (a.paraTxt || 'Sin respuesta');
   const AGENDA_MIN = 60; // % mínimo en lo que busca para poder agendar la reunión (Selvin: "para ver")
   const CAL_URL = 'https://calendly.com/promotorfinanciero/30min';
@@ -870,8 +879,8 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const enc = [['Cliente', nom]];
    if (c.wa) enc.push(['WhatsApp', esc(c.wa)]);
    if (c.mail) enc.push(['Correo', esc(c.mail)]);
-   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', esc(paraDe(a))]);
-   enc.push(['Tipo', a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural con aviso de operación' : 'Sin respuesta'], ['Fecha', fecha], ['Preparado por', 'Promotor Financiero']);
+   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', esc(paraDe(a))], ['Monto que necesita', montoDe(a)]);
+   enc.push(['Tipo', a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural con aviso de operación' : 'Sin respuesta'], ['Negocio genera al mes', ingDe(a)], ['Ingresos personales al mes', ingpDe(a)], ['Fecha', fecha], ['Preparado por', 'Promotor Financiero']);
    h += '<h2>Encabezado</h2>' + tabla(['Campo','Dato'], enc, 'c2');
    let txt;
    if (res.stop) txt = res.stop.replace('Hoy no aplica: p', 'P') + ' Cuando lo tengas, vuelve a hacer la prueba y te decimos con qué producto avanzar.';
@@ -981,8 +990,8 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const enc = [['Cliente', nom]];
    if (c.wa) enc.push(['WhatsApp', c.wa]);
    if (c.mail) enc.push(['Correo', c.mail]);
-   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', paraDe(a)]);
-   enc.push(['Tipo', a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural con aviso de operación' : 'Sin respuesta'], ['Fecha', fecha], ['Preparado por', 'Promotor Financiero']);
+   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', paraDe(a)], ['Monto que necesita', montoDe(a)]);
+   enc.push(['Tipo', a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural con aviso de operación' : 'Sin respuesta'], ['Negocio genera al mes', ingDe(a)], ['Ingresos personales al mes', ingpDe(a)], ['Fecha', fecha], ['Preparado por', 'Promotor Financiero']);
    h2('Encabezado'); tabla(['Campo', 'Dato'], enc, { 0: { cellWidth: CW * 0.32 } });
    // 1. resumen
    let txt;
@@ -1057,7 +1066,10 @@ html.pr-open,html.pr-open body{overflow:hidden}
     'Lo que busca': a.busca ? BUSCA[a.busca] : 'Sin respuesta',
     'Puede agendar': puedeAgendar(a, res) ? 'Sí, llega al mínimo de ' + AGENDA_MIN + '%' : 'No todavía',
     'Para qué es': paraDe(a),
+    'Monto que necesita': montoDe(a),
     'Tipo': a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural con aviso de operación' : 'Sin respuesta',
+    'Negocio genera al mes': ingDe(a),
+    'Ingresos personales al mes': ingpDe(a),
     'Probabilidades': PROD.map(([k, n]) => n + ': ' + (res.stop ? '0%' : res.r[k] === null ? 'No aplica' : res.r[k] + '%')).join(' | '),
     'Requisitos': ['Aviso: ' + stTxt('aviso', a.aviso), 'APC: ' + stTxt('apc', a.apc), 'Cédula o carnet: ' + stTxt('ced', a.ced), 'Declaraciones: ' + stTxt('decl', a.decl), 'Movimientos: ' + stTxt('mov', a.mov), 'Proyecto: ' + stTxt('proy', a.proy), 'Propiedad: ' + stTxt('prop', a.prop)].join(' | '),
     'Suma puntos': [['ofi','Oficina'],['mail','Correo oficial'],['tel','Teléfono'],['web','Página web']].map(([k, n]) => n + ': ' + (a.extra.includes(k) ? 'Sí' : 'No')).join(' | '),
