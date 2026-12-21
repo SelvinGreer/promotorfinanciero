@@ -315,6 +315,14 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
 #pr-interno .pi-reco h2{font:700 15px/1.3 Inter,sans-serif;color:#c8121a;margin:0 0 6px}
 #pr-interno .pi-reco p{margin:0 0 6px;font-size:14px;line-height:1.45;color:#1d2229}
 #pr-interno .pi-reco .sm{font-size:12.5px;color:#5b626c}
+/* CAMBIOS_V1: franja cuando la persona cambió respuestas después de ver su resultado */
+#pr-interno .pi-cambio{border-left:6px solid #c8121a;background:#fbe3e4}
+#pr-interno .pi-cambio h2{font:800 16px/1.3 Inter,sans-serif;color:#7d1418;margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+#pr-interno .pi-cambio p{margin:0 0 6px;font-size:14px;line-height:1.45;color:#1d2229}
+#pr-interno .pi-cambio table{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:13.5px;background:#fff}
+#pr-interno .pi-cambio th,#pr-interno .pi-cambio td{border:1px solid #e7c3c5;padding:6px 8px;text-align:left;vertical-align:top;color:#1d2229;background:#fff}
+#pr-interno .pi-cambio th{background:#f6d3d5;color:#7d1418;font-weight:700}
+#pr-interno .pi-cambio td.ah{font-weight:700;color:#7d1418}
 @media(max-width:600px){#pr-interno .pi-hoja{padding:14px}#pr-interno .pf-rep table{font-size:8.5pt}}
 /* PRUEBA_VENTANA_V1: evaluación en ventana emergente, una pregunta a la vez */
 .pr-intro .who{margin-bottom:12px}
@@ -1229,17 +1237,15 @@ html.pr-open,html.pr-open body{overflow:hidden}
    fd.append('access_key', WEB3_KEY);
    const tel = c.wa.replace(/[^\d+]/g, '');
    fd.append('from_name', 'Promotor Financiero · prueba en línea');
+   // CAMBIOS_V1: si cambió respuestas después de ver su primer resultado, va arriba de todo
+   const cb = cambiosDe(leerPrimer(), a, res);
+   if (cb) fd.append('⚠ CAMBIÓ RESPUESTAS', cambiosTexto(cb));
    fd.append('Nombre', c.nombre); fd.append('WhatsApp', c.wa); fd.append('email', c.mail);
-   try { fd.append('Ver informe completo', enlaceInforme(a, c)); } catch (e) {}
-   if (agendo && yaEnviado) {
-    // ya teníamos su informe: solo avisamos que agendó
-    fd.append('subject', 'AGENDÓ reunión – ' + tel + ' – ' + c.nombre);
-    fd.append('Aviso', 'El cliente tocó Agendar mi reunión. Su informe completo llegó antes en otro correo.');
-   } else {
-    fd.append('subject', (agendo ? 'AGENDÓ · ' : '') + 'Informe preliminar – ' + tel + ' – ' + c.nombre);
-    if (agendo) fd.append('Agendó', 'Sí: tocó Agendar mi reunión y se le abrió el calendario.');
-    const tx = textos(a, res, c); Object.keys(tx).forEach(k => fd.append(k, tx[k]));
-   }
+   try { fd.append('Ver informe completo', enlaceInforme(a, c, cb)); } catch (e) {}
+   // AGENDA_INFORME_V2: al agendar siempre va el informe completo con las respuestas finales (antes solo iba el aviso)
+   fd.append('subject', (agendo ? 'AGENDÓ · ' : '') + (cb ? 'CAMBIÓ RESPUESTAS · ' : '') + 'Informe preliminar – ' + tel + ' – ' + c.nombre);
+   if (agendo) fd.append('Agendó', 'Sí: tocó Agendar y se le abrió el calendario.' + (yaEnviado ? ' Ya había enviado sus resultados antes en esta visita; este informe trae sus respuestas finales.' : ''));
+   const tx = textos(a, res, c); Object.keys(tx).forEach(k => fd.append(k, tx[k]));
    try {
     const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' }, keepalive: true });
     const j = await r.json().catch(() => ({}));
@@ -1285,7 +1291,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const CLAVES = ['busca','para','monto','aviso','apc','perfil','decl','mov','ing','ingp','ced','proy','prop','aval'];
   const b64u = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const deB64u = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
-  const enlaceInforme = (a, c) => {
+  const enlaceInforme = (a, c, cb) => {
    const o = { v: 1 };
    CLAVES.forEach(k => { if (a[k]) o[k] = a[k]; });
    if (a.extra && a.extra.length) o.x = a.extra.join('.');
@@ -1293,8 +1299,79 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (c.nombre) o.n = c.nombre.slice(0, 80);
    if (c.wa) o.w = c.wa.slice(0, 30);
    if (c.mail) o.m = c.mail.slice(0, 100);
+   if (cb) o.p = { t: cb.p.t, a: cb.p.a, pct: cb.p.pct, puede: !!cb.p.puede, c: !!cb.p.c, v: cb.vistos };
    return 'https://promotorfinanciero.com/?interno=1#r=' + b64u(JSON.stringify(o));
   };
+  // CAMBIOS_V1: guarda en este navegador el primer resultado que la persona vio (respuestas, % y hora).
+  // Si después vuelve atrás y cambia respuestas, el correo a info@ y el informe del enlace traen arriba una franja
+  // "CAMBIÓ RESPUESTAS" con el antes y el después. No bloquea al cliente ni le muestra nada.
+  // Solo ve lo de este navegador: otro celular, otro navegador o el modo incógnito empiezan de cero.
+  const PRIMER_KEY = 'pf_primer_v1', PRIMER_DIAS = 90;
+  const esInterno = () => /[?&]interno=1\b/.test(location.search) || !document.getElementById('pr-interno').hidden;
+  const fotoDe = a => {
+   const o = {};
+   CLAVES.forEach(k => { if (a[k]) o[k] = a[k]; });
+   if (a.extra && a.extra.length) o.x = a.extra.slice().sort().join('.');
+   return o;
+  };
+  const leerPrimer = () => {
+   if (esInterno()) return null;
+   try {
+    const p = JSON.parse(localStorage.getItem(PRIMER_KEY) || 'null');
+    if (!p || typeof p !== 'object' || !p.a || !p.t || !Array.isArray(p.v)) return null;
+    if (Date.now() - p.t > PRIMER_DIAS * 864e5) { localStorage.removeItem(PRIMER_KEY); return null; }
+    return p;
+   } catch (e) { return null; }
+  };
+  // Se llama cada vez que se muestra la pantalla del resultado
+  const vioResultado = () => {
+   if (esInterno()) return;
+   const a = read(), res = calc(a); if (!res) return;
+   const pct = res.stop ? 0 : pctBusca(a, res), f = fotoDe(a), firma = JSON.stringify(f), t = Date.now();
+   let p = leerPrimer();
+   if (!p) p = { t, a: f, pct, puede: puedeAgendar(a, res), c: !res.stop && completo(a), v: [] };
+   const ult = p.v[p.v.length - 1];
+   if (!ult || ult.f !== firma) { p.v.push({ t, pct, f: firma }); if (p.v.length > 8) p.v.splice(1, 1); }
+   try { localStorage.setItem(PRIMER_KEY, JSON.stringify(p)); } catch (e) {}
+  };
+  const CAMPOS = [['decl','Declaraciones de renta'],['apc','APC'],['aviso','Aviso de operación'],['ced','Cédula o carnet'],['mov','Movimientos bancarios'],['ing','Negocio genera al mes'],['ingp','Ingresos personales al mes'],['monto','Monto que necesita'],['busca','Lo que busca'],['perfil','Tipo'],['proy','Proyecto o plan'],['prop','Propiedad'],['aval','Avalúo'],['x','Suma puntos'],['para','Para qué es']];
+  const EXTRA_N = { ofi: 'Oficina o local', mail: 'Correo oficial', tel: 'Teléfono del negocio', web: 'Página web' };
+  const valTxt = (k, v) => {
+   if (!v) return k === 'x' ? 'Ninguno' : 'Sin respuesta';
+   if (LB[k]) return stTxt(k, v);
+   const M = { busca: BUSCA, monto: MONTO, ing: ING, ingp: INGP, para: PARA, perfil: { soc: 'Sociedad anónima', nat: 'Persona natural con aviso de operación' } }[k];
+   if (M) return M[v] || String(v);
+   if (k === 'x') return String(v).split('.').map(e => EXTRA_N[e] || e).join(', ');
+   return String(v);
+  };
+  // Devuelve null si no cambió nada; si cambió, el antes y el después
+  const cambiosDe = (p, a, res) => {
+   if (!p || !p.a || typeof p.a !== 'object' || !res) return null;
+   const ahora = fotoDe(a);
+   const dif = CAMPOS.filter(([k]) => {
+    const x = typeof p.a[k] === 'string' ? p.a[k] : '', y = ahora[k] || '';
+    if (x === y) return false;
+    return !!x || (!!p.c && k !== 'aval'); // si el primer resultado salió a mitad (un corte), solo cuenta lo que ya había contestado
+   }).map(([k, n]) => ({ n, antes: valTxt(k, p.a[k]), ahora: valTxt(k, ahora[k]) }));
+   if (!dif.length) return null;
+   const vistos = (Array.isArray(p.v) ? p.v : []).map(x => typeof x === 'number' ? x : x && x.pct).filter(x => typeof x === 'number').slice(0, 8);
+   return { p, dif, vistos, pct: res.stop ? 0 : pctBusca(a, res), puede: puedeAgendar(a, res) };
+  };
+  const fechaPA = t => { try { return new Date(t).toLocaleString('es-PA', { timeZone: 'America/Panama', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+  const agTxt = ok => ok ? 'sí podía agendar' : 'no podía agendar';
+  const cambiosTexto = cb => [
+   'Cambió sus respuestas después de ver su resultado. Confirma con documentos lo que cambió antes de la reunión.',
+   'Primer resultado que vio: ' + cb.p.pct + '% en lo que busca, ' + agTxt(cb.p.puede) + ' (' + fechaPA(cb.p.t) + ').',
+   'Resultado con las respuestas finales: ' + cb.pct + '% en lo que busca, ' + agTxt(cb.puede).replace('podía', 'puede') + '.',
+   'Lo que cambió:'
+  ].concat(cb.dif.map(d => '• ' + d.n + ': antes «' + d.antes + '», ahora «' + d.ahora + '»'))
+   .concat(cb.vistos.length > 1 ? ['Resultados que vio en este celular o computadora: ' + cb.vistos.map(v => v + '%').join(' → ')] : [])
+   .join('\n');
+  const cambiosHtml = cb => '<div class="pi-hoja pi-cambio"><h2>Cambió respuestas después de ver su resultado</h2>'
+   + '<p>Primer resultado que vio: <b>' + esc(cb.p.pct) + '%</b> en lo que busca, ' + agTxt(cb.p.puede) + (cb.p.t ? ' (' + esc(fechaPA(cb.p.t)) + ')' : '') + '.<br>Con las respuestas finales: <b>' + esc(cb.pct) + '%</b>, ' + agTxt(cb.puede).replace('podía', 'puede') + '.</p>'
+   + '<table><thead><tr><th>Pregunta</th><th>Antes</th><th>Ahora</th></tr></thead><tbody>' + cb.dif.map(d => '<tr><td>' + esc(d.n) + '</td><td>' + esc(d.antes) + '</td><td class="ah">' + esc(d.ahora) + '</td></tr>').join('') + '</tbody></table>'
+   + (cb.vistos.length > 1 ? '<p>Resultados que vio en su celular o computadora: ' + esc(cb.vistos.map(v => v + '%').join(' → ')) + '</p>' : '')
+   + '<p class="sm">El informe de abajo usa las respuestas finales. Confirma con documentos lo que cambió.</p></div>';
   const interno = document.getElementById('pr-interno'), piMsg = document.getElementById('pi-msg');
   const cargarEnlace = () => {
    const m = /^#r=([A-Za-z0-9_-]+)/.exec(location.hash);
@@ -1317,7 +1394,8 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (!res) { document.getElementById('pi-pdf').hidden = true; cuerpo.innerHTML = '<div class="pi-hoja pi-reco"><h2>Este enlace no trae respuestas</h2><p>Abre el enlace entero del correo.</p></div>'; return true; }
    const c = cliente();
    document.title = 'Informe completo' + (c.nombre ? ' - ' + c.nombre : '') + ' - Promotor Financiero';
-   cuerpo.innerHTML = '<div class="pi-hoja pi-reco"><h2>Recomendaciones para mejorar (solo para el equipo)</h2>' + recos(a, res).map(t => '<p>' + esc(t) + '</p>').join('') + '<p class="sm">Esto no va en el informe del cliente. Descargar informe baja el PDF de 2 hojas.</p></div><div class="pi-hoja"><div class="pf-rep">' + informe(a, res, c) + '</div></div>';
+   const cbL = (o.p && typeof o.p === 'object') ? cambiosDe({ t: typeof o.p.t === 'number' ? o.p.t : 0, a: o.p.a, pct: Number(o.p.pct) || 0, puede: !!o.p.puede, c: !!o.p.c, v: Array.isArray(o.p.v) ? o.p.v : [] }, a, res) : null;
+   cuerpo.innerHTML = (cbL ? cambiosHtml(cbL) : '') + '<div class="pi-hoja pi-reco"><h2>Recomendaciones para mejorar (solo para el equipo)</h2>' + recos(a, res).map(t => '<p>' + esc(t) + '</p>').join('') + '<p class="sm">Esto no va en el informe del cliente. Descargar informe baja el PDF de 2 hojas.</p></div><div class="pi-hoja"><div class="pf-rep">' + informe(a, res, c) + '</div></div>';
    cuerpo.scrollTop = 0;
    document.getElementById('pi-cerrar').focus({ preventScroll: true });
    return true;
@@ -1365,7 +1443,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    bSig.hidden = enFin;
    if (!enFin) { bSig.textContent = sigDe(paso) === TOTAL ? 'Ver mi resultado' : 'Siguiente'; bSig.disabled = !respondido(paso); }
    cuerpo.scrollTop = 0;
-   if (enFin) draw();
+   if (enFin) { draw(); if (!modal.hidden) vioResultado(); }
    pie();
    verMas();
   };
