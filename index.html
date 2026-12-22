@@ -335,6 +335,14 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
 @media(max-width:600px){#pr-interno .pi-hoja{padding:14px}#pr-interno .pf-rep table{font-size:8.5pt}}
 /* PRUEBA_VENTANA_V1: evaluación en ventana emergente, una pregunta a la vez */
 .pr-intro .who{margin-bottom:12px}
+/* EV_UNIDO_V1: un solo cuadro con lo que recibes y el botón de iniciar */
+.ev-box{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden;max-width:1200px;margin:0 auto}
+.ev-box .ev-recibes,.ev-box .ev-inicio{padding:clamp(22px,2.4vw,34px)}
+.ev-box .ev-inicio{background:#fbfaf7;border-left:1px solid #e2ddd3}
+.ev-box .ev-txt{font-size:15px;line-height:1.5;color:#4b525c;margin:0;max-width:52ch}
+.ev-box .ev-grid li{background:#fff;border-color:#e2ddd3;color:#1d2229}
+.ev-box .ev-grid svg{stroke:var(--red)}
+@media(max-width:900px){.ev-box{grid-template-columns:minmax(0,1fr)}.ev-box .ev-inicio{order:-1;border-left:0;border-bottom:1px solid #e2ddd3}}
 .pr-pasos{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pr-pasos li{background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.3;color:#5b626c}
 .pr-pasos b{display:block;font:800 18px/1.15 Archivo,sans-serif;color:#1d2229;margin-bottom:2px}
@@ -492,19 +500,22 @@ html.pr-open,html.pr-open body{overflow:hidden}
 
  <section id="evaluacion">
   <div class="row">
-   <div class="l">
-    <div class="sec-h"><h2 class="split">Qué recibes con tu evaluación</h2>
-    <p class="mute">Un informe por escrito con tus números: dónde estás, qué te encaja y qué hacer si hoy no calificas. La evaluación tiene un costo, según tu perfil.</p></div>
-    <ul class="ev-grid"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0M12 16l4-5M3 20h18"/></svg><span>Historial de crédito (APC)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 14l2 2 3.5-4"/></svg><span>Requisitos que cumples</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><span>Aviso y declaraciones</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13.5h.01"/></svg><span>Movimientos bancarios</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Lo que suma puntos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span>Tus probabilidades</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Qué te falta</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Plan de 90 días</span></li></ul>
-   </div>
-   <div class="r">
-    <div class="sheet pr-intro" id="prueba-inicio"><!-- PRUEBA_VENTANA_V1 -->
-     <p class="tagline">Haz la prueba · 1 minuto</p>
-     <h3>¿Qué tan cerca estás de tu financiamiento?</h3>
-     <p class="who">Responde una pregunta a la vez y mira tus probabilidades por producto.</p>
-     <ul class="pr-pasos"><li><b>14</b>preguntas cortas</li><li><b>6</b>productos con tu porcentaje</li><li><b>Plan</b>para mejorar, en tu evaluación</li></ul>
-     <button class="btn pr-abrir" type="button" id="pr-abrir" aria-haspopup="dialog">Iniciar evaluación</button>
-     <p class="fine">Porcentajes orientativos, no una promesa del banco. No es una aprobación: cada entidad decide con sus propios criterios.</p>
+   <div class="full sec-h"><h2 class="split">Qué recibes con tu evaluación</h2></div>
+   <div class="full">
+    <div class="sheet pr-intro ev-box" id="prueba-inicio"><!-- PRUEBA_VENTANA_V1 · EV_UNIDO_V1: lo que recibes y el botón en un solo cuadro -->
+     <div class="ev-recibes">
+      <p class="tagline">Lo que recibes</p>
+      <p class="ev-txt">Un informe por escrito con tus números: dónde estás, qué te encaja y qué hacer si hoy no calificas. El informe completo tiene un costo, según tu perfil.</p>
+      <ul class="ev-grid"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0M12 16l4-5M3 20h18"/></svg><span>Historial de crédito (APC)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 14l2 2 3.5-4"/></svg><span>Requisitos que cumples</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><span>Aviso y declaraciones</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13.5h.01"/></svg><span>Movimientos bancarios</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Lo que suma puntos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span>Tus probabilidades</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Qué te falta</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Plan de 90 días</span></li></ul>
+     </div>
+     <div class="ev-inicio">
+      <p class="tagline">Haz la prueba · 1 minuto</p>
+      <h3>¿Qué tan cerca estás de tu financiamiento?</h3>
+      <p class="who">Responde una pregunta a la vez y mira tus probabilidades por producto.</p>
+      <ul class="pr-pasos"><li><b>14</b>preguntas cortas</li><li><b>6</b>productos con tu porcentaje</li><li><b>Plan</b>para mejorar, en tu evaluación</li></ul>
+      <button class="btn pr-abrir" type="button" id="pr-abrir" aria-haspopup="dialog">Iniciar evaluación</button>
+      <p class="fine">Porcentajes orientativos, no una promesa del banco. No es una aprobación: cada entidad decide con sus propios criterios.</p>
+     </div>
     </div>
    </div>
   </div>
