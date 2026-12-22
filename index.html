@@ -550,6 +550,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   <div class="pr-prog"><span id="pr-paso" aria-live="polite">Pregunta 1 de 11</span><div class="pr-barra"><i id="pr-barra"></i></div></div>
   <div class="pr-body" id="pr-body" tabindex="-1">
      <form class="prueba" onsubmit="return false">
+       <fieldset data-declara="1"><legend>Antes de empezar</legend><p class="why" style="margin:0 0 12px">Para darte un resultado útil, necesitamos que respondas con la verdad. Marca la casilla para continuar.</p><label style="display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer;padding:12px 14px;border:1.5px solid #1d2229;border-radius:10px"><input type="checkbox" name="acepto" value="si" style="width:20px;height:20px;flex:none;margin-top:2px;accent-color:#c8121a">Declaro que la información que voy a dar es verdadera y completa, y entiendo que Promotor Financiero la usará para evaluar mi caso.</label></fieldset>
       <fieldset><legend>¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Préstamo con garantía de tu propiedad</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="int">Interino de construcción</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
       <fieldset><legend>¿Para qué es el financiamiento?</legend><div class="chips"><label class="ch"><input type="radio" name="para" value="capital">Capital de trabajo</label><label class="ch"><input type="radio" name="para" value="equipo">Equipo o inventario</label><label class="ch"><input type="radio" name="para" value="expandir">Expandir o remodelar</label><label class="ch"><input type="radio" name="para" value="propiedad">Comprar una propiedad</label><label class="ch"><input type="radio" name="para" value="deudas">Consolidar deudas</label><label class="ch"><input type="radio" name="para" value="otro">Otro</label></div><input class="pr-txt" id="pr-para-otro" maxlength="120" placeholder="Cuéntanos en pocas palabras (opcional)" aria-label="Para qué es el financiamiento, en pocas palabras"></fieldset>
       <fieldset><legend>¿Cuánto necesitas, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="monto" value="a">Menos de $10,000</label><label class="ch"><input type="radio" name="monto" value="b">$10,000 a $25,000</label><label class="ch"><input type="radio" name="monto" value="c">$25,000 a $50,000</label><label class="ch"><input type="radio" name="monto" value="d">$50,000 a $100,000</label><label class="ch"><input type="radio" name="monto" value="e">$100,000 a $250,000</label><label class="ch"><input type="radio" name="monto" value="f">Más de $250,000</label><label class="ch"><input type="radio" name="monto" value="ns">Aún no lo sé</label></div></fieldset>
@@ -849,11 +850,16 @@ html.pr-open,html.pr-open body{overflow:hidden}
   };
   const AVISO_GARANTIA = 'Esta opción usa tu propiedad como respaldo. Si no pagas, el banco puede quedarse con ella.'; // letra pequeña bajo la opción de agendar por garantía
   const puedeAgendar = (a, res) => !!res && !res.stop && completo(a) && (pctBusca(a, res) >= AGENDA_MIN || porGarantia(a, res));
+  // DECLARACION_V1: antes del cuestionario el cliente declara que lo que llena es verdadero; se guarda la hora en que lo aceptó
+  const DECLARA_TXT = 'Declaro que la información que voy a dar es verdadera y completa, y entiendo que Promotor Financiero la usará para evaluar mi caso.';
+  let aceptoEn = null;
+  qz.addEventListener('change', e => { if (e.target && e.target.name === 'acepto') aceptoEn = e.target.checked ? Date.now() : null; });
   const read = () => {
    const a = {};
    qz.querySelectorAll('input[type=radio]:checked').forEach(i => { a[i.name] = i.value; });
    a.extra = [...qz.querySelectorAll('input[name=extra]:checked')].map(i => i.value);
    a.paraTxt = ((document.getElementById('pr-para-otro') || {}).value || '').trim();
+   a.acepto = aceptoEn;
    qz.querySelectorAll('label.ch').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
    return a;
   };
@@ -1021,7 +1027,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const enc = [['Cliente', nom]];
    if (c.wa) enc.push(['WhatsApp', esc(c.wa)]);
    if (c.mail) enc.push(['Correo', esc(c.mail)]);
-   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', esc(paraDe(a))], ['Monto que necesita', montoDe(a)]);
+   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', esc(paraDe(a))], ['Monto que necesita', montoDe(a)], ['Declaración', a.acepto ? 'Aceptó que la información es verdadera y completa (' + esc(fechaPA(a.acepto)) + ')' : 'No consta']);
    enc.push(['Tipo', a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural con aviso de operación' : 'Sin respuesta'], ['Negocio vende al mes', ingDe(a)], ['Ingresos personales al mes', ingpDe(a)], ['Cuotas y gastos fijos al mes', gastosDe(a)], ['Valor de la propiedad', valorDe(a)], ['Fecha', fecha], ['Preparado por', 'Promotor Financiero']);
    h += '<h2>Encabezado</h2>' + tabla(['Campo','Dato'], enc, 'c2');
    let txt;
@@ -1176,7 +1182,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const enc = [['Cliente', nom]];
    if (c.wa) enc.push(['WhatsApp', c.wa]);
    if (c.mail) enc.push(['Correo', c.mail]);
-   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', paraDe(a)], ['Monto que necesita', montoDe(a)]);
+   enc.push(['Lo que busca', a.busca ? BUSCA[a.busca] : 'Sin respuesta'], ['Para qué es', paraDe(a)], ['Monto que necesita', montoDe(a)], ['Declaración', a.acepto ? 'Aceptó que la información es verdadera y completa (' + fechaPA(a.acepto) + ')' : 'No consta']);
    enc.push(['Tipo', a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural con aviso de operación' : 'Sin respuesta'], ['Negocio vende al mes', ingDe(a)], ['Ingresos personales al mes', ingpDe(a)], ['Cuotas y gastos fijos al mes', gastosDe(a)], ['Valor de la propiedad', valorDe(a)], ['Fecha', fecha], ['Preparado por', 'Promotor Financiero']);
    h2('Encabezado'); tabla(['Campo', 'Dato'], enc, { 0: { cellWidth: CW * 0.32 } });
    // 1. resumen
@@ -1369,6 +1375,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const cb = cambiosDe(leerPrimer(), a, res);
    if (cb) fd.append('⚠ CAMBIÓ RESPUESTAS', cambiosTexto(cb));
    fd.append('Nombre', c.nombre); fd.append('WhatsApp', c.wa); fd.append('email', c.mail);
+   fd.append('Declaración', a.acepto ? 'Aceptó: «' + DECLARA_TXT + '» (' + fechaPA(a.acepto) + ')' : 'No consta');
    try { fd.append('Ver informe completo', enlaceInforme(a, c, cb)); } catch (e) {}
    // AGENDA_INFORME_V2: al agendar siempre va el informe completo con las respuestas finales (antes solo iba el aviso)
    if (descargo) fd.append('Descargó', 'Sí: no llegó al ' + AGENDA_MIN + '% y descargó el resumen gratis (no el informe completo).');
@@ -1433,6 +1440,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    CLAVES.forEach(k => { if (a[k]) o[k] = a[k]; });
    if (a.extra && a.extra.length) o.x = a.extra.join('.');
    if (a.para === 'otro' && a.paraTxt) o.pt = a.paraTxt.slice(0, 120);
+   if (a.acepto) o.dk = a.acepto;
    if (c.nombre) o.n = c.nombre.slice(0, 80);
    if (c.wa) o.w = c.wa.slice(0, 30);
    if (c.mail) o.m = c.mail.slice(0, 100);
@@ -1523,6 +1531,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    CLAVES.forEach(k => { if (typeof o[k] !== 'string') return; const i = [...qz.querySelectorAll('input[type=radio][name="' + k + '"]')].find(x => x.value === o[k]); if (i) i.checked = true; });
    String(o.x || '').split('.').forEach(v => { const i = [...qz.querySelectorAll('input[name=extra]')].find(x => x.value === v); if (i) i.checked = true; });
    const otro = document.getElementById('pr-para-otro'); if (otro) otro.value = typeof o.pt === 'string' ? o.pt : '';
+   aceptoEn = typeof o.dk === 'number' ? o.dk : null; { const ck = qz.querySelector('input[name=acepto]'); if (ck) ck.checked = !!aceptoEn; }
    if (typeof o.n === 'string') document.getElementById('pr-nom').value = o.n;
    if (typeof o.w === 'string') document.getElementById('pr-wa').value = o.w;
    if (typeof o.m === 'string') document.getElementById('pr-mail').value = o.m;
@@ -1566,6 +1575,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const antDe = i => { for (let j = i - 1; j >= 0; j--) if (activo(j)) return j; return 0; };
   const respondido = i => {
    const fs = pasos[i];
+   if (fs.dataset.declara) return !!fs.querySelector('input[name=acepto]:checked'); // sin marcar la declaración no puede empezar
    if (fs.querySelector('input[type=checkbox]')) return true; // los extras son opcionales
    return !!fs.querySelector('input:checked');
   };
