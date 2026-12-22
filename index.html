@@ -100,6 +100,8 @@ section{padding:clamp(80px,12vw,180px) max(5vw,16px)}
 .card.lead p{margin:0;max-width:62ch;font-size:clamp(16px,1.2vw,18px)}
 .card ul{margin:0;padding-left:1.1em}
 .card li{margin:.35em 0}
+.svc li{margin:.55em 0;line-height:1.4}.svc b{color:var(--ink)}
+#legal[hidden]{display:none!important}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--red2);padding:3px 10px;border-radius:999px;margin-bottom:12px}
 
 /* portada */
@@ -486,8 +488,15 @@ html.pr-open,html.pr-open body{overflow:hidden}
  <section id="servicios">
   <div class="row">
    <div class="full sec-h"><h2 class="split">Servicios</h2></div>
-   <div class="l"><div class="card"><span class="tag">Independientes</span><h3>Con aviso de operación</h3><ul id="svcP"></ul></div></div>
-   <div class="r"><div class="card"><span class="tag">Sociedades anónimas</span><h3>Persona jurídica</h3><ul id="svcE"></ul></div></div>
+   <div class="l"><div class="card"><span class="tag">Con aviso de operación o idoneidad</span><h3>Para independientes</h3><ul id="svcP" class="svc"></ul></div></div>
+   <div class="r"><div class="card"><span class="tag">Sociedades anónimas</span><h3>Para empresas</h3><ul id="svcE" class="svc"></ul></div></div>
+  </div>
+ </section>
+
+ <section id="legal" hidden><!-- LEGAL_INTERNO_V1: borrador, solo se ve con ?interno=1 -->
+  <div class="row">
+   <div class="full sec-h"><h2>Aliado legal</h2><p class="mute">Vista interna: borrador para revisar. Esta sección no se ve en la web pública.</p></div>
+   <div class="full"><div class="card"><span class="tag">Borrador · solo vista interna</span><h3>Apoyo legal para tu financiamiento</h3><ul class="svc" id="svcL"></ul><p class="small mute" style="margin:14px 0 0">Servicios a cargo de nuestro aliado legal. Cada caso se revisa por separado; no garantizamos un resultado.</p></div></div>
   </div>
  </section>
 
@@ -637,8 +646,30 @@ html.pr-open,html.pr-open body{overflow:hidden}
  document.querySelectorAll('.js-wa').forEach(a => { a.href = waUrl('Hola, quiero información sobre Promotor Financiero.'); a.target = '_blank'; a.rel = 'noopener'; });
 
  const li = a => a.map(x => '<li>' + x + '</li>').join('');
- document.getElementById('svcP').innerHTML = li(['Capital de trabajo','Líneas de crédito','Financiamiento de equipo o local']);
- document.getElementById('svcE').innerHTML = li(['Capital de trabajo','Financiamiento de proyectos','Socios inversionistas y fondos']);
+ // SERVICIOS_V2: cada servicio con una línea de qué consigue el cliente
+ const sv = a => a.map(x => '<li><b>' + x[0] + ':</b> ' + x[1] + '</li>').join('');
+ document.getElementById('svcP').innerHTML = sv([
+  ['Crédito para independientes', 'un préstamo a tu nombre, respaldado por lo que genera tu negocio.'],
+  ['Préstamos comerciales', 'capital de trabajo, equipo o local para tu negocio.'],
+  ['Líneas de crédito', 'dinero disponible para cuando tu negocio lo necesite.'],
+  ['Tarjetas de crédito', 'para los gastos del día a día de tu negocio.'],
+  ['Préstamos de consumo', 'para compras grandes, como un auto.'],
+  ['Préstamo con garantía', 'tu casa o local respalda un monto mayor.']
+ ]);
+ document.getElementById('svcE').innerHTML = sv([
+  ['Préstamos comerciales', 'capital de trabajo, inventario o equipo para crecer.'],
+  ['Líneas de crédito', 'dinero disponible para cuando tu empresa lo necesite.'],
+  ['Tarjetas de crédito', 'los gastos de la empresa, separados de los tuyos.'],
+  ['Préstamo con garantía', 'una propiedad respalda un monto mayor.'],
+  ['Proyectos y construcción', 'interino de construcción, socios inversionistas o fondos.']
+ ]);
+ // LEGAL_INTERNO_V1: la sección del aliado legal solo se ve con ?interno=1 (borrador para Selvin)
+ document.getElementById('svcL').innerHTML = sv([
+  ['Revisión de contratos', 'tu contrato de préstamo o hipoteca revisado antes de firmar.'],
+  ['Historial de crédito (APC)', 'ayuda para corregir reportes mal puestos o deudas en disputa.'],
+  ['Empresa en orden', 'constitución de sociedades y papeles al día para pedir crédito.']
+ ]);
+ if (/[?&]interno=1\b/.test(location.search)) document.getElementById('legal').hidden = false;
  document.getElementById('reqP').innerHTML = li(['Cédula o carnet de residencia','Declaraciones de renta','Aviso de operación o idoneidad profesional (2 años)','Score de la APC de 570 o más']);
  document.getElementById('reqE').innerHTML = li(['Independientes formales con aviso de operación o idoneidad profesional','Sociedades anónimas (persona jurídica)','No atendemos asalariados']);
 
