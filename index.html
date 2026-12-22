@@ -667,8 +667,11 @@ html.pr-open,html.pr-open body{overflow:hidden}
  // LEGAL_INTERNO_V1: la sección del aliado legal solo se ve con ?interno=1 (borrador para Selvin)
  document.getElementById('svcL').innerHTML = sv([
   ['Revisión de contratos', 'tu contrato de préstamo o hipoteca revisado antes de firmar.'],
+  ['Escrituras y garantías', 'los papeles de la hipoteca cuando el préstamo va con tu propiedad.'],
   ['Historial de crédito (APC)', 'ayuda para corregir reportes mal puestos o deudas en disputa.'],
-  ['Empresa en orden', 'constitución de sociedades y papeles al día para pedir crédito.']
+  ['Aviso de operación', 'el trámite para independientes que todavía no lo tienen.'],
+  ['Constitución de sociedades', 'tu empresa creada y con sus papeles al día para pedir crédito.'],
+  ['Cuentas comerciales', 'los papeles que el banco pide para abrirlas.']
  ]);
  if (/[?&]interno=1\b/.test(location.search)) document.getElementById('legal').hidden = false;
  document.getElementById('reqP').innerHTML = li(['Cédula o carnet de residencia','Declaraciones de renta','Aviso de operación o idoneidad profesional (2 años)','Score de la APC de 570 o más']);
