@@ -828,6 +828,18 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const pctBusca = (a, res) => (a.busca && a.busca !== 'otro' && res.r[a.busca] != null) ? res.r[a.busca] : Math.max(...Object.values(res.r).filter(v => v != null));
   // AGENDA_GARANTIA_V1: si no llega en lo que busca pero con su propiedad el préstamo con garantía sí, puede agendar por ese
   const porGarantia = (a, res) => !!res && !res.stop && a.busca !== 'hip' && pctBusca(a, res) < AGENDA_MIN && res.r.hip >= AGENDA_MIN;
+  // RECUADRO_PCT_V1: el porcentaje grande arriba del informe, con su estado. Estados: 60% o más (o agenda por garantía)
+  // = Viable; 45% a 59% = Le falta poco (una o dos cosas); menos de 45% = Todavía no. Se distinguen por palabra, ícono y borde.
+  const ESTADO_POCO = 45;
+  const recuadroDe = (a, res) => {
+   if (!res || res.stop) return { n: a.busca && a.busca !== 'otro' ? BUSCA[a.busca] : 'Financiamiento', lb: 'Lo que buscas', v: 0, st: 'no', e: 'Hoy no aplica', g: null };
+   const k = a.busca && a.busca !== 'otro' && res.r[a.busca] != null ? a.busca : PROD.filter(([x]) => res.r[x] != null).sort((x, y) => res.r[y[0]] - res.r[x[0]])[0][0];
+   const n = (PROD.find(x => x[0] === k) || [k, BUSCA[k]])[1], v = res.r[k], ag = puedeAgendar(a, res), g = ag && porGarantia(a, res) ? res.r.hip : null;
+   const st = ag ? 'si' : v >= ESTADO_POCO ? 'poco' : 'no';
+   const e = st === 'si' ? (g != null ? 'Viable con garantía · puede agendar' : 'Viable · puede agendar') : st === 'poco' ? 'Le falta poco' : 'Todavía no';
+   return { n, v, st, e, g, lb: k === a.busca ? 'Lo que buscas' : 'Tu mejor opción' };
+  };
+  const AVISO_GARANTIA = 'Esta opción usa tu propiedad como respaldo. Si no pagas, el banco puede quedarse con ella.'; // letra pequeña bajo la opción de agendar por garantía
   const puedeAgendar = (a, res) => !!res && !res.stop && completo(a) && (pctBusca(a, res) >= AGENDA_MIN || porGarantia(a, res));
   const read = () => {
    const a = {};
@@ -967,6 +979,8 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const apcC = (LB.apc[a.apc] || ['y'])[0];
    let h = '<div class="pf-top">INFORME PRELIMINAR</div><div class="pf-brand"><b>PROMOTOR FINANCIERO</b><span>Informe preliminar · ' + fecha + '</span></div>';
    h += '<h1>Informe preliminar</h1><p class="sm">Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.</p>';
+   { const q = recuadroDe(a, res), B = { si: '3px solid #1d2229', poco: '2.5px dashed #1d2229', no: '2px dotted #1d2229' }[q.st], IC = { si: '✓', poco: '!', no: '✕' }[q.st], AC = { si: '#2e9b5a', poco: '#e0a11b', no: '#c8121a' }[q.st];
+    h += '<div style="border:' + B + ';border-left:10px solid ' + AC + ';border-radius:8px;background:#f3f1ec;padding:12px 18px;margin:12px 0 4px;break-inside:avoid">' + (c.nombre ? '<div style="font-size:11px">Cliente: <b>' + esc(c.nombre) + '</b></div>' : '') + '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px">' + q.lb + '</div><div style="font-size:18px;font-weight:700;margin:2px 0">' + esc(q.n) + '</div>' + (q.g != null ? '<div style="font-size:13px;margin-top:4px">Con garantía de su propiedad: <b>' + q.g + '%</b></div>' : '') + '</div><div style="text-align:right"><div style="font-size:54px;font-weight:800;line-height:1;color:#1d2229">' + q.v + '%</div><div style="font-size:14px;font-weight:700;margin-top:4px"><span style="display:inline-block;width:20px;height:20px;line-height:18px;text-align:center;border:1.5px solid #1d2229;border-radius:50%;margin-right:6px;font-size:12px">' + IC + '</span>' + q.e + '</div></div></div></div>' + (q.g != null ? '<p class="sm">' + AVISO_GARANTIA + '</p>' : ''); }
    const enc = [['Cliente', nom]];
    if (c.wa) enc.push(['WhatsApp', esc(c.wa)]);
    if (c.mail) enc.push(['Correo', esc(c.mail)]);
@@ -1078,6 +1092,27 @@ html.pr-open,html.pr-open body{overflow:hidden}
    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); color('mut'); doc.text('Informe preliminar · ' + fecha, W - M, y, { align: 'right' });
    y += 22; doc.setFont('helvetica', 'bold'); doc.setFontSize(19); color('ink'); doc.text('Informe preliminar', M, y); y += 4;
    rico([{ t: 'Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.' }], 8, { c: 'mut' });
+   { // RECUADRO_PCT_V1: porcentaje grande con su estado; se distingue por palabra, ícono y borde (se lee en blanco y negro)
+    const q = recuadroDe(a, res), bh = c.nombre ? 92 : 80, top = y + 6, x0 = M + 22;
+    color('z', true); doc.setDrawColor.apply(doc, K.ink);
+    if (q.st === 'poco') { doc.setLineWidth(1.8); doc.setLineDashPattern([5, 3], 0); } else if (q.st === 'no') { doc.setLineWidth(1.4); doc.setLineDashPattern([1.2, 2.4], 0); } else doc.setLineWidth(2.6);
+    doc.roundedRect(M, top, CW, bh, 5, 5, 'FD'); doc.setLineDashPattern([], 0);
+    color({ si: 'g', poco: 'y', no: 'r' }[q.st], true); doc.rect(M + 1.4, top + 1.4, 8, bh - 2.8, 'F');
+    let ty = top + 16;
+    if (c.nombre) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); color('ink'); doc.text('Cliente: ', x0, ty); doc.setFont('helvetica', 'bold'); doc.text(doc.splitTextToSize(c.nombre, CW * 0.55)[0], x0 + doc.getTextWidth('Cliente: '), ty); ty += 14; }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); color('ink'); doc.text(q.lb.toUpperCase(), x0, ty + 2);
+    doc.setFontSize(14); doc.text(doc.splitTextToSize(q.n, CW * 0.52)[0], x0, ty + 20);
+    if (q.g != null) { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('Con garantía de su propiedad: ', x0, ty + 40); doc.setFont('helvetica', 'bold'); doc.text(q.g + '%', x0 + doc.getTextWidth('Con garantía de su propiedad: '), ty + 40); }
+    const xr = W - M - 16;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(44); color('ink'); doc.text(q.v + '%', xr, top + bh / 2 + 4, { align: 'right' });
+    doc.setFontSize(10.5); const tw = doc.getTextWidth(q.e), sy = top + bh - 14; doc.text(q.e, xr, sy, { align: 'right' });
+    const cx = xr - tw - 11, cy = sy - 3.6; doc.setLineWidth(1.1); doc.setDrawColor.apply(doc, K.ink); doc.circle(cx, cy, 6.5, 'S');
+    if (q.st === 'si') { doc.line(cx - 3.2, cy + 0.2, cx - 0.9, cy + 2.8); doc.line(cx - 0.9, cy + 2.8, cx + 3.4, cy - 2.8); }
+    else if (q.st === 'poco') { doc.line(cx, cy - 3.6, cx, cy + 1); color('ink', true); doc.circle(cx, cy + 3, 0.9, 'F'); }
+    else { doc.line(cx - 2.8, cy - 2.8, cx + 2.8, cy + 2.8); doc.line(cx - 2.8, cy + 2.8, cx + 2.8, cy - 2.8); }
+    y = top + bh + 4;
+    if (q.g != null) rico([{ t: AVISO_GARANTIA }], 7.5, { c: 'mut' });
+   }
    const enc = [['Cliente', nom]];
    if (c.wa) enc.push(['WhatsApp', c.wa]);
    if (c.mail) enc.push(['Correo', c.mail]);
@@ -1203,6 +1238,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    document.getElementById('pr-agenda').style.display = ok ? '' : 'none';
    nota.style.display = completo(a0) ? '' : 'none';
    nota.textContent = ok ? (porGarantia(a0, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar tu cita por ese. ' : '') + 'Con tu resultado ya puedes agendar tu cita: completa tus datos y toca "Enviar resultados y agendar cita".' : 'Para agendar tu cita necesitas llegar a ' + AGENDA_MIN + '% en lo que buscas. Revisa qué te falta y envíanos tus resultados.';
+   if (ok && porGarantia(a0, res)) nota.insertAdjacentHTML('beforeend', '<small style="display:block;margin-top:6px;font-size:12.5px;line-height:1.4;opacity:.85">' + AVISO_GARANTIA + '</small>');
   };
   const cliente = () => ({ nombre: (document.getElementById('pr-nom').value || '').trim(), wa: (document.getElementById('pr-wa').value || '').trim(), mail: (document.getElementById('pr-mail').value || '').trim() });
   const aviso = t => { msg.textContent = t; };
