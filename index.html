@@ -553,6 +553,12 @@ html.pr-open,html.pr-open body{overflow:hidden}
       <fieldset><legend>¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Préstamo con garantía de tu propiedad</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="int">Interino de construcción</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
       <fieldset><legend>¿Para qué es el financiamiento?</legend><div class="chips"><label class="ch"><input type="radio" name="para" value="capital">Capital de trabajo</label><label class="ch"><input type="radio" name="para" value="equipo">Equipo o inventario</label><label class="ch"><input type="radio" name="para" value="expandir">Expandir o remodelar</label><label class="ch"><input type="radio" name="para" value="propiedad">Comprar una propiedad</label><label class="ch"><input type="radio" name="para" value="deudas">Consolidar deudas</label><label class="ch"><input type="radio" name="para" value="otro">Otro</label></div><input class="pr-txt" id="pr-para-otro" maxlength="120" placeholder="Cuéntanos en pocas palabras (opcional)" aria-label="Para qué es el financiamiento, en pocas palabras"></fieldset>
       <fieldset><legend>¿Cuánto necesitas, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="monto" value="a">Menos de $10,000</label><label class="ch"><input type="radio" name="monto" value="b">$10,000 a $25,000</label><label class="ch"><input type="radio" name="monto" value="c">$25,000 a $50,000</label><label class="ch"><input type="radio" name="monto" value="d">$50,000 a $100,000</label><label class="ch"><input type="radio" name="monto" value="e">$100,000 a $250,000</label><label class="ch"><input type="radio" name="monto" value="f">Más de $250,000</label><label class="ch"><input type="radio" name="monto" value="ns">Aún no lo sé</label></div></fieldset>
+       <fieldset data-si-busca="int"><legend>¿La obra es para tu casa o para vender?</legend><div class="chips"><label class="ch"><input type="radio" name="obra" value="casa">Para mi casa</label><label class="ch"><input type="radio" name="obra" value="vender">Para vender</label></div></fieldset>
+       <fieldset data-si-busca="int"><legend>¿El terreno está a tu nombre y libre de gravamen?</legend><div class="chips"><label class="ch"><input type="radio" name="terr" value="si">Sí, a mi nombre y libre</label><label class="ch"><input type="radio" name="terr" value="hip">A mi nombre, pero con hipoteca</label><label class="ch"><input type="radio" name="terr" value="no">No está a mi nombre</label></div></fieldset>
+       <fieldset data-si-busca="int"><legend>¿Tienes planos aprobados y permiso de construcción?</legend><div class="chips"><label class="ch"><input type="radio" name="plan" value="perm">Sí, planos aprobados y permiso</label><label class="ch"><input type="radio" name="plan" value="ante">Solo el anteproyecto</label><label class="ch"><input type="radio" name="plan" value="no">Todavía nada</label></div></fieldset>
+       <fieldset data-si-busca="int"><legend>¿Tienes el presupuesto de obra de una constructora?</legend><div class="chips"><label class="ch"><input type="radio" name="presu" value="si">Sí</label><label class="ch"><input type="radio" name="presu" value="no">No</label></div></fieldset>
+       <fieldset data-si-busca="int"><legend>¿Cuánto pones de aporte propio, del costo total de la obra?</legend><div class="chips"><label class="ch"><input type="radio" name="aporte" value="a">Menos de 10%</label><label class="ch"><input type="radio" name="aporte" value="b">10% a 20%</label><label class="ch"><input type="radio" name="aporte" value="c">20% a 30%</label><label class="ch"><input type="radio" name="aporte" value="d">Más de 30%</label><label class="ch"><input type="radio" name="aporte" value="ns">No lo sé</label></div></fieldset>
+       <fieldset data-si-busca="int" data-si-obra="vender"><legend>¿Qué parte de las unidades tienes en preventa?</legend><div class="chips"><label class="ch"><input type="radio" name="prev" value="a">Ninguna</label><label class="ch"><input type="radio" name="prev" value="b">Menos de 30%</label><label class="ch"><input type="radio" name="prev" value="c">30% a 50%</label><label class="ch"><input type="radio" name="prev" value="d">Más de 50%</label></div></fieldset>
       <fieldset><legend>¿Tienes aviso de operación con 2 años o más? Si tu profesión no lleva aviso, cuenta tu idoneidad profesional.</legend><div class="chips"><label class="ch"><input type="radio" name="aviso" value="si">Sí, aviso de 2 años o más</label><label class="ch"><input type="radio" name="aviso" value="ido">Sí, idoneidad vigente con 2 años o más de ejercicio</label><label class="ch"><input type="radio" name="aviso" value="menos">Menos de 2 años</label><label class="ch"><input type="radio" name="aviso" value="no">No tengo</label></div></fieldset>
       <fieldset><legend>¿Cuál es tu score de la APC?</legend><div class="chips"><label class="ch"><input type="radio" name="apc" value="a">Menos de 570</label><label class="ch"><input type="radio" name="apc" value="b">570 a 599</label><label class="ch"><input type="radio" name="apc" value="c">600 a 699</label><label class="ch"><input type="radio" name="apc" value="d">700 o más</label><label class="ch"><input type="radio" name="apc" value="ns">No lo sé</label></div></fieldset>
       <fieldset><legend>¿Cómo operas?</legend><div class="chips"><label class="ch"><input type="radio" name="perfil" value="nat">Persona natural</label><label class="ch"><input type="radio" name="perfil" value="soc">Sociedad anónima</label></div></fieldset>
@@ -826,7 +832,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const paraDe = a => a.para ? PARA[a.para] + (a.paraTxt ? ': ' + a.paraTxt : '') : (a.paraTxt || 'Sin respuesta');
   const AGENDA_MIN = 60; // % mínimo en lo que busca para poder agendar la reunión (Selvin: "para ver")
   const CAL_URL = 'https://calendly.com/promotorfinanciero/30min';
-  const completo = a => ['aviso','apc','perfil','decl','ef','cert','mov','gastos','ced','proy','prop'].every(k => a[k]) && (a.prop !== 'si' || (a.valor && a.aval));
+  const completo = a => ['aviso','apc','perfil','decl','ef','cert','mov','gastos','ced','proy','prop'].every(k => a[k]) && (a.prop !== 'si' || (a.valor && a.aval)) && (a.busca !== 'int' || (['obra','terr','plan','presu','aporte'].every(k => a[k]) && (a.obra !== 'vender' || a.prev)));
   const pctBusca = (a, res) => (a.busca && a.busca !== 'otro' && res.r[a.busca] != null) ? res.r[a.busca] : Math.max(...Object.values(res.r).filter(v => v != null));
   // AGENDA_GARANTIA_V1: si no llega en lo que busca pero con su propiedad el préstamo con garantía sí, puede agendar por ese
   const porGarantia = (a, res) => !!res && !res.stop && a.busca !== 'hip' && pctBusca(a, res) < AGENDA_MIN && res.r.hip >= AGENDA_MIN;
@@ -883,7 +889,11 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const fac = ce ? 1 : ef ? 0.9 : 0.7;
    const An = Math.round(ptsMeses(mNeg) * fac), Ap = Math.round(ptsMeses(mPer) * fac);
    r.com = An + B + hist + ext + (ef ? 3 : 0);
-   r.int = r.com; // INTERINO_V1: igual que el préstamo comercial; lo de la obra se ve en la reunión
+   r.int = r.com; // INTERINO_V1: misma base que el préstamo comercial
+   // INTERINO_V2: si busca interino, lo de la obra baja el porcentaje en proporción (nunca lo sube por encima de lo financiero).
+   // Peso moderado y sin cortes, porque son requisitos generales, no de un banco en específico.
+   if (a.busca === 'int') r.int = Math.min(r.int, 90) * (1 - (({ hip: 0.10, no: 0.15 }[a.terr] || 0) + ({ ante: 0.10, no: 0.25 }[a.plan] || 0) + ({ no: 0.05 }[a.presu] || 0)
+    + ({ a: 0.12, b: 0.05, ns: 0.06 }[a.aporte] || 0) + (a.obra === 'vender' ? ({ a: 0.12, b: 0.04 }[a.prev] || 0) : 0)));
    r.lin = r.com + ({ si: 4, parcial: -6 }[a.mov] ?? -12);
    // REFERENCIAS_V1: cartas de referencia, opcionales y de poco peso. La bancaria suma en préstamo comercial, línea y tarjeta;
    // la comercial, en préstamo comercial y línea. Ninguna cuenta en el préstamo con garantía.
@@ -925,6 +935,16 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (a.prop === 'si' && a.aval && !avalRec(a)) falta.push(F('Avalúo reciente de la propiedad, del último año', 'Conseguir un avalúo nuevo de la propiedad que darías en garantía.', 'El banco no acepta uno viejo; sube el préstamo con garantía.'));
    if (HIPOTECA_APC_600 && a.apc === 'b') falta.push(F('APC de 600 o más, para el préstamo con garantía', 'Pagar a tiempo y bajar saldos para subir tu APC a 600.', 'Abre el préstamo con garantía de tu propiedad.'));
    if (nat && a.apc && a.apc !== 'd') falta.push(F('APC de 700, para crédito para independientes', 'Pagar a tiempo y bajar saldos para llegar a 700 de APC.', 'Abre el crédito para independientes.'));
+   if (a.busca === 'int') {
+    const OBRA = 'Sube el interino de construcción.';
+    if (a.plan === 'ante') falta.push(F('Planos aprobados y permiso de construcción: el anteproyecto solo no basta', 'Tramitar la aprobación de los planos y el permiso de construcción.', OBRA));
+    if (a.plan === 'no') falta.push(F('Planos aprobados y permiso de construcción', 'Hacer el anteproyecto y tramitar planos y permiso.', OBRA));
+    if (a.terr === 'hip') falta.push(F('El terreno libre de gravamen: hoy tiene hipoteca', 'Ver si puedes liberar el gravamen del terreno.', OBRA));
+    if (a.terr === 'no') falta.push(F('El terreno a tu nombre', 'Poner el terreno a tu nombre o al de tu sociedad.', OBRA));
+    if (a.presu === 'no') falta.push(F('Presupuesto de obra de una constructora', 'Pedir el presupuesto de la obra a una constructora.', OBRA));
+    if (['a','b','ns'].includes(a.aporte)) falta.push(F('Un aporte propio de 20% a 30% del costo de la obra', 'Juntar o confirmar tu aporte propio.', OBRA));
+    if (a.obra === 'vender' && ['a','b'].includes(a.prev)) falta.push(F('Más preventas de las unidades', 'Avanzar con las preventas antes de presentar el proyecto.', OBRA));
+   }
    const nr = [['refb','carta de referencia bancaria'],['refc','carta de referencia comercial']].filter(([k]) => a[k] === 'no').map(x => x[1]);
    if (nr.length) falta.push(F('Suma puntos: ' + nr.join(' y '), 'Pedir ' + nr.join(' y ') + '.', a.refb === 'no' ? 'Suman en el préstamo comercial y la línea; la bancaria, también en la tarjeta.' : 'Suma en el préstamo comercial y la línea de crédito.'));
    const sp = [['ofi','oficina o local'],['mail','correo oficial'],['tel','teléfono del negocio'],['web','página web']].filter(([k]) => !a.extra.includes(k)).map(x => x[1]);
@@ -942,6 +962,12 @@ html.pr-open,html.pr-open body{overflow:hidden}
    mov: { si: ['g','Sí, 6 meses'], parcial: ['y','Menos de 6 meses'], no: ['r','No'] },
    proy: { si: ['g','Sí'], no: ['y','No todavía'] },
    aval: { rec: ['g','Sí, del último año'], si: ['g','Sí, tiene avalúo'], viejo: ['y','Sí, pero más viejo'], no: ['y','No todavía'] },
+   obra: { casa: ['', 'Para su casa'], vender: ['', 'Para vender'] },
+   terr: { si: ['g','Sí, a su nombre y libre'], hip: ['y','A su nombre, con hipoteca'], no: ['r','No está a su nombre'] },
+   plan: { perm: ['g','Planos aprobados y permiso'], ante: ['y','Solo el anteproyecto'], no: ['r','Todavía nada'] },
+   presu: { si: ['g','Sí'], no: ['y','No todavía'] },
+   aporte: { a: ['r','Menos de 10%'], b: ['y','10% a 20%'], c: ['g','20% a 30%'], d: ['g','Más de 30%'], ns: ['y','No lo sabe'] },
+   prev: { a: ['r','Ninguna'], b: ['y','Menos de 30%'], c: ['g','30% a 50%'], d: ['g','Más de 50%'] },
    refb: { si: ['g','Sí'], no: ['', 'No tiene'] },
    refc: { si: ['g','Sí'], no: ['', 'No tiene'] },
    ef: { si: ['g','Sí, firmado y del último año fiscal cerrado'], viejo: ['y','Más viejo o sin firma'], no: ['', 'No tiene'] },
@@ -954,7 +980,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const tabla = (head, rows, cls) => '<table' + (cls ? ' class="' + cls + '"' : '') + '><thead><tr>' + head.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   const porque = (k, a) => {
    const d = a.decl !== 'si', m = a.mov !== 'si';
-   if (k === 'int') return (d ? 'Faltan las declaraciones de renta de 2 años.' : m ? 'Faltan 6 meses de movimientos bancarios.' : 'Cumples lo principal: aviso, declaraciones y movimientos.') + ' Lo de la obra se revisa en la reunión.';
+   if (k === 'int') { const base = d ? 'Faltan las declaraciones de renta de 2 años.' : m ? 'Faltan 6 meses de movimientos bancarios.' : 'Cumples lo principal: aviso, declaraciones y movimientos.'; return a.busca !== 'int' || !a.plan ? base + ' Lo de la obra se revisa en la reunión.' : a.plan === 'perm' ? base + ' Tienes planos aprobados y permiso.' : base + ' Te faltan los planos aprobados y el permiso de construcción.'; }
    if (k === 'com') return d ? 'Faltan las declaraciones de renta de 2 años.' : m ? 'Faltan 6 meses de movimientos bancarios.' : 'Cumples lo principal: aviso, declaraciones y movimientos.';
    if (k === 'lin') return m ? 'Pide 6 meses de movimientos en la cuenta del negocio.' : d ? 'Faltan las declaraciones de renta de 2 años.' : 'Tus movimientos bancarios la respaldan.';
    if (k === 'tar') return d ? (a.ef === 'si' || a.cert === 'si' ? 'Sin declaraciones, se abre con tu estado financiero o certificado de ingresos.' : 'Sin declaraciones, se abre con un estado financiero o certificado de ingresos firmado por contador idóneo.') : 'Va de la mano con tu APC y tus ingresos declarados.';
@@ -1010,7 +1036,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const pasa = (min) => a.apc === 'ns' ? dot('y') + 'Por confirmar' : ({ a: 0, b: 570, c: 600, d: 700 }[a.apc] || 0) >= min ? dot('g') + 'Lo pasas' : dot('r') + 'Aún no llegas';
    const apcRows = [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', pasa(570)], ['Préstamo con garantía de tu propiedad: 600 o más', pasa(600)], ['Crédito para independientes: 700', nat ? pasa(700) : 'No aplica a sociedades']];
    h += '<h2>2. Tu historial de crédito (APC)</h2>' + tabla(['Punto','Resultado'], apcRows, 'c2');
-   h += '<h2>3. Requisitos</h2>' + tabla(['Requisito','Tu estado'], req.map(([k, n]) => [n, st(k, a[k])]).concat([['Estado financiero firmado por contador idóneo, del último año fiscal cerrado', st('ef', a.ef)], ['Certificado de ingresos firmado por contador idóneo, de los últimos 6 meses', st('cert', a.cert)], ['Carta de referencia bancaria', st('refb', a.refb)], ['Carta de referencia comercial', st('refc', a.refc)], ['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', st('prop', a.prop)]]).concat(a.prop === 'si' ? [['Avalúo reciente de la propiedad', st('aval', a.aval)]] : []), 'c2');
+   h += '<h2>3. Requisitos</h2>' + tabla(['Requisito','Tu estado'], req.map(([k, n]) => [n, st(k, a[k])]).concat([['Estado financiero firmado por contador idóneo, del último año fiscal cerrado', st('ef', a.ef)], ['Certificado de ingresos firmado por contador idóneo, de los últimos 6 meses', st('cert', a.cert)], ['Carta de referencia bancaria', st('refb', a.refb)], ['Carta de referencia comercial', st('refc', a.refc)], ['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', st('prop', a.prop)]]).concat(a.prop === 'si' ? [['Avalúo reciente de la propiedad', st('aval', a.aval)]] : []).concat((a.busca === 'int' ? [['Obra', st('obra', a.obra)], ['Terreno a su nombre y libre de gravamen', st('terr', a.terr)], ['Planos aprobados y permiso de construcción', st('plan', a.plan)], ['Presupuesto de una constructora', st('presu', a.presu)], ['Aporte propio', st('aporte', a.aporte)]].concat(a.obra === 'vender' ? [['Preventas', st('prev', a.prev)]] : []) : [])), 'c2');
    h += '<h2>4. Lo que suma puntos</h2><p class="sm">No son requisito, pero los bancos lo valoran. La oficina es la que más suma.</p>' + tabla(['Punto','Tu estado'], SP.map(([k, n]) => [n, a.extra.includes(k) ? dot('g') + 'Sí' : 'No']), 'c2');
    const prow = PROD.map(([k, n]) => {
     if (res.stop) return [n, '<b>0%</b>', '<span class="pb"><i style="width:0"></i></span>', 'Hoy no aplica.'];
@@ -1149,7 +1175,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    tabla(['Punto', 'Resultado'], [['Tu score APC', stTxt('apc', a.apc)], ['Mínimo general: 570', cel(pasa(570))], ['Préstamo con garantía de tu propiedad: 600 o más', cel(pasa(600))], ['Crédito para independientes: 700', nat ? cel(pasa(700)) : 'No aplica a sociedades']], { 0: { cellWidth: CW * 0.6 } });
    // 3. requisitos
    h2('3. Requisitos');
-   tabla(['Requisito', 'Tu estado'], req.map(([k, n]) => [n, cel(lb(k, a[k]))]).concat([['Estado financiero firmado por contador idóneo, del último año fiscal cerrado', cel(lb('ef', a.ef))], ['Certificado de ingresos firmado por contador idóneo, de los últimos 6 meses', cel(lb('cert', a.cert))], ['Carta de referencia bancaria', cel(lb('refb', a.refb))], ['Carta de referencia comercial', cel(lb('refc', a.refc))], ['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', cel(lb('prop', a.prop))]]).concat(a.prop === 'si' ? [['Avalúo reciente de la propiedad', cel(lb('aval', a.aval))]] : []), { 0: { cellWidth: CW * 0.6 } });
+   tabla(['Requisito', 'Tu estado'], req.map(([k, n]) => [n, cel(lb(k, a[k]))]).concat([['Estado financiero firmado por contador idóneo, del último año fiscal cerrado', cel(lb('ef', a.ef))], ['Certificado de ingresos firmado por contador idóneo, de los últimos 6 meses', cel(lb('cert', a.cert))], ['Carta de referencia bancaria', cel(lb('refb', a.refb))], ['Carta de referencia comercial', cel(lb('refc', a.refc))], ['Propiedad libre de gravamen (sobre todo para el préstamo con garantía)', cel(lb('prop', a.prop))]]).concat(a.prop === 'si' ? [['Avalúo reciente de la propiedad', cel(lb('aval', a.aval))]] : []).concat((a.busca === 'int' ? [['Obra', cel(lb('obra', a.obra))], ['Terreno a su nombre y libre de gravamen', cel(lb('terr', a.terr))], ['Planos aprobados y permiso de construcción', cel(lb('plan', a.plan))], ['Presupuesto de una constructora', cel(lb('presu', a.presu))], ['Aporte propio', cel(lb('aporte', a.aporte))]].concat(a.obra === 'vender' ? [['Preventas', cel(lb('prev', a.prev))]] : []) : [])), { 0: { cellWidth: CW * 0.6 } });
    // 4. suma puntos
    h2('4. Lo que suma puntos');
    rico([{ t: 'No son requisito, pero los bancos lo valoran. La oficina es la que más suma.' }], 8, { c: 'mut', after: 1 });
@@ -1222,7 +1248,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
     'Qué te falta': res.stop ? res.stop : res.falta.length ? res.falta.map(x => x.t).join('; ') : 'Nada de lo que preguntamos',
     'Recomendaciones para mejorar (en orden)': recos(a, res).join('\n'),
     'Plan de 90 días': planDe(a, res).map(m => m[0] + ': ' + m[1] + ' (' + m[2] + ')').join('\n'),
-    'Respuestas': ['Lo que busca: ' + (a.busca ? BUSCA[a.busca] : 'Sin respuesta'), 'Monto: ' + montoDe(a), 'Negocio vende: ' + ingDe(a), 'Ingresos personales: ' + ingpDe(a), 'Cuotas y gastos fijos: ' + gastosDe(a), 'Tipo: ' + (a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural' : 'Sin respuesta')].concat(a.prop === 'si' ? ['Valor de la propiedad: ' + valorDe(a), 'Avalúo de la propiedad: ' + stTxt('aval', a.aval)] : []).join('\n'),
+    'Respuestas': ['Lo que busca: ' + (a.busca ? BUSCA[a.busca] : 'Sin respuesta'), 'Monto: ' + montoDe(a), 'Negocio vende: ' + ingDe(a), 'Ingresos personales: ' + ingpDe(a), 'Cuotas y gastos fijos: ' + gastosDe(a), 'Tipo: ' + (a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural' : 'Sin respuesta')].concat(a.prop === 'si' ? ['Valor de la propiedad: ' + valorDe(a), 'Avalúo de la propiedad: ' + stTxt('aval', a.aval)] : []).concat(a.busca === 'int' ? ['Obra: ' + stTxt('obra', a.obra), 'Terreno: ' + stTxt('terr', a.terr), 'Planos y permiso: ' + stTxt('plan', a.plan), 'Presupuesto de constructora: ' + stTxt('presu', a.presu), 'Aporte propio: ' + stTxt('aporte', a.aporte)].concat(a.obra === 'vender' ? ['Preventas: ' + stTxt('prev', a.prev)] : []) : []).join('\n'),
     'Preguntas frecuentes': FAQS.map(q => q[0] + ' ' + q[1]).join(' || '),
     'Aviso': 'Informe preliminar hecho con las respuestas de la prueba en línea. No es una aprobación ni una oferta de ningún banco. Los porcentajes son orientativos.'
    };
@@ -1241,7 +1267,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
     const v = res.r[k];
     if (v === null) return '<div class="op op2"><div class="opl"><span>' + n + '</span><em class="no" style="font-size:13px">No aplica</em></div><p class="why">Es para personas naturales con aviso de operación.</p></div>';
     const [c, e] = tone(v);
-    return '<div class="op op2"><div class="opl"><span>' + (k === a0.busca ? '<b>' + n + '</b> · lo que buscas' : n) + '</span><em class="' + e + '">' + v + '%</em></div><div class="bar"><i class="' + c + '" style="width:' + v + '%"></i></div>' + (k === 'int' ? '<p class="why">Los requisitos de la obra se revisan en la reunión.</p>' : '') + '</div>';
+    return '<div class="op op2"><div class="opl"><span>' + (k === a0.busca ? '<b>' + n + '</b> · lo que buscas' : n) + '</span><em class="' + e + '">' + v + '%</em></div><div class="bar"><i class="' + c + '" style="width:' + v + '%"></i></div>' + (k === 'int' && a0.busca !== 'int' ? '<p class="why">Los requisitos de la obra se revisan en la reunión.</p>' : '') + '</div>';
    }).join('');
    lst.innerHTML = res.falta.length ? '<p class="subh">Qué te falta</p><ul>' + res.falta.map(f => '<li>' + f.t + '</li>').join('') + '</ul>' : '<p class="subh">Vas muy bien: con tus papeles listos, el siguiente paso es tu evaluación.</p>';
    cta.hidden = false;
@@ -1367,7 +1393,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   }
   // INFORME_ENLACE_V1: el correo a info@ trae un enlace que abre la web con las respuestas ya cargadas y el informe completo.
   // Los datos van después del # (no llegan al servidor). El cliente nunca ve este enlace.
-  const CLAVES = ['busca','para','monto','aviso','apc','perfil','decl','ef','cert','mov','refb','refc','ing','ingp','gastos','ced','proy','prop','valor','aval'];
+  const CLAVES = ['busca','para','monto','aviso','apc','perfil','decl','ef','cert','mov','refb','refc','obra','terr','plan','presu','aporte','prev','ing','ingp','gastos','ced','proy','prop','valor','aval'];
   const b64u = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const deB64u = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
   const enlaceInforme = (a, c, cb) => {
@@ -1413,7 +1439,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    if (!ult || ult.f !== firma) { p.v.push({ t, pct, f: firma }); if (p.v.length > 8) p.v.splice(1, 1); }
    try { localStorage.setItem(PRIMER_KEY, JSON.stringify(p)); } catch (e) {}
   };
-  const CAMPOS = [['decl','Declaraciones de renta'],['apc','APC'],['aviso','Aviso de operación'],['ced','Cédula o carnet'],['mov','Movimientos bancarios'],['refb','Referencia bancaria'],['refc','Referencia comercial'],['ef','Estado financiero'],['cert','Certificado de ingresos'],['ing','Negocio vende al mes'],['ingp','Ingresos personales al mes'],['gastos','Cuotas y gastos fijos'],['monto','Monto que necesita'],['busca','Lo que busca'],['perfil','Tipo'],['proy','Proyecto o plan'],['prop','Propiedad'],['valor','Valor de la propiedad'],['aval','Avalúo'],['x','Suma puntos'],['para','Para qué es']];
+  const CAMPOS = [['decl','Declaraciones de renta'],['apc','APC'],['aviso','Aviso de operación'],['ced','Cédula o carnet'],['mov','Movimientos bancarios'],['obra','Obra'],['terr','Terreno'],['plan','Planos y permiso'],['presu','Presupuesto de constructora'],['aporte','Aporte propio'],['prev','Preventas'],['refb','Referencia bancaria'],['refc','Referencia comercial'],['ef','Estado financiero'],['cert','Certificado de ingresos'],['ing','Negocio vende al mes'],['ingp','Ingresos personales al mes'],['gastos','Cuotas y gastos fijos'],['monto','Monto que necesita'],['busca','Lo que busca'],['perfil','Tipo'],['proy','Proyecto o plan'],['prop','Propiedad'],['valor','Valor de la propiedad'],['aval','Avalúo'],['x','Suma puntos'],['para','Para qué es']];
   const EXTRA_N = { ofi: 'Oficina o local', mail: 'Correo oficial', tel: 'Teléfono del negocio', web: 'Página web' };
   const valTxt = (k, v) => {
    if (!v) return k === 'x' ? 'Ninguno' : 'Sin respuesta';
@@ -1430,7 +1456,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const dif = CAMPOS.filter(([k]) => {
     const x = typeof p.a[k] === 'string' ? p.a[k] : '', y = ahora[k] || '';
     if (x === y) return false;
-    return !!x || (!!p.c && k !== 'aval' && k !== 'valor'); // si el primer resultado salió a mitad (un corte), solo cuenta lo que ya había contestado
+    return !!x || (!!p.c && !['aval','valor','obra','terr','plan','presu','aporte','prev'].includes(k)); // si el primer resultado salió a mitad (un corte), solo cuenta lo que ya había contestado
    }).map(([k, n]) => ({ n, antes: valTxt(k, p.a[k]), ahora: valTxt(k, ahora[k]) }));
    if (!dif.length) return null;
    const vistos = (Array.isArray(p.v) ? p.v : []).map(x => typeof x === 'number' ? x : x && x.pct).filter(x => typeof x === 'number').slice(0, 8);
@@ -1502,7 +1528,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
   const lblPaso = document.getElementById('pr-paso'), barra = document.getElementById('pr-barra'), cuerpo = document.getElementById('pr-body');
   const TOTAL = pasos.length;
   let paso = 0, antes = 0, volverA = null;
-  const activo = i => { const d = pasos[i] && pasos[i].dataset; if (!d) return true; const a = read(); return (!d.siBusca || a.busca === d.siBusca) && (!d.siProp || a.prop === d.siProp); };
+  const activo = i => { const d = pasos[i] && pasos[i].dataset; if (!d) return true; const a = read(); return (!d.siBusca || a.busca === d.siBusca) && (!d.siProp || a.prop === d.siProp) && (!d.siObra || a.obra === d.siObra); };
   const visibles = () => pasos.map((_, i) => i).filter(activo);
   const sigDe = i => { for (let j = i + 1; j < TOTAL; j++) if (activo(j)) return j; return TOTAL; };
   const antDe = i => { for (let j = i - 1; j >= 0; j--) if (activo(j)) return j; return 0; };
