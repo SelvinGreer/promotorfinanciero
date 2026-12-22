@@ -465,7 +465,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
 
 <header class="top">
  <a class="brand" href="#quienes"><svg viewBox="62 15 78 170" aria-hidden="true"><polygon points="101.7,61.7 134,79 137,91.7 126,94 105,80" fill="#b8111a"/><polygon points="78,17.5 99.5,17.5 108.7,32.5 99.7,48 89,51 78,48.3 68.7,32.5" fill="#e3141b"/><polygon points="78,53 89,56.5 89,182 63,148" fill="#c8121a"/><polygon points="89,56.5 100,53 115,148 89,182" fill="#e3141b"/></svg>Promotor Financiero</a>
- <nav><a href="#quienes">Quiénes somos</a><a href="#pasos">Cómo trabajamos</a><a href="#evaluacion">Tu evaluación</a><a href="#requisitos">Requisitos</a><a href="#preguntas">Preguntas</a></nav>
+ <nav><a href="#quienes">Quiénes somos</a><a href="#requisitos">Requisitos</a><a href="#pasos">Cómo trabajamos</a><a href="#evaluacion">Tu evaluación</a><a href="#preguntas">Preguntas</a></nav>
  <a class="btn outline js-eval" href="#prueba"><span class="lg">Haz tu evaluación</span><span class="sm">Evaluación</span></a>
 </header>
 
@@ -495,10 +495,17 @@ html.pr-open,html.pr-open body{overflow:hidden}
   </div>
  </section>
 
- <section id="legal" hidden><!-- LEGAL_INTERNO_V1: borrador, solo se ve con ?interno=1 -->
+ <section id="por-que">
   <div class="row">
-   <div class="full sec-h"><h2>Aliado legal</h2><p class="mute">Vista interna: borrador para revisar. Esta sección no se ve en la web pública.</p></div>
-   <div class="full"><div class="card"><h3>Apoyo legal para tu financiamiento</h3><p class="svc-sub">Borrador · solo vista interna</p><ul class="svc" id="svcL"></ul><p class="small mute" style="margin:14px 0 0">Servicios a cargo de nuestro aliado legal. Cada caso se revisa por separado; no garantizamos un resultado.</p></div></div>
+   <div class="full sec-h"><h2 class="split">Por qué elegirnos</h2></div>
+   <div class="full whyblock" id="whyB"><div class="card lead"><h3>Tenemos los contactos y las herramientas</h3><p class="mute">No es lo mismo ir solo al banco sin saber qué piden y empezar de cero en ventanilla. Nosotros tenemos contacto directo con quienes toman las decisiones, sabemos qué pide cada banco y llegamos con tu carpeta lista.</p></div></div>
+  </div>
+ </section>
+
+ <section id="requisitos">
+  <div class="row">
+   <div class="full sec-h"><h2 class="split">Requisitos</h2><p class="mute">Tu proceso empieza con la evaluación en línea, donde ves si aplicas. Para comenzar siempre pedimos:</p></div>
+   <div class="full reqs"><div class="card"><p class="svc-sub req-sub">Para comenzar</p><ul id="reqP"></ul></div><div class="card"><p class="svc-sub req-sub">A quién atendemos</p><ul id="reqE"></ul></div></div>
   </div>
  </section>
 
@@ -537,17 +544,10 @@ html.pr-open,html.pr-open body{overflow:hidden}
   </div>
  </section>
 
- <section id="por-que">
+ <section id="legal" hidden><!-- LEGAL_INTERNO_V1: borrador, solo se ve con ?interno=1 -->
   <div class="row">
-   <div class="full sec-h"><h2 class="split">Por qué elegirnos</h2></div>
-   <div class="full whyblock" id="whyB"><div class="card lead"><h3>Tenemos los contactos y las herramientas</h3><p class="mute">No es lo mismo ir solo al banco sin saber qué piden y empezar de cero en ventanilla. Nosotros tenemos contacto directo con quienes toman las decisiones, sabemos qué pide cada banco y llegamos con tu carpeta lista.</p></div></div>
-  </div>
- </section>
-
- <section id="requisitos">
-  <div class="row">
-   <div class="full sec-h"><h2 class="split">Requisitos</h2><p class="mute">Tu proceso empieza con la evaluación en línea, donde ves si aplicas. Para comenzar siempre pedimos:</p></div>
-   <div class="full reqs"><div class="card"><p class="svc-sub req-sub">Para comenzar</p><ul id="reqP"></ul></div><div class="card"><p class="svc-sub req-sub">A quién atendemos</p><ul id="reqE"></ul></div></div>
+   <div class="full sec-h"><h2>Aliado legal</h2><p class="mute">Vista interna: borrador para revisar. Esta sección no se ve en la web pública.</p></div>
+   <div class="full"><div class="card"><h3>Apoyo legal para tu financiamiento</h3><p class="svc-sub">Borrador · solo vista interna</p><ul class="svc" id="svcL"></ul><p class="small mute" style="margin:14px 0 0">Servicios a cargo de nuestro aliado legal. Cada caso se revisa por separado; no garantizamos un resultado.</p></div></div>
   </div>
  </section>
 
@@ -793,10 +793,11 @@ html.pr-open,html.pr-open body{overflow:hidden}
    [q(0.84),       P(120, 1, 1, 1)],
    [qT + qR,       P(124, 1, 1, 1)],
    [mid('servicios'),      P(112, 1.9, 1, 1)],       // acercamiento a los hilos
-   [pT,                    P(wide ? 40 : 55, 1.35, 1, -1)],   // el nudo (las tarjetas van a la derecha)
-   [pT + pR,               P(wide ? 48 : 60, 1.35, 1, -1)],
+   // ORDEN_V2: por qué elegirnos y requisitos van antes de cómo trabajamos y la evaluación
    [mid('por-que'),        P(100, 1, 1.5, 1)],       // media vuelta, mismo tamaño base
    [mid('requisitos'),     P(wide ? 140 : 120, 1.5, 2, 1)],   // la punta
+   [pT,                    P(wide ? 40 : 55, 1.35, 2, -1)],   // el nudo (las tarjetas van a la derecha)
+   [pT + pR,               P(wide ? 48 : 60, 1.35, 2, -1)],
    [mid('preguntas'),      P(108, 1, 2, 1)],
    [(mid('preguntas') + mid('contacto')) / 2, P(128, 2.4, 2, 1)],       // la costura del borde
    [Math.min(max, mid('contacto')), P(100, 1, 2, 1)]
