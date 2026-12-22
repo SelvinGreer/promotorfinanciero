@@ -385,6 +385,11 @@ html.pr-open,html.pr-open body{overflow:hidden}
 .pr-e:empty{display:none}
 @media(prefers-reduced-motion:reduce){.pr-mas svg{animation:none}}
 @media(max-width:600px){.pr-nav{flex-wrap:nowrap}.pr-nav .btn{padding:10px 16px}#pr-agenda,#pr-enviar-pie{flex:1}}
+/* AGENDA_CORTO_V1: línea chiquita debajo de "Agendar mi cita" */
+.pr-agpie{flex-basis:100%;order:9;margin:-4px 0 0;font-size:12px;line-height:1.3;color:#5b626c;text-align:right}
+.pr-agpie[hidden]{display:none}
+.pr-nav:has(.pr-agpie:not([hidden])){flex-wrap:wrap;row-gap:6px}
+@media(max-width:600px){.pr-agpie{text-align:center}}
 .pr-dlg .prueba fieldset{display:none;border-top:0;padding:4px 0 0}
 .pr-dlg .prueba fieldset.act{display:block;animation:prIn .25s ease}
 .pr-dlg .prueba legend{font:700 20px/1.3 Archivo,Inter,sans-serif;margin-bottom:16px}
@@ -615,7 +620,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
      </div>
      <button class="pr-mas" type="button" id="pr-mas" hidden><span>Desliza para ver más: recibe tu informe</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <div class="pr-nav"><button class="btn ghost2" type="button" id="pr-atras">Atrás</button><a class="btn" id="pr-agenda" href="https://calendly.com/promotorfinanciero/30min" target="_blank" rel="noopener" style="display:none">Enviar resultados y agendar cita</a><button class="btn" type="button" id="pr-enviar-pie" hidden>Descargar mi resumen</button><button class="btn" type="button" id="pr-sig">Siguiente</button></div>
+  <div class="pr-nav"><button class="btn ghost2" type="button" id="pr-atras">Atrás</button><a class="btn" id="pr-agenda" href="https://calendly.com/promotorfinanciero/30min" target="_blank" rel="noopener" style="display:none">Agendar mi cita</a><button class="btn" type="button" id="pr-enviar-pie" hidden>Descargar mi resumen</button><button class="btn" type="button" id="pr-sig">Siguiente</button><small class="pr-agpie" id="pr-agpie" hidden>Al tocarlo, nos llegan tus resultados.</small></div>
  </div>
 </div>
 <a class="float js-wa" href="#contacto" aria-label="Escríbenos por WhatsApp">
@@ -1323,7 +1328,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
    const ok = puedeAgendar(a0, res), nota = document.getElementById('pr-agnota');
    document.getElementById('pr-agenda').style.display = ok ? '' : 'none';
    nota.style.display = completo(a0) ? '' : 'none';
-   nota.textContent = ok ? (porGarantia(a0, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar tu cita por ese. ' : '') + 'Con tu resultado ya puedes agendar tu cita: completa tus datos y toca "Enviar resultados y agendar cita".' : 'Para agendar tu cita necesitas llegar a ' + AGENDA_MIN + '% en lo que buscas. Mientras tanto, completa tus datos y descarga tu resumen gratis para ver qué te falta.';
+   nota.textContent = ok ? (porGarantia(a0, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar tu cita por ese. ' : '') + 'Con tu resultado ya puedes agendar tu cita: completa tus datos y toca "Agendar mi cita".' : 'Para agendar tu cita necesitas llegar a ' + AGENDA_MIN + '% en lo que buscas. Mientras tanto, completa tus datos y descarga tu resumen gratis para ver qué te falta.';
    if (ok && porGarantia(a0, res)) nota.insertAdjacentHTML('beforeend', '<small style="display:block;margin-top:6px;font-size:12.5px;line-height:1.4;opacity:.85">' + AVISO_GARANTIA + '</small>');
   };
   const cliente = () => ({ nombre: (document.getElementById('pr-nom').value || '').trim(), wa: (document.getElementById('pr-wa').value || '').trim(), mail: (document.getElementById('pr-mail').value || '').trim() });
@@ -1616,11 +1621,13 @@ html.pr-open,html.pr-open body{overflow:hidden}
   };
   // Pie fijo: en el resultado, Atrás y Agendar (solo con 60% o más); si no, solo Atrás. Sin WhatsApp aquí (ya está en la web)
   const agPie = document.getElementById('pr-agenda');
+  const agLinea = document.getElementById('pr-agpie');
   const pie = () => {
    const enFin = paso === TOTAL && !fin.hidden;
    const a = read(), res = calc(a);
    const ok = enFin && !!res && !res.stop && puedeAgendar(a, res);
    agPie.style.display = ok ? '' : 'none';
+   agLinea.hidden = !ok;
    document.getElementById('pr-enviar-pie').hidden = !(enFin && !ok && !env.hidden);
    cta.hidden = true;
   };
