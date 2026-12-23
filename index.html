@@ -427,12 +427,12 @@ html.pr-open,html.pr-open body{overflow:hidden}
 @media print{body>*:not(#pr-informe){display:none!important}#pr-informe{display:block!important}html,body{background:#fff!important;margin:0!important;padding:0!important}}
 @page{size:legal;margin:.45in .5in .5in}
 </style>
-<!-- MODO_TV_V1: con ?tv=1 la misma página sale sin el menú de arriba, sin los botones de evaluación ni el de WhatsApp, no cuenta visitas y baja sola en bucle (la usa /tv para los televisores de la oficina) -->
+<!-- MODO_TV_V1: con ?tv=1 la misma página sale sin el menú de arriba, sin los botones de evaluación ni el de WhatsApp, sin Requisitos ni Contacto, no cuenta visitas y baja sola en bucle (la usa /tv para los televisores de la oficina) -->
 <script>if (/[?&]tv=1\b/.test(location.search)) document.documentElement.classList.add('tv');</script>
 <style>
 html.tv{scroll-behavior:auto;scroll-padding-top:0}
 .tv body{cursor:none}.tv.raton body{cursor:auto}
-.tv header.top,.tv .js-eval.btn,.tv #pr-abrir,.tv .float{display:none!important}
+.tv header.top,.tv .js-eval.btn,.tv #pr-abrir,.tv .float,.tv #requisitos,.tv #contacto{display:none!important}
 </style>
 </head>
 <body>
