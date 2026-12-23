@@ -431,7 +431,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
 <script>if (/[?&]tv=1\b/.test(location.search)) document.documentElement.classList.add('tv');</script>
 <style>
 html.tv{scroll-behavior:auto;scroll-padding-top:0}
-.tv body{cursor:none}
+.tv body{cursor:none}.tv.raton body{cursor:auto}
 .tv header.top,.tv .js-eval.btn,.tv #pr-abrir,.tv .float{display:none!important}
 </style>
 </head>
@@ -1848,6 +1848,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
  if (!/[?&]tv=1\b/.test(location.search)) return;
  var y = 0, ult = 0, pausa = 6000, quieto = performance.now() + pausa;
  scrollTo(0, 0);
+ var rT = null; // el puntero aparece al mover el mouse y se esconde a los 3 segundos
+ addEventListener('mousemove', function () { document.documentElement.classList.add('raton'); clearTimeout(rT); rT = setTimeout(function () { document.documentElement.classList.remove('raton'); }, 3000); });
  function paso(t) {
   var dt = Math.min(100, t - (ult || t)); ult = t;
   var fin = document.documentElement.scrollHeight - innerHeight;

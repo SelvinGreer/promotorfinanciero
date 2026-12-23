@@ -11,6 +11,7 @@
      que se esconde solo. En el televisor (receptor de Cast) nunca se ve. -->
 <style>
 html,body{margin:0;height:100%;background:#2a3038;overflow:hidden;cursor:none}
+html.raton,html.raton body{cursor:default}
 #web{position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 #tx{position:fixed;right:22px;bottom:22px;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(20,24,29,.82);color:#fff;font:600 16px/1 system-ui,sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
 #tx.ver{opacity:1;pointer-events:auto}
@@ -70,6 +71,12 @@ html,body{margin:0;height:100%;background:#2a3038;overflow:hidden;cursor:none}
   if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(function(){});
  });
  setTimeout(mostrar, 400);
+ // El puntero aparece al mover el mouse y se esconde solo a los 3 segundos quieto
+ var rT = null;
+ document.addEventListener('mousemove', function(){
+  document.documentElement.classList.add('raton'); mostrar();
+  clearTimeout(rT); rT = setTimeout(function(){ document.documentElement.classList.remove('raton'); }, 3000);
+ });
 
  window.__onGCastApiAvailable = function(ok){
   if (!ok || !APP || !window.cast || !cast.framework) return;
