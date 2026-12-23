@@ -1847,24 +1847,35 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
 })();
 </script>
 <script>
-// MODO_TV_V1: baja sola despacio hasta el final, espera, vuelve arriba y repite
+// MODO_TV_V1: baja sola despacio hasta el final, espera, vuelve arriba y repite.
+// PARADAS_TV_V1: se detiene 10 segundos con Servicios y con Por qué elegirnos en el centro, para que se puedan leer.
 (function () {
  if (!/[?&]tv=1\b/.test(location.search)) return;
- var y = 0, ult = 0, pausa = 6000, quieto = performance.now() + pausa;
+ var PARADAS = ['servicios', 'por-que'], SEG_PARADA = 10000, pausa = 6000;
+ var y = 0, ult = 0, quieto = performance.now() + pausa, hechas = {};
  scrollTo(0, 0);
  var rT = null; // el puntero aparece al mover el mouse y se esconde a los 3 segundos
  addEventListener('mousemove', function () { document.documentElement.classList.add('raton'); clearTimeout(rT); rT = setTimeout(function () { document.documentElement.classList.remove('raton'); }, 3000); });
+ function centro(id) {
+  var el = document.getElementById(id); if (!el) return -1;
+  var r = el.getBoundingClientRect();
+  return r.top + scrollY + r.height / 2 - innerHeight / 2;
+ }
  function paso(t) {
   var dt = Math.min(100, t - (ult || t)); ult = t;
   var fin = document.documentElement.scrollHeight - innerHeight;
   if (t >= quieto) {
    if (y >= fin - 1) {
-    // llegó al final: espera y vuelve arriba
-    quieto = t + pausa;
-    setTimeout(function () { y = 0; scrollTo(0, 0); quieto = performance.now() + pausa; }, pausa);
+    // llegó al final: espera, vuelve arriba y repite
     quieto = t + pausa * 2;
+    setTimeout(function () { y = 0; hechas = {}; scrollTo(0, 0); quieto = performance.now() + pausa; }, pausa);
    } else {
-    y = Math.min(fin, y + dt * innerHeight / 16000); // una pantalla cada 16 segundos
+    var nuevo = Math.min(fin, y + dt * innerHeight / 16000); // una pantalla cada 16 segundos
+    for (var i = 0; i < PARADAS.length; i++) {
+     var id = PARADAS[i], c = Math.min(fin, centro(id));
+     if (!hechas[id] && c > 0 && y < c && nuevo >= c) { nuevo = c; hechas[id] = 1; quieto = t + SEG_PARADA; break; }
+    }
+    y = nuevo;
     scrollTo(0, Math.round(y));
    }
   }
