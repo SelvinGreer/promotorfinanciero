@@ -54,8 +54,11 @@ html,body{margin:0;height:100%;background:#2a3038;overflow:hidden;cursor:none}
 
  // ---------- Tablet: botón de transmitir en la esquina ----------
  // El código de la app de Cast se guarda una sola vez con ?app=XXXXXXXX
+ // App de Cast de Promotor Financiero (receptor: https://promotorfinanciero.com/tv/?receptor=1). ?app=XXXX la cambia en esa tablet.
+ var APP_FIJA = '8B82CF38';
  var APP = P.get('app');
  try { if (APP) localStorage.setItem('pf_tv_app', APP); else APP = localStorage.getItem('pf_tv_app'); } catch (e) {}
+ APP = APP || APP_FIJA;
  var tx = document.getElementById('tx'), txt = document.getElementById('txt'), nota = document.getElementById('nota');
  var listo = false, oculta = null, notaT = null;
  function mostrar(){ tx.classList.add('ver'); clearTimeout(oculta); oculta = setTimeout(function(){ tx.classList.remove('ver'); nota.classList.remove('ver'); }, 7000); }
