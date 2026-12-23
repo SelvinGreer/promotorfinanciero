@@ -437,6 +437,13 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    Requisitos queda de alto cero y Contacto queda vacío, como el final donde la corbata dice "Listo, ya estás bien presentado ante el banco." */
 .tv #requisitos{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 .tv #contacto .row{visibility:hidden!important}
+/* En "Qué recibes con tu evaluación", el lado del botón muestra "Inténtalo" con un código QR que abre la evaluación */
+.tv .ev-inicio>*:not(.ev-tv){display:none!important}
+.tv .ev-inicio{display:flex;align-items:center;justify-content:center;text-align:center}
+.tv .ev-tv{display:block!important}
+.tv .ev-tv h3{font-size:clamp(34px,3.4vw,56px);margin:0 0 .25em}
+.tv .ev-tv .who{margin:0 auto 18px;max-width:30ch}
+.tv .ev-qr{display:block;width:min(260px,60%);height:auto;margin:0 auto;background:#fff;padding:14px;border-radius:14px;box-sizing:content-box}
 </style>
 </head>
 <body>
@@ -550,6 +557,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
       <ul class="pr-pasos"><li><b>14</b>preguntas cortas</li><li><b>6</b>productos con tu porcentaje</li><li><b>Plan</b>para mejorar, en tu evaluación</li></ul>
       <button class="btn pr-abrir" type="button" id="pr-abrir" aria-haspopup="dialog">Iniciar evaluación</button>
       <p class="fine">Porcentajes orientativos, no una promesa del banco. No es una aprobación: cada entidad decide con sus propios criterios.</p>
+      <div class="ev-tv" hidden><!-- MODO_TV_V1: solo en la pantalla de la oficina, en lugar del botón --><p class="tagline">Haz la prueba · 1 minuto</p><h3>Inténtalo</h3><p class="who">Escanea el código con tu celular y haz tu evaluación en línea.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="ev-qr" aria-hidden="true"><path class="qrline" stroke="#1d2229" d="M0 0.5h7m2 0h2m2 0h3m2 0h2m3 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m2 0h3m7 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h4m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m8 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h5m2 0h2m1 0h1m-25 1h1m2 0h1m1 0h2m1 0h2m2 0h2m2 0h1m4 0h1m2 0h2m1 0h1m-28 1h1m1 0h1m1 0h1m2 0h1m2 0h4m2 0h2m2 0h1m3 0h4m4 0h1m-33 1h3m1 0h3m6 0h2m1 0h1m2 0h1m6 0h3m1 0h1m1 0h1m-31 1h2m3 0h2m1 0h1m1 0h2m4 0h5m1 0h1m1 0h1m1 0h2m2 0h1m-33 1h1m1 0h1m3 0h3m5 0h1m1 0h2m3 0h1m1 0h5m1 0h1m1 0h2m-33 1h1m1 0h3m4 0h1m1 0h1m1 0h3m3 0h2m1 0h1m1 0h3m1 0h1m2 0h2m-32 1h2m2 0h3m1 0h1m2 0h1m2 0h4m1 0h2m1 0h1m1 0h3m1 0h3m-30 1h4m1 0h4m1 0h2m2 0h3m2 0h4m1 0h1m1 0h1m2 0h1m-32 1h3m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m1 0h6m1 0h1m1 0h1m2 0h1m-30 1h4m1 0h3m1 0h2m1 0h1m1 0h1m4 0h4m2 0h1m1 0h1m-30 1h1m3 0h3m3 0h1m2 0h1m2 0h1m3 0h3m3 0h1m3 0h3m-33 1h1m2 0h1m1 0h1m3 0h2m2 0h2m2 0h5m2 0h1m1 0h2m3 0h2m-33 1h1m1 0h1m3 0h2m2 0h1m1 0h5m2 0h1m1 0h1m3 0h1m5 0h2m-32 1h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m3 0h2m3 0h3m-33 1h2m1 0h1m1 0h3m1 0h1m4 0h1m4 0h1m1 0h1m3 0h6m1 0h1m-32 1h4m4 0h1m1 0h1m2 0h2m2 0h4m2 0h4m1 0h1m2 0h1m-33 1h1m1 0h5m1 0h3m1 0h2m2 0h2m2 0h2m2 0h7m-23 1h3m2 0h1m2 0h5m1 0h3m3 0h2m1 0h2m-33 1h7m4 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-31 1h1m5 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m3 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h1m2 0h3m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m5 0h1m2 0h1m1 0h1m1 0h3m-31 1h1m1 0h3m1 0h1m5 0h1m1 0h1m2 0h2m1 0h2m2 0h2m2 0h2m2 0h1m-33 1h1m5 0h1m4 0h1m3 0h3m1 0h6m-25 1h7m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h3m1 0h1m2 0h1"/></svg></div>
      </div>
     </div>
    </div>
@@ -1848,10 +1856,10 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
 </script>
 <script>
 // MODO_TV_V1: baja sola despacio hasta el final, espera, vuelve arriba y repite.
-// PARADAS_TV_V1: se detiene 10 segundos con Servicios y con Por qué elegirnos en el centro, para que se puedan leer.
+// PARADAS_TV_V1: se detiene 10 segundos con Servicios, Por qué elegirnos y Qué recibes con tu evaluación en el centro, para que se puedan leer.
 (function () {
  if (!/[?&]tv=1\b/.test(location.search)) return;
- var PARADAS = ['servicios', 'por-que'], SEG_PARADA = 10000, pausa = 6000;
+ var PARADAS = ['servicios', 'por-que', 'evaluacion'], SEG_PARADA = 10000, pausa = 6000;
  var y = 0, ult = 0, quieto = performance.now() + pausa, hechas = {};
  scrollTo(0, 0);
  var rT = null; // el puntero aparece al mover el mouse y se esconde a los 3 segundos
