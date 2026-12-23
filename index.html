@@ -427,6 +427,13 @@ html.pr-open,html.pr-open body{overflow:hidden}
 @media print{body>*:not(#pr-informe){display:none!important}#pr-informe{display:block!important}html,body{background:#fff!important;margin:0!important;padding:0!important}}
 @page{size:legal;margin:.45in .5in .5in}
 </style>
+<!-- MODO_TV_V1: con ?tv=1 la misma página sale sin el menú de arriba, sin los botones de evaluación ni el de WhatsApp, no cuenta visitas y baja sola en bucle (la usa /tv para los televisores de la oficina) -->
+<script>if (/[?&]tv=1\b/.test(location.search)) document.documentElement.classList.add('tv');</script>
+<style>
+html.tv{scroll-behavior:auto;scroll-padding-top:0}
+.tv body{cursor:none}
+.tv header.top,.tv .js-eval.btn,.tv #pr-abrir,.tv .float{display:none!important}
+</style>
 </head>
 <body>
 
@@ -1757,7 +1764,7 @@ html.pr-open,html.pr-open body{overflow:hidden}
  } catch (e) {}
 
  function enviar(ev) {
-  if (!URL_VISITAS) return;
+  if (!URL_VISITAS || /[?&]tv=1\b/.test(q)) return; // MODO_TV_V1: la pantalla de la oficina no cuenta
   try { if (localStorage.getItem('pf_no_contar') === '1') return; } catch (e) {}
   var ua = navigator.userAgent || '';
   if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pingdom|preview|facebookexternalhit|python|curl|wget/i.test(ua)) return;
@@ -1833,6 +1840,31 @@ html.pr-open,html.pr-open body{overflow:hidden}
    f('Entraron', 'entraron') + f('Empezaron', 'empezaron') + f('Terminaron', 'terminaron') + f('Abrieron Agendar', 'agendaron') + (e.dias30.llamaron != null ? f('Pidieron llamada', 'llamaron') : '') + '</table>';
  }
  btn.onclick = function () { box.hidden = !box.hidden; if (!box.hidden) cargar(); };
+})();
+</script>
+<script>
+// MODO_TV_V1: baja sola despacio hasta el final, espera, vuelve arriba y repite
+(function () {
+ if (!/[?&]tv=1\b/.test(location.search)) return;
+ var y = 0, ult = 0, pausa = 6000, quieto = performance.now() + pausa;
+ scrollTo(0, 0);
+ function paso(t) {
+  var dt = Math.min(100, t - (ult || t)); ult = t;
+  var fin = document.documentElement.scrollHeight - innerHeight;
+  if (t >= quieto) {
+   if (y >= fin - 1) {
+    // llegó al final: espera y vuelve arriba
+    quieto = t + pausa;
+    setTimeout(function () { y = 0; scrollTo(0, 0); quieto = performance.now() + pausa; }, pausa);
+    quieto = t + pausa * 2;
+   } else {
+    y = Math.min(fin, y + dt * innerHeight / 16000); // una pantalla cada 16 segundos
+    scrollTo(0, Math.round(y));
+   }
+  }
+  requestAnimationFrame(paso);
+ }
+ addEventListener('load', function () { setTimeout(function () { requestAnimationFrame(paso); }, 800); });
 })();
 </script>
 </body>
