@@ -432,7 +432,11 @@ html.pr-open,html.pr-open body{overflow:hidden}
 <style>
 html.tv{scroll-behavior:auto;scroll-padding-top:0}
 .tv body{cursor:none}.tv.raton body{cursor:auto}
-.tv header.top,.tv .js-eval.btn,.tv #pr-abrir,.tv .float,.tv #requisitos,.tv #contacto{display:none!important}
+.tv header.top,.tv .js-eval.btn,.tv #pr-abrir,.tv .float{display:none!important}
+/* Requisitos y Contacto no salen en la TV. Se esconden sin sacarlos de la página, porque la corbata se mueve según dónde están:
+   Requisitos queda de alto cero y Contacto queda vacío, como el final donde la corbata dice "Listo, ya estás bien presentado ante el banco." */
+.tv #requisitos{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
+.tv #contacto .row{visibility:hidden!important}
 </style>
 </head>
 <body>
