@@ -1730,7 +1730,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    volverA = document.activeElement;
    modal.hidden = false;
    document.documentElement.classList.add('pr-open');
-   if (window.pfEvento) window.pfEvento('empezo'); // EMBUDO_V1
+   // EMBUDO_V1: si la ventana se abre al cargar (enlace #prueba), el contador todavía no existe: se deja en cola y se manda al cargar el contador
+   (window.pfEvento || function (ev) { (window.pfCola = window.pfCola || []).push(ev); })('empezo');
    pintar(); enfocar(); requestAnimationFrame(verMas);
   };
   const cerrarV = () => {
@@ -1802,6 +1803,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
  }
  function contar() { enviar(''); }
  window.pfEvento = function (ev) { if (/^(empezo|termino|agendo|llamada)$/.test(ev)) { contar(); enviar(ev); } };
+ (window.pfCola || []).forEach(function (ev) { window.pfEvento(ev); }); window.pfCola = []; // pasos que pasaron antes de cargar el contador
  var bLlamada = document.getElementById('pf-llamada'); // LLAMADA_V1
  if (bLlamada) bLlamada.addEventListener('click', function () { window.pfEvento('llamada'); });
  if (document.readyState === 'complete') setTimeout(contar, 300);
