@@ -1669,6 +1669,13 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    fin.hidden = !enFin;
    const vis = visibles(), pos = vis.indexOf(paso);
    lblPaso.textContent = enFin ? 'Tu resultado' : 'Pregunta ' + (pos + 1) + ' de ' + vis.length;
+   // EMBUDO_V2: guarda hasta qué pregunta llega (y "Empezó" solo cuando ya respondió la primera). Si el contador aún no cargó, queda en cola.
+   if (!enFin && !modal.hidden && pos >= 0) {
+    const pfEv = window.pfEvento || function () { (window.pfCola = window.pfCola || []).push([].slice.call(arguments)); };
+    const clave = (pasos[paso].querySelector('input') || {}).name || '';
+    pfEv('pregunta', pos + 1, clave);
+    if (pos >= 1) pfEv('empezo');
+   }
    barra.style.width = (enFin ? 100 : Math.round(pos / vis.length * 100)) + '%';
    bAtras.disabled = paso === 0;
    bSig.hidden = enFin;
@@ -1731,8 +1738,6 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    volverA = document.activeElement;
    modal.hidden = false;
    document.documentElement.classList.add('pr-open');
-   // EMBUDO_V1: si la ventana se abre al cargar (enlace #prueba), el contador todavía no existe: se deja en cola y se manda al cargar el contador
-   (window.pfEvento || function (ev) { (window.pfCola = window.pfCola || []).push(ev); })('empezo');
    pintar(); enfocar(); requestAnimationFrame(verMas);
   };
   const cerrarV = () => {
@@ -1767,6 +1772,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
 <script>
 // CONTADOR_VISITAS_V1: cada visita se guarda en la hoja de Google de Selvin. No cuenta robots ni a quien abrió la web con ?interno=1.
 // EMBUDO_V1: también guarda (una vez por sesión) cuando empieza la evaluación, cuando llega al resultado, cuando abre Agendar y cuando toca "Agenda una llamada": window.pfEvento('empezo'|'termino'|'agendo'|'llamada').
+// EMBUDO_V2: "empezo" cuenta al responder la primera pregunta; window.pfEvento('pregunta', n, clave) guarda cada pregunta nueva a la que llega (una vez por sesión).
 // El total solo se ve con ?interno=1 y la clave del contador. ?contar=1 vuelve a contar este navegador.
 (function () {
  var URL_VISITAS = 'https://script.google.com/macros/s/AKfycbxxZPQZvo-g1DKmq7teoCR718GefjsZStRhxPf1Kv6Z9_LNgbP3iE5vKe8-ycFMi3avTg/exec';
@@ -1777,12 +1783,12 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   if (/[?&]contar=1\b/.test(q)) localStorage.removeItem('pf_no_contar');
  } catch (e) {}
 
- function enviar(ev) {
+ function enviar(ev, nq, clave) {
   if (!URL_VISITAS || /[?&]tv=1\b/.test(q)) return; // MODO_TV_V1: la pantalla de la oficina no cuenta
   try { if (localStorage.getItem('pf_no_contar') === '1') return; } catch (e) {}
   var ua = navigator.userAgent || '';
   if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pingdom|preview|facebookexternalhit|python|curl|wget/i.test(ua)) return;
-  var marca = ev ? 'pf_ev_' + ev : 'pf_contado';
+  var marca = ev ? 'pf_ev_' + ev + (nq ? '_' + nq : '') : 'pf_contado';
   try { if (sessionStorage.getItem(marca)) return; sessionStorage.setItem(marca, '1'); } catch (e) {}
   var vid;
   try {
@@ -1798,13 +1804,16 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   else if (/google/.test(t) || p.get('gclid')) o = 'Google';
   else if (t.trim()) o = 'Otro';
   var d = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? 'Tablet' : (/Mobi|Android|iPhone/i.test(ua) ? 'Celular' : 'Computadora');
-  var datos = JSON.stringify({ p: location.pathname, o: o, r: ref, u: utm, d: d, v: vid, e: ev || '' });
+  var datos = JSON.stringify({ p: location.pathname + (clave ? '#' + String(clave).replace(/[^\w-]/g, '').slice(0, 30) : ''), o: o, r: ref, u: utm, d: d, v: vid, e: ev || '', q: nq || 0 });
   try { if (navigator.sendBeacon && navigator.sendBeacon(URL_VISITAS, new Blob([datos], { type: 'text/plain' }))) return; } catch (e) {}
   try { fetch(URL_VISITAS, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: datos }); } catch (e) {}
  }
  function contar() { enviar(''); }
- window.pfEvento = function (ev) { if (/^(empezo|termino|agendo|llamada)$/.test(ev)) { contar(); enviar(ev); } };
- (window.pfCola || []).forEach(function (ev) { window.pfEvento(ev); }); window.pfCola = []; // pasos que pasaron antes de cargar el contador
+ window.pfEvento = function (ev, nq, clave) {
+  if (ev === 'pregunta') { nq = parseInt(nq, 10); if (nq >= 1 && nq <= 60) { contar(); enviar('pregunta', nq, clave); } return; }
+  if (/^(empezo|termino|agendo|llamada)$/.test(ev)) { contar(); enviar(ev); }
+ };
+ (window.pfCola || []).forEach(function (a) { window.pfEvento.apply(null, [].concat(a)); }); window.pfCola = []; // pasos que pasaron antes de cargar el contador
  var bLlamada = document.getElementById('pf-llamada'); // LLAMADA_V1
  if (bLlamada) bLlamada.addEventListener('click', function () { window.pfEvento('llamada'); });
  if (document.readyState === 'complete') setTimeout(contar, 300);
@@ -1845,8 +1854,15 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    function fila(n, c) { return '<tr><td>' + n + '</td><td>' + c.visitas + ' <span style="font-weight:400;color:#5b626c">(' + c.personas + ' pers.)</span></td></tr>'; }
    var orig = Object.keys(j.origenes30 || {}).map(function (o) { return '<tr><td>' + esc(o) + '</td><td>' + j.origenes30[o] + '</td></tr>'; }).join('');
    box.innerHTML = '<h3>Visitas a la web</h3><table>' + fila('Hoy', j.hoy) + fila('Últimos 7 días', j.dias7) + fila('Últimos 30 días', j.dias30) + fila('Este mes', j.mes) + fila('Total', j.total) + '</table>' +
-    '<p class="sm" style="margin-top:12px;font-weight:600;color:#1d2229">De dónde vienen (30 días)</p><table>' + orig + '</table>' + embudoHtml(j.embudo) + pie();
+    '<p class="sm" style="margin-top:12px;font-weight:600;color:#1d2229">De dónde vienen (30 días)</p><table>' + orig + '</table>' + embudoHtml(j.embudo) + preguntasHtml(j.preguntas7) + pie();
   }).catch(function () { box.innerHTML = '<h3>Visitas a la web</h3><p class="sm">No pude leer el contador ahora. Prueba otra vez en un momento.</p>' + pie(); });
+ }
+ function preguntasHtml(pq) {
+  if (!pq) return '';
+  var ks = Object.keys(pq).map(Number).sort(function (a, b) { return a - b; });
+  if (!ks.length) return '';
+  return '<p class="sm" style="margin-top:12px;font-weight:600;color:#1d2229">Hasta qué pregunta llegan (7 días, personas)</p><table>' +
+   ks.map(function (n) { return '<tr><td>Pregunta ' + n + '</td><td>' + pq[n] + '</td></tr>'; }).join('') + '</table>';
  }
  function embudoHtml(e) {
   if (!e || !e.dias30) return '';
