@@ -433,9 +433,9 @@ html.pr-open,html.pr-open body{overflow:hidden}
 html.tv{scroll-behavior:auto;scroll-padding-top:0}
 .tv body{cursor:none}.tv.raton body{cursor:auto}
 .tv header.top,.tv .js-eval.btn,.tv #pr-abrir,.tv .float{display:none!important}
-/* Requisitos y Contacto no salen en la TV. Se esconden sin sacarlos de la página, porque la corbata se mueve según dónde están:
-   Requisitos queda de alto cero y Contacto queda vacío, como el final donde la corbata dice "Listo, ya estás bien presentado ante el banco." */
-.tv #requisitos{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
+/* Requisitos, Preguntas frecuentes y Contacto no salen en la TV. Se esconden sin sacarlos de la página, porque la corbata se mueve según dónde están:
+   Requisitos y Preguntas quedan de alto cero y Contacto queda vacío, como el final donde la corbata dice "Listo, ya estás bien presentado ante el banco." */
+.tv #requisitos,.tv #preguntas{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 .tv #contacto .row{visibility:hidden!important}
 /* En "Qué recibes con tu evaluación", el lado del botón muestra "Inténtalo" con un código QR que abre la evaluación */
 .tv .ev-inicio>*:not(.ev-tv){display:none!important}
@@ -849,7 +849,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   queued = false;
   const vh = innerHeight;
   const k = cams(), y = scrollY;
-  const nearEnd = contact.getBoundingClientRect().top < vh * 0.4;
+  // MODO_TV_V1: en la TV el cierre "Listo, ya estás bien presentado ante el banco" sale solo al llegar al final
+  const nearEnd = contact.getBoundingClientRect().top < vh * (document.documentElement.classList.contains('tv') ? 0.05 : 0.4);
   if (reduce.matches) {
    setCam({ ...WHOLE, spin: 0 });
    lines.forEach(e => e.classList.add('show'));  steps.forEach(e => { e.classList.add('show'); e.removeAttribute('inert'); });
