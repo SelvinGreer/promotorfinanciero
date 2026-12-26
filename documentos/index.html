@@ -26,7 +26,10 @@ a{color:inherit}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;margin:0 0 16px}
 .card.lead{border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(227,20,27,.14),rgba(36,42,50,.94) 55%)}
 .campos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:680px){.campos{grid-template-columns:1fr}}
+.campos.dos{grid-template-columns:repeat(2,1fr)}
+.verif{display:flex;gap:12px;align-items:flex-start;margin-top:6px}.verif label{flex:1}.verif .btn{margin-top:27px;min-height:46px}
+input[readonly]{opacity:.7}
+@media(max-width:680px){.campos,.campos.dos{grid-template-columns:1fr}.verif{flex-direction:column;align-items:stretch}.verif .btn{margin-top:0}}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#1f242b;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
 textarea{min-height:90px;resize:vertical}
@@ -71,14 +74,24 @@ input:focus,textarea:focus{outline:3px solid rgba(227,20,27,.55);outline-offset:
 
  <div id="formulario">
   <h1>Sube tus documentos</h1>
-  <p class="mute">Es opcional. Si los subes antes, llegamos a tu reunión con tu caso revisado. Si prefieres, tráelos impresos el día de tu cita en Atrium Tower.</p>
+  <p class="mute">Es opcional y es para quien ya agendó su reunión. Si los subes antes, llegamos a tu reunión con tu caso revisado. Si prefieres, tráelos impresos el día de tu cita en Atrium Tower.</p>
 
-  <div class="card lead">
+  <div class="card lead" id="paso1">
+   <h2>Primero, tu correo</h2>
+   <p class="fine">Usa el mismo correo con que agendaste tu reunión. Revisamos que tengas tu cita.</p>
+   <div class="verif">
+    <label class="f">Correo<input type="email" id="mail" autocomplete="email" maxlength="100"><span class="e" id="mail-e"></span></label>
+    <button class="btn" type="button" id="verificar">Continuar</button>
+   </div>
+   <p class="msg" id="msg1" aria-live="polite"></p>
+  </div>
+
+  <div id="resto" hidden>
+  <div class="card">
    <h2>Tus datos</h2>
-   <div class="campos">
+   <div class="campos dos">
     <label class="f">Nombre<input type="text" id="nom" autocomplete="name" maxlength="80"><span class="e" id="nom-e"></span></label>
     <label class="f">WhatsApp<input type="tel" id="wa" inputmode="tel" autocomplete="tel" maxlength="30"><span class="e" id="wa-e"></span></label>
-    <label class="f">Correo<input type="email" id="mail" autocomplete="email" maxlength="100"><span class="e" id="mail-e"></span></label>
    </div>
   </div>
 
@@ -100,6 +113,7 @@ input:focus,textarea:focus{outline:3px solid rgba(227,20,27,.55);outline-offset:
    <p class="msg" id="msg" aria-live="polite"></p>
    <button class="btn" type="button" id="enviar">Enviar documentos</button>
    <p class="fine" style="margin-top:14px">Tus archivos van a una carpeta privada de Promotor Financiero. Nadie más puede verlos.</p>
+  </div>
   </div>
  </div>
 
@@ -197,12 +211,12 @@ document.addEventListener('click', e => {
 
 const aviso = (t, c) => { $('msg').textContent = t; $('msg').className = 'msg' + (c ? ' ' + c : ''); };
 const marca = (id, t) => { $(id + '-e').textContent = t; const el = $(id); if (el && el.classList) el.classList.toggle('mal', !!t); return !t; };
-const datos = () => ({ nombre: $('nom').value.trim(), wa: $('wa').value.trim(), correo: $('mail').value.trim() });
+const datos = () => ({ nombre: $('nom').value.trim(), wa: $('wa').value.trim(), correo: verificado });
 const valida = () => {
  const c = datos();
  const a = marca('nom', c.nombre.length < 2 ? 'Escribe tu nombre.' : '');
  const b = marca('wa', c.wa.replace(/\D/g, '').length < 7 ? 'Escribe tu WhatsApp.' : '');
- const d = marca('mail', c.correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.correo) ? 'Revisa tu correo.' : '');
+ const d = !!c.correo;
  const e = marca('acepto', $('acepto').checked ? '' : 'Marca la casilla para poder enviar.');
  return a && b && d && e ? c : null;
 };
@@ -215,9 +229,32 @@ const manda = async o => {
 const ERR = { tipo: 'no es PDF ni foto', tamano: 'pasa de 10 MB', limite: 'no se pudo recibir hoy, tráelo a tu reunión', servidor: 'no se pudo guardar' };
 
 if (!SCRIPT_URL) {
- $('enviar').disabled = true;
- aviso('La subida en línea todavía no está activa. Trae tus documentos a tu reunión.');
+ $('enviar').disabled = true; $('verificar').disabled = true;
+ aviso1('La subida en línea todavía no está activa. Trae tus documentos a tu reunión.');
 }
+
+// CALENDLY_V1: primero revisa que el correo tenga una cita de reunión en Calendly
+let verificado = '';
+const aviso1 = (t, c, html) => { const m = $('msg1'); m.textContent = t; m.className = 'msg' + (c ? ' ' + c : ''); if (html) m.insertAdjacentHTML('beforeend', html); };
+$('verificar').addEventListener('click', async () => {
+ if (!SCRIPT_URL || verificado) return;
+ const correo = $('mail').value.trim();
+ if (!marca('mail', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo) ? '' : 'Escribe tu correo.')) return;
+ $('verificar').disabled = true; aviso1('Revisando tu cita...');
+ try {
+  const r = await manda({ accion: 'verificar', correo });
+  if (r.ok) {
+   verificado = correo; $('mail').readOnly = true; $('verificar').hidden = true;
+   aviso1('Listo, encontramos tu cita.', 'bien'); $('resto').hidden = false;
+   return;
+  }
+  if (r.error === 'sincita') aviso1('No encontramos una cita con ese correo. Revisa que sea el mismo con que agendaste. ¿Todavía no agendas? ', 'malo', '<a href="/#prueba">Haz tu evaluación primero</a>.');
+  else if (r.error === 'intentos' || r.error === 'limite') aviso1('Hiciste muchos intentos. Escríbenos por WhatsApp o trae tus documentos a tu reunión.', 'malo');
+  else aviso1('No pudimos revisar tu cita en este momento. Prueba más tarde o trae tus documentos a tu reunión.', 'malo');
+ } catch (er) { aviso1('No pudimos conectar. Revisa tu internet y prueba otra vez.', 'malo'); }
+ $('verificar').disabled = false;
+});
+$('mail').addEventListener('keydown', e => { if (e.key === 'Enter') $('verificar').click(); });
 
 let enviando = false;
 $('enviar').addEventListener('click', async () => {
