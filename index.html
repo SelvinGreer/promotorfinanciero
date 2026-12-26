@@ -533,7 +533,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    <div class="steps-h"><h2>Cómo trabajamos</h2><p class="mute">Tres pasos, siguiendo el hilo.</p></div>
    <div class="stepsw"><div class="hilo" aria-hidden="true"><i></i></div><!-- PASOS_HILO_V1 -->
    <div class="card stepc"><b>Paso 1</b><h3>Evaluación en línea: vemos si aplicas</h3><p>Todo empieza con tu evaluación en línea. Respondes preguntas cortas y ves qué tan cerca estás de tu financiamiento. Si llegas a 60% en lo que buscas, ahí mismo agendas tu reunión con Promotor Financiero.</p><a class="btn js-eval" href="#prueba">Haz tu evaluación</a></div>
-   <div class="card stepc"><b>Paso 2</b><h3>Reunión y estrategia</h3><p style="margin:0">En la reunión revisamos tus documentos, confirmamos tu APC y elegimos la ruta que más te conviene: banca, socios inversionistas o fondos.</p></div>
+   <div class="card stepc"><b>Paso 2</b><h3>Reunión y estrategia</h3><p style="margin:0">En la reunión revisamos tus documentos, confirmamos tu APC y elegimos la ruta que más te conviene: banca, socios inversionistas o fondos. Puedes subir tus documentos antes en línea o traerlos a tu reunión.</p></div>
    <div class="card stepc"><b>Paso 3</b><h3>Te presentamos bien</h3><p style="margin:0">Preparamos tu caso y te presentamos ante la opción elegida, acompañándote hasta la respuesta.</p></div>
    </div>
    <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1503,6 +1503,10 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    if (win) { try { win.opener = null; } catch (er) {} }
    if (window.pfEvento) window.pfEvento('agendo'); // EMBUDO_V1
    aviso('Abrimos el calendario para que elijas tu cita. También enviamos tus resultados.');
+   // DOCUMENTOS_V1: a quien agenda se le ofrece subir sus documentos antes (opcional); el enlace no está en el menú
+   { const q = new URLSearchParams(); if (c.nombre) q.set('nombre', c.nombre); if (c.wa) q.set('tel', c.wa); if (c.mail) q.set('correo', c.mail);
+     const l = document.createElement('a'); l.href = '/documentos/?' + q.toString(); l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Sube tus documentos antes'; l.style.fontWeight = '600';
+     msg.append(' Si quieres, ', l, ' o tráelos a tu reunión.'); }
    enviarW3(a, res, c, true).then(() => { if (!win) location.href = CAL_URL; });
   });
   // Enlace con datos del cliente: ?tel=50760000000&nombre=Juan#prueba rellena WhatsApp y nombre (se pueden editar)
