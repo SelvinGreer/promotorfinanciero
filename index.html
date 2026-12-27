@@ -1387,7 +1387,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    lst.innerHTML = res.falta.length ? '<p class="subh">Qué te falta</p><ul>' + res.falta.map(f => '<li>' + f.t + '</li>').join('') + '</ul>' : '<p class="subh">Vas muy bien: con tus papeles listos, el siguiente paso es tu evaluación.</p>';
    cta.hidden = false;
    const ok = puedeAgendar(a0, res), nota = document.getElementById('pr-agnota');
-   document.getElementById('pr-agenda').style.display = ok ? '' : 'none';
+   document.getElementById('pr-agenda').style.display = ok && !window.pfCitaOk ? '' : 'none';
+   if (window.pfCitaOk) { nota.style.display = ''; nota.textContent = 'Tu cita quedó agendada. Te esperamos.'; return; }
    nota.style.display = completo(a0) ? '' : 'none';
    nota.textContent = ok ? (porGarantia(a0, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar tu cita por ese. ' : '') + 'Con tu resultado ya puedes agendar tu cita: completa tus datos y toca "Agendar mi cita".' : 'Para agendar tu cita necesitas llegar a ' + AGENDA_MIN + '% en lo que buscas. Mientras tanto, completa tus datos y descarga tu resumen gratis para ver qué te falta.';
    if (ok && porGarantia(a0, res)) nota.insertAdjacentHTML('beforeend', '<small style="display:block;margin-top:6px;font-size:12.5px;line-height:1.4;opacity:.85">' + AVISO_GARANTIA + '</small>');
@@ -1503,16 +1504,40 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const a = read(), res = calc(a); if (!res) return;
    const c = validar();
    if (!c) return aviso('Completa tus datos para enviar tus resultados y agendar tu cita.');
-   const win = window.open(CAL_URL, '_blank');
-   if (win) { try { win.opener = null; } catch (er) {} }
+   // CITA_CONFIRMADA_V1: el calendario se abre encima de la página (ventana de Calendly) con su nombre y correo ya puestos,
+   // así agenda con el mismo correo; la caja de documentos sale solo cuando Calendly confirma la cita.
+   let win = null;
+   if (window.Calendly && Calendly.initPopupWidget) Calendly.initPopupWidget({ url: CAL_URL, prefill: { name: c.nombre, email: c.mail } });
+   else { win = window.open(CAL_URL, '_blank'); if (win) { try { win.opener = null; } catch (er) {} } agendaFuera = Date.now(); }
    if (window.pfEvento) window.pfEvento('agendo'); // EMBUDO_V1
    aviso('Abrimos el calendario para que elijas tu cita. También enviamos tus resultados.');
-   // DOCUMENTOS_V2: a quien agenda se le muestra el aviso para subir sus documentos antes (opcional)
+   // DOCUMENTOS_V2: deja listo el enlace con sus datos; la caja se muestra al confirmar la cita (verDocs)
    { const q = new URLSearchParams(); if (c.nombre) q.set('nombre', c.nombre); if (c.wa) q.set('tel', c.wa); if (c.mail) q.set('correo', c.mail);
-     document.getElementById('pr-docs-a').href = '/documentos/?' + q.toString(); document.getElementById('pr-docs').hidden = false;
-     setTimeout(() => document.getElementById('pr-docs').scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }
+     document.getElementById('pr-docs-a').href = '/documentos/?' + q.toString(); }
    enviarW3(a, res, c, true).then(() => { if (!win) location.href = CAL_URL; });
   });
+  // CITA_CONFIRMADA_V1: la caja "¿Quieres adelantar?" sale después de agendar, no antes
+  let agendaFuera = 0;
+  const verDocs = () => {
+   const b = document.getElementById('pr-docs'); if (!b.hidden) return;
+   window.pfCitaOk = true; // ya agendó: se quita "Agendar mi cita" para que solo quede un botón
+   document.getElementById('pr-agenda').style.display = 'none'; document.getElementById('pr-agpie').hidden = true;
+   const n = document.getElementById('pr-agnota'); n.textContent = 'Tu cita quedó agendada. Te esperamos.';
+   b.hidden = false; aviso('');
+   setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+  };
+  addEventListener('message', e => { if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') verDocs(); });
+  // Si Calendly se abrió en otra pestaña (no cargó la ventana encima), la caja sale al volver a la página después de un rato
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && agendaFuera && Date.now() - agendaFuera > 20000) verDocs(); });
+  // Carga la ventana de Calendly al abrir la evaluación, para que esté lista al tocar Agendar
+  const cargaCal = () => {
+   if (cargaCal.ya) return; cargaCal.ya = 1;
+   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(l);
+   const sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true; document.head.appendChild(sc);
+  };
+  document.getElementById('pr-abrir').addEventListener('click', cargaCal);
+  if (/#prueba/.test(location.hash)) cargaCal();
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.js-eval')) cargaCal(); });
   // Enlace con datos del cliente: ?tel=50760000000&nombre=Juan#prueba rellena WhatsApp y nombre (se pueden editar)
   {
    const q = new URLSearchParams(location.search);
@@ -1692,7 +1717,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const pie = () => {
    const enFin = paso === TOTAL && !fin.hidden;
    const a = read(), res = calc(a);
-   const ok = enFin && !!res && !res.stop && puedeAgendar(a, res);
+   const ok = enFin && !!res && !res.stop && puedeAgendar(a, res) && !window.pfCitaOk;
    agPie.style.display = ok ? '' : 'none';
    agLinea.hidden = !ok;
    document.getElementById('pr-enviar-pie').hidden = !(enFin && !ok && !env.hidden);
