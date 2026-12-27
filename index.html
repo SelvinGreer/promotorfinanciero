@@ -976,12 +976,12 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const ptsMeses = m => m == null ? 10 : m <= 3 ? 30 : m <= 6 ? 24 : m <= 12 ? 16 : m <= 24 ? 6 : 0;
   const avalRec = a => a.aval === 'rec' || a.aval === 'si'; // 'si' viene de enlaces viejos
   // PREPARA_NEGOCIO_V1 (27 dic 2026): sugerencia "Prepara tu negocio para el banco" en el informe.
-  // Sale solo si: llega al 60% en lo que busca, crédito en verde (APC 600 o más) y facturación en verde
+  // Sale solo si: llega al 60% en lo que busca, crédito en verde (APC 570 o más) y facturación en verde
   // (lo que pide no pasa de 12 meses de lo que vende), y le falta página web, correo con dominio o carta de referencia comercial.
   const PREPARA_PRECIO = { sinWeb: 700, conWeb: 200 }; // pago único (Selvin)
   const PREPARA_MESES = 12;
   const PREPARA_WA = 'https://wa.me/50768812937?text=' + encodeURIComponent('Hola, quiero preparar mi negocio para el banco.');
-  const creditoVerde = a => a.apc === 'c' || a.apc === 'd';
+  const creditoVerde = a => ['b', 'c', 'd'].includes(a.apc); // APC de 570 o más, igual que los requisitos (Selvin, 27 dic)
   const facturaVerde = a => !!(MONTO_MED[a.monto] && VENTAS[a.ing]) && MONTO_MED[a.monto] / VENTAS[a.ing] <= PREPARA_MESES;
   const PREPARA_ITEMS = {
    web: 'Página web del negocio, publicada a tu nombre.',
