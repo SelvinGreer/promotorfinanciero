@@ -567,6 +567,13 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   </div>
  </section>
 
+ <section id="preparar"><!-- PREPARA_NEGOCIO_V1 -->
+  <div class="row">
+   <div class="full sec-h"><h2 class="split">Prepara tu negocio para el banco</h2><p class="mute">Antes de darte crédito, el banco revisa cómo se ve tu negocio. Te ayudamos a tener en orden lo que el banco mira, para que llegues a tu financiamiento con un perfil más fuerte.</p></div>
+   <div class="full"><div class="card"><h3>Lo que preparamos contigo</h3><p class="svc-sub">Parte de tu preparación para el financiamiento</p><ul class="svc" id="svcPrep"></ul><p class="small mute" style="margin:14px 0 0">La página web queda publicada a tu nombre y te entregamos el acceso. Pago único, sin cuota mensual.</p><div class="btns" style="margin-top:16px"><a class="btn" id="prep-wa" href="#contacto" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></div></div></div>
+  </div>
+ </section>
+
  <section id="legal" hidden><!-- LEGAL_INTERNO_V1: borrador, solo se ve con ?interno=1 -->
   <div class="row">
    <div class="full sec-h"><h2>Aliado legal</h2><p class="mute">Vista interna: borrador para revisar. Esta sección no se ve en la web pública.</p></div>
@@ -636,7 +643,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
       <fieldset><legend>¿Tienes una propiedad para dar en garantía?</legend><div class="chips"><label class="ch"><input type="radio" name="prop" value="si">Sí, libre de gravamen</label><label class="ch"><input type="radio" name="prop" value="hip">Sí, pero está hipotecada</label><label class="ch"><input type="radio" name="prop" value="no">No tengo</label></div></fieldset>
       <fieldset data-si-prop="si"><legend>¿Cuánto vale tu propiedad, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="valor" value="a">Menos de $50,000</label><label class="ch"><input type="radio" name="valor" value="b">$50,000 a $100,000</label><label class="ch"><input type="radio" name="valor" value="c">$100,000 a $200,000</label><label class="ch"><input type="radio" name="valor" value="d">$200,000 a $400,000</label><label class="ch"><input type="radio" name="valor" value="e">Más de $400,000</label><label class="ch"><input type="radio" name="valor" value="ns">No lo sé</label></div></fieldset>
        <fieldset data-si-prop="si"><legend>¿Tiene avalúo reciente?</legend><div class="chips"><label class="ch"><input type="radio" name="aval" value="rec">Sí, del último año</label><label class="ch"><input type="radio" name="aval" value="viejo">Sí, pero más viejo</label><label class="ch"><input type="radio" name="aval" value="no">No</label></div></fieldset>
-      <fieldset><legend>Suman puntos: ¿qué tiene tu negocio? Marca todo lo que aplique.</legend><div class="chips"><label class="ch"><input type="checkbox" name="extra" value="ofi">Oficina o local</label><label class="ch"><input type="checkbox" name="extra" value="mail">Correo oficial</label><label class="ch"><input type="checkbox" name="extra" value="tel">Teléfono del negocio</label><label class="ch"><input type="checkbox" name="extra" value="web">Página web</label></div></fieldset>
+      <fieldset><legend>Suman puntos: ¿qué tiene tu negocio? Marca todo lo que aplique.</legend><div class="chips"><label class="ch"><input type="checkbox" name="extra" value="ofi">Oficina o local</label><label class="ch"><input type="checkbox" name="extra" value="mail">Correo con dominio propio (no Gmail)</label><label class="ch"><input type="checkbox" name="extra" value="tel">Teléfono del negocio</label><label class="ch"><input type="checkbox" name="extra" value="web">Página web</label></div></fieldset>
      </form>
      <div id="pr-final" hidden>
      <div class="opts" aria-live="polite"><small>Tus probabilidades de financiamiento</small><div id="pr-res"></div></div>
@@ -698,6 +705,14 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   ['Cuentas comerciales', 'los papeles que el banco pide para abrirlas.']
  ]);
  if (/[?&]interno=1\b/.test(location.search)) document.getElementById('legal').hidden = false;
+ // PREPARA_NEGOCIO_V1: preparación del negocio para el banco (no es venta de páginas web)
+ document.getElementById('svcPrep').innerHTML = sv([
+  ['Página web del negocio', 'lo que haces y cómo contactarte, a nombre de tu negocio.'],
+  ['Correo con tu dominio', 'un correo como info@tunegocio.com. El banco nota la diferencia con uno de Gmail.'],
+  ['Cartas de referencia comerciales', 'te damos el modelo y las firman tus proveedores o clientes.'],
+  ['Documentos en orden', 'revisamos que los papeles que pide el banco estén completos y al día.']
+ ]);
+ document.getElementById('prep-wa').href = waUrl('Hola, quiero preparar mi negocio para el banco.');
  document.getElementById('reqP').innerHTML = li(['Cédula o carnet de residencia','Declaraciones de renta','Aviso de operación o idoneidad profesional (2 años)','Score de la APC de 570 o más']);
  document.getElementById('reqE').innerHTML = li(['Independientes formales con aviso de operación o idoneidad profesional','Sociedades anónimas (persona jurídica)','No atendemos asalariados']);
 
@@ -960,6 +975,25 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const VALOR_V = { a: 40000, b: 75000, c: 150000, d: 300000, e: 450000 };
   const ptsMeses = m => m == null ? 10 : m <= 3 ? 30 : m <= 6 ? 24 : m <= 12 ? 16 : m <= 24 ? 6 : 0;
   const avalRec = a => a.aval === 'rec' || a.aval === 'si'; // 'si' viene de enlaces viejos
+  // PREPARA_NEGOCIO_V1 (27 dic 2026): sugerencia "Prepara tu negocio para el banco" en el informe.
+  // Sale solo si: llega al 60% en lo que busca, crédito en verde (APC 600 o más) y facturación en verde
+  // (lo que pide no pasa de 12 meses de lo que vende), y le falta página web, correo con dominio o carta de referencia comercial.
+  const PREPARA_PRECIO = { sinWeb: 700, conWeb: 200 }; // pago único (Selvin)
+  const PREPARA_MESES = 12;
+  const PREPARA_WA = 'https://wa.me/50768812937?text=' + encodeURIComponent('Hola, quiero preparar mi negocio para el banco.');
+  const creditoVerde = a => a.apc === 'c' || a.apc === 'd';
+  const facturaVerde = a => !!(MONTO_MED[a.monto] && VENTAS[a.ing]) && MONTO_MED[a.monto] / VENTAS[a.ing] <= PREPARA_MESES;
+  const PREPARA_ITEMS = {
+   web: 'Página web del negocio, publicada a tu nombre.',
+   mail: 'Correo con el dominio de tu negocio. Para el negocio, evita usar Gmail.',
+   refc: 'Cartas de referencia comerciales: te damos el modelo y las firman tus proveedores o clientes.'
+  };
+  const preparaDe = (a, res) => {
+   if (!res || res.stop || !completo(a) || pctBusca(a, res) < AGENDA_MIN || !creditoVerde(a) || !facturaVerde(a)) return null;
+   const f = ['web', 'mail'].filter(k => !a.extra.includes(k)).concat(a.refc === 'si' ? [] : ['refc']);
+   return f.length ? { f, precio: a.extra.includes('web') ? PREPARA_PRECIO.conWeb : PREPARA_PRECIO.sinWeb } : null;
+  };
+  const preparaPrecio = p => p.precio === PREPARA_PRECIO.conWeb ? 'Como ya tienes página web: US$' + p.precio + ', pago único.' : 'Paquete completo: US$' + p.precio + ', pago único, sin cuota mensual. La web queda a tu nombre y te pasamos el acceso.';
   const calc = a => {
    if (!a.aviso) return null;
    const r = {}, falta = [], all = PROD.map(x => x[0]);
@@ -1039,7 +1073,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    }
    const nr = [['refb','carta de referencia bancaria'],['refc','carta de referencia comercial']].filter(([k]) => a[k] === 'no').map(x => x[1]);
    if (nr.length) falta.push(F('Suma puntos: ' + nr.join(' y '), 'Pedir ' + nr.join(' y ') + '.', a.refb === 'no' ? 'Suman en el préstamo comercial y la línea; la bancaria, también en la tarjeta.' : 'Suma en el préstamo comercial y la línea de crédito.'));
-   const sp = [['ofi','oficina o local'],['mail','correo oficial'],['tel','teléfono del negocio'],['web','página web']].filter(([k]) => !a.extra.includes(k)).map(x => x[1]);
+   const sp = [['ofi','oficina o local'],['mail','correo con dominio propio'],['tel','teléfono del negocio'],['web','página web']].filter(([k]) => !a.extra.includes(k)).map(x => x[1]);
    if (sp.length && a.decl && a.mov) falta.push(F('Suma puntos: ' + sp.join(', '), 'Sumar al negocio: ' + sp.join(', ') + '.', 'Los bancos lo valoran.'));
    return { r, falta };
   };
@@ -1103,7 +1137,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const nom = c.nombre ? esc(c.nombre) : 'Sin nombre';
    const req = [['aviso','Aviso de operación (o idoneidad profesional), 2 años mínimo'],['ced','Cédula panameña o carnet de residencia vigente'],['decl','Declaraciones de renta de los 2 últimos años'],['mov','Movimientos bancarios de 6 meses'],['proy','Proyecto o plan para el dinero']];
    const nReq = req.filter(([k]) => a[k] === 'si' || (k === 'aviso' && a[k] === 'ido')).length;
-   const SP = [['ofi','Oficina o local del negocio'],['mail','Correo oficial del negocio'],['tel','Teléfono del negocio'],['web','Página web del negocio']];
+   const SP = [['ofi','Oficina o local del negocio'],['mail','Correo con el dominio del negocio'],['tel','Teléfono del negocio'],['web','Página web del negocio']];
    const nSp = SP.filter(([k]) => a.extra.includes(k)).length;
    const apcC = (LB.apc[a.apc] || ['y'])[0];
    let h = '<div class="pf-top">INFORME PRELIMINAR</div><div class="pf-brand"><b>PROMOTOR FINANCIERO</b><span>Informe preliminar · ' + fecha + '</span></div>';
@@ -1145,6 +1179,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h += '<h2>7. Tu plan de 90 días</h2>' + tabla(['Mes','Qué hacer','Qué mejora'], planDe(a, res), 'c5');
    h += '<h2>8. Preguntas frecuentes</h2><dl class="faq">' + FAQS.map(q => '<dt>' + q[0] + '</dt><dd>' + q[1] + '</dd>').join('') + '</dl>';
    h += '<h2>9. Siguiente paso con Promotor Financiero</h2><p>' + (puedeAgendar(a, res) ? (porGarantia(a, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar por ese. ' : '') + 'Ya puedes agendar tu reunión con Promotor Financiero en <a href="' + CAL_URL + '">calendly.com/promotorfinanciero/30min</a>. Ahí revisamos tus documentos, confirmamos tu APC y te decimos con qué banco y producto ir. La evaluación tiene un costo, según tu perfil.' : 'Primero completa lo que te falta (punto 6). Cuando llegues a ' + AGENDA_MIN + '% en lo que buscas, podrás agendar tu reunión.') + ' Escríbenos a info@promotorfinanciero.com o por WhatsApp al +507 6881-2937.</p>';
+   const pn = preparaDe(a, res);
+   if (pn) h += '<h2>Recomendación: prepara tu negocio para el banco</h2><p>Para fortalecer tu perfil ante el banco, te recomendamos completar lo que el banco ve de tu negocio:</p><ul>' + pn.f.map(k => '<li>' + PREPARA_ITEMS[k] + '</li>').join('') + '</ul><p>Podemos hacerlo por ti con nuestro servicio Prepara tu negocio para el banco, que también deja tus documentos en orden.</p><p class="sm">' + preparaPrecio(pn) + ' <a href="' + PREPARA_WA + '">Escríbenos por WhatsApp</a></p>';
    h += '<h2>Aviso</h2><p class="sm">Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
    h += '<div class="pf-foot"><span>promotorfinanciero.com · Panamá, Obarrio, Atrium Tower</span><span>Informe preliminar</span></div>';
    return h;
@@ -1169,7 +1205,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const nom = c.nombre || 'Sin nombre';
    const req = [['aviso','Aviso de operación (o idoneidad profesional), 2 años mínimo'],['ced','Cédula panameña o carnet de residencia vigente'],['decl','Declaraciones de renta de los 2 últimos años'],['mov','Movimientos bancarios de 6 meses'],['proy','Proyecto o plan para el dinero']];
    const nReq = req.filter(([k]) => a[k] === 'si' || (k === 'aviso' && a[k] === 'ido')).length;
-   const SP = [['ofi','Oficina o local del negocio'],['mail','Correo oficial del negocio'],['tel','Teléfono del negocio'],['web','Página web del negocio']];
+   const SP = [['ofi','Oficina o local del negocio'],['mail','Correo con el dominio del negocio'],['tel','Teléfono del negocio'],['web','Página web del negocio']];
    const nSp = SP.filter(([k]) => a.extra.includes(k)).length;
    const lb = (k, v) => { const x = (LB[k] || {})[v]; return x ? { t: x[1], d: x[0] } : { t: 'Sin respuesta' }; };
    let y = M;
@@ -1324,6 +1360,16 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
     ? [{ t: (porGarantia(a, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar por ese. ' : '') + 'Ya puedes agendar tu reunión con Promotor Financiero en ' }, { t: 'calendly.com/promotorfinanciero/30min', b: true, url: CAL_URL }, { t: '. Ahí revisamos tus documentos, confirmamos tu APC y te decimos con qué banco y producto ir. La evaluación tiene un costo, según tu perfil.' }]
     : [{ t: 'Primero completa lo que te falta (punto 6). Cuando llegues a ' + AGENDA_MIN + '% en lo que buscas, podrás agendar tu reunión.' }];
    rico(sig.concat([{ t: ' Escríbenos a info@promotorfinanciero.com o por WhatsApp al +507 6881-2937.' }]), 8.5);
+   { // PREPARA_NEGOCIO_V1
+    const pn = preparaDe(a, res);
+    if (pn) {
+     h2('Recomendación: prepara tu negocio para el banco', 110);
+     rico([{ t: 'Para fortalecer tu perfil ante el banco, te recomendamos completar lo que el banco ve de tu negocio:' }], 8.5);
+     pn.f.forEach(k => rico([{ t: '• ', b: true }, { t: PREPARA_ITEMS[k] }], 8.5, { after: 1 }));
+     rico([{ t: 'Podemos hacerlo por ti con nuestro servicio Prepara tu negocio para el banco, que también deja tus documentos en orden.' }], 8.5);
+     rico([{ t: preparaPrecio(pn) + ' ' }, { t: 'Escríbenos por WhatsApp', b: true, url: PREPARA_WA }], 7.8, { c: 'mut' });
+    }
+   }
    h2('Aviso');
    rico([{ t: 'Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
    // pie en cada hoja
@@ -1350,6 +1396,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    return {
     'Resultado': R.t + (res.stop ? '. ' + res.stop : '. Mejor probabilidad: ' + R.best[1] + ', ' + R.best[2] + '%.'),
     'Lo que busca': a.busca ? BUSCA[a.busca] : 'Sin respuesta',
+    'Prepara tu negocio': (pn => pn ? 'Sugerido (US$' + pn.precio + '): le falta ' + pn.f.map(k => ({ web: 'página web', mail: 'correo con dominio', refc: 'carta de referencia comercial' })[k]).join(', ') : 'No aplica')(preparaDe(a, res)),
     'Puede agendar': puedeAgendar(a, res) ? (porGarantia(a, res) ? 'Sí, por el préstamo con garantía de su propiedad (' + res.r.hip + '%); en lo que busca no llega' : 'Sí, llega al mínimo de ' + AGENDA_MIN + '%') : 'No todavía',
     'Para qué es': paraDe(a),
     'Monto que necesita': montoDe(a),
@@ -1597,7 +1644,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    try { localStorage.setItem(PRIMER_KEY, JSON.stringify(p)); } catch (e) {}
   };
   const CAMPOS = [['decl','Declaraciones de renta'],['apc','APC'],['aviso','Aviso de operación'],['ced','Cédula o carnet'],['mov','Movimientos bancarios'],['obra','Obra'],['terr','Terreno'],['plan','Planos y permiso'],['presu','Presupuesto de constructora'],['aporte','Aporte propio'],['prev','Preventas'],['refb','Referencia bancaria'],['refc','Referencia comercial'],['ef','Estado financiero'],['cert','Certificado de ingresos'],['ing','Negocio vende al mes'],['ingp','Ingresos personales al mes'],['gastos','Cuotas y gastos fijos'],['monto','Monto que necesita'],['busca','Lo que busca'],['perfil','Tipo'],['proy','Proyecto o plan'],['prop','Propiedad'],['valor','Valor de la propiedad'],['aval','Avalúo'],['x','Suma puntos'],['para','Para qué es']];
-  const EXTRA_N = { ofi: 'Oficina o local', mail: 'Correo oficial', tel: 'Teléfono del negocio', web: 'Página web' };
+  const EXTRA_N = { ofi: 'Oficina o local', mail: 'Correo con dominio propio', tel: 'Teléfono del negocio', web: 'Página web' };
   const valTxt = (k, v) => {
    if (!v) return k === 'x' ? 'Ninguno' : 'Sin respuesta';
    if (LB[k]) return stTxt(k, v);
