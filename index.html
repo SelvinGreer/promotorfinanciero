@@ -302,6 +302,9 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 96px;border-top:1p
 .pr-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pr-cta[hidden]{display:none}.pr-cta .btn{min-height:44px;padding:10px 16px;font-size:15px}
 .pr-cta .btn.ghost2{background:transparent;color:#1d2229;border:1.5px solid #1d2229}
 .pr-envio{margin-top:16px;padding-top:12px;border-top:1px solid #e6e2da}.pr-envio[hidden]{display:none}
+/* DOCUMENTOS_V2: aviso para subir documentos, sale después de tocar Agendar */
+.pr-docs{margin:14px 0 4px;padding:14px 16px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:4px solid var(--red);border-radius:12px;color:#1d2229}.pr-docs[hidden]{display:none}
+.pr-docs b{display:block;font:800 16px Archivo,sans-serif;margin-bottom:4px}.pr-docs p{margin:0 0 10px;font-size:14px;line-height:1.45;color:#3d434b}.pr-docs .btn{min-height:42px;padding:9px 18px;font-size:15px}
 .pr-campos{display:grid;gap:8px;margin:8px 0 4px}
 .pr-campos label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#5b626c}
 .pr-campos input{min-height:42px;border:1px solid #cfcac0;border-radius:10px;padding:8px 12px;font:15px/1.2 Inter,sans-serif;color:#1d2229;background:#fff}
@@ -646,6 +649,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
       <p class="fine" id="pr-msg" aria-live="polite"></p>
      </div>
      <p class="why" id="pr-agnota" style="display:none"></p>
+     <div class="pr-docs" id="pr-docs" hidden><b>¿Quieres adelantar?</b><p>Sube tus documentos con el mismo correo con que agendaste, o tráelos a tu reunión.</p><a class="btn" id="pr-docs-a" href="/documentos/" target="_blank" rel="noopener">Sube tus documentos</a></div>
      <div class="pr-cta" id="pr-cta" hidden></div>
      <p class="fine">Porcentajes orientativos, no una promesa del banco. No es una aprobación: cada entidad decide con sus propios criterios.</p>
      </div>
@@ -1503,10 +1507,10 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    if (win) { try { win.opener = null; } catch (er) {} }
    if (window.pfEvento) window.pfEvento('agendo'); // EMBUDO_V1
    aviso('Abrimos el calendario para que elijas tu cita. También enviamos tus resultados.');
-   // DOCUMENTOS_V1: a quien agenda se le ofrece subir sus documentos antes (opcional); el enlace no está en el menú
+   // DOCUMENTOS_V2: a quien agenda se le muestra el aviso para subir sus documentos antes (opcional)
    { const q = new URLSearchParams(); if (c.nombre) q.set('nombre', c.nombre); if (c.wa) q.set('tel', c.wa); if (c.mail) q.set('correo', c.mail);
-     const l = document.createElement('a'); l.href = '/documentos/?' + q.toString(); l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Sube tus documentos antes'; l.style.fontWeight = '600';
-     msg.append(' Si quieres, ', l, ' o tráelos a tu reunión.'); }
+     document.getElementById('pr-docs-a').href = '/documentos/?' + q.toString(); document.getElementById('pr-docs').hidden = false;
+     setTimeout(() => document.getElementById('pr-docs').scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }
    enviarW3(a, res, c, true).then(() => { if (!win) location.href = CAL_URL; });
   });
   // Enlace con datos del cliente: ?tel=50760000000&nombre=Juan#prueba rellena WhatsApp y nombre (se pueden editar)
