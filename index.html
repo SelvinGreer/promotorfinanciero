@@ -528,7 +528,6 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   <div class="row">
    <div class="full sec-h"><h2 class="split">Requisitos</h2><p class="mute">Tu proceso empieza con la evaluación en línea, donde ves si aplicas. Para comenzar siempre pedimos:</p></div>
    <div class="full reqs"><div class="card"><p class="svc-sub req-sub">Para comenzar</p><ul id="reqP"></ul></div><div class="card"><p class="svc-sub req-sub">A quién atendemos</p><ul id="reqE"></ul></div></div>
-   <div class="full" id="preparar"><!-- PREPARA_NEGOCIO_V2: dentro de Requisitos, sin botón (Selvin, 27 dic) --><div class="card"><h3>Prepara tu negocio para el banco</h3><p class="svc-sub">Antes de darte crédito, el banco revisa cómo se ve tu negocio. Te ayudamos a tener en orden lo que el banco mira, para que llegues con un perfil más fuerte.</p><ul class="svc" id="svcPrep"></ul><p class="small mute" style="margin:14px 0 0">La página web queda publicada a tu nombre y te entregamos el acceso. Pago único, sin cuota mensual.</p></div></div>
   </div>
  </section>
 
@@ -680,14 +679,16 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   ['Préstamos comerciales', 'capital de trabajo, equipo o local para tu negocio.'],
   ['Líneas de crédito', 'dinero disponible para cuando tu negocio lo necesite.'],
   ['Tarjetas de crédito', 'para los gastos del día a día de tu negocio.'],
-  ['Préstamo con garantía', 'tu casa o local respalda un monto mayor.']
+  ['Préstamo con garantía', 'tu casa o local respalda un monto mayor.'],
+  ['Prepara tu negocio para el banco', 'página web, correo con tu dominio (no Gmail), cartas de referencia comerciales y documentos en orden.'] // PREPARA_NEGOCIO_V3
  ]);
  document.getElementById('svcE').innerHTML = sv([
   ['Préstamos comerciales', 'capital de trabajo, inventario o equipo para crecer.'],
   ['Líneas de crédito', 'dinero disponible para cuando tu empresa lo necesite.'],
   ['Tarjetas de crédito', 'los gastos de la empresa, separados de los tuyos.'],
   ['Préstamo con garantía', 'una propiedad respalda un monto mayor.'],
-  ['Proyectos y construcción', 'interino de construcción, socios inversionistas o fondos.']
+  ['Proyectos y construcción', 'interino de construcción, socios inversionistas o fondos.'],
+  ['Prepara tu negocio para el banco', 'página web, correo con tu dominio (no Gmail), cartas de referencia comerciales y documentos en orden.'] // PREPARA_NEGOCIO_V3
  ]);
  // LEGAL_INTERNO_V1: la sección del aliado legal solo se ve con ?interno=1 (borrador para Selvin)
  document.getElementById('svcL').innerHTML = sv([
@@ -699,13 +700,6 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   ['Cuentas comerciales', 'los papeles que el banco pide para abrirlas.']
  ]);
  if (/[?&]interno=1\b/.test(location.search)) document.getElementById('legal').hidden = false;
- // PREPARA_NEGOCIO_V1: preparación del negocio para el banco (no es venta de páginas web)
- document.getElementById('svcPrep').innerHTML = sv([
-  ['Página web del negocio', 'lo que haces y cómo contactarte, a nombre de tu negocio.'],
-  ['Correo con tu dominio', 'un correo como info@tunegocio.com. El banco nota la diferencia con uno de Gmail.'],
-  ['Cartas de referencia comerciales', 'te damos el modelo y las firman tus proveedores o clientes.'],
-  ['Documentos en orden', 'revisamos que los papeles que pide el banco estén completos y al día.']
- ]);
   document.getElementById('reqP').innerHTML = li(['Cédula o carnet de residencia','Declaraciones de renta','Aviso de operación o idoneidad profesional (2 años)','Score de la APC de 570 o más']);
  document.getElementById('reqE').innerHTML = li(['Independientes formales con aviso de operación o idoneidad profesional','Sociedades anónimas (persona jurídica)','No atendemos asalariados']);
 
