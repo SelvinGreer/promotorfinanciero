@@ -528,6 +528,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   <div class="row">
    <div class="full sec-h"><h2 class="split">Requisitos</h2><p class="mute">Tu proceso empieza con la evaluación en línea, donde ves si aplicas. Para comenzar siempre pedimos:</p></div>
    <div class="full reqs"><div class="card"><p class="svc-sub req-sub">Para comenzar</p><ul id="reqP"></ul></div><div class="card"><p class="svc-sub req-sub">A quién atendemos</p><ul id="reqE"></ul></div></div>
+   <div class="full" id="preparar"><!-- PREPARA_NEGOCIO_V2: dentro de Requisitos, sin botón (Selvin, 27 dic) --><div class="card"><h3>Prepara tu negocio para el banco</h3><p class="svc-sub">Antes de darte crédito, el banco revisa cómo se ve tu negocio. Te ayudamos a tener en orden lo que el banco mira, para que llegues con un perfil más fuerte.</p><ul class="svc" id="svcPrep"></ul><p class="small mute" style="margin:14px 0 0">La página web queda publicada a tu nombre y te entregamos el acceso. Pago único, sin cuota mensual.</p></div></div>
   </div>
  </section>
 
@@ -564,13 +565,6 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
      </div>
     </div>
    </div>
-  </div>
- </section>
-
- <section id="preparar"><!-- PREPARA_NEGOCIO_V1 -->
-  <div class="row">
-   <div class="full sec-h"><h2 class="split">Prepara tu negocio para el banco</h2><p class="mute">Antes de darte crédito, el banco revisa cómo se ve tu negocio. Te ayudamos a tener en orden lo que el banco mira, para que llegues a tu financiamiento con un perfil más fuerte.</p></div>
-   <div class="full"><div class="card"><h3>Lo que preparamos contigo</h3><p class="svc-sub">Parte de tu preparación para el financiamiento</p><ul class="svc" id="svcPrep"></ul><p class="small mute" style="margin:14px 0 0">La página web queda publicada a tu nombre y te entregamos el acceso. Pago único, sin cuota mensual.</p><div class="btns" style="margin-top:16px"><a class="btn" id="prep-wa" href="#contacto" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></div></div></div>
   </div>
  </section>
 
@@ -712,8 +706,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   ['Cartas de referencia comerciales', 'te damos el modelo y las firman tus proveedores o clientes.'],
   ['Documentos en orden', 'revisamos que los papeles que pide el banco estén completos y al día.']
  ]);
- document.getElementById('prep-wa').href = waUrl('Hola, quiero preparar mi negocio para el banco.');
- document.getElementById('reqP').innerHTML = li(['Cédula o carnet de residencia','Declaraciones de renta','Aviso de operación o idoneidad profesional (2 años)','Score de la APC de 570 o más']);
+  document.getElementById('reqP').innerHTML = li(['Cédula o carnet de residencia','Declaraciones de renta','Aviso de operación o idoneidad profesional (2 años)','Score de la APC de 570 o más']);
  document.getElementById('reqE').innerHTML = li(['Independientes formales con aviso de operación o idoneidad profesional','Sociedades anónimas (persona jurídica)','No atendemos asalariados']);
 
  const why = [
