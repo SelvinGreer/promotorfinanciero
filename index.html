@@ -637,7 +637,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
        <fieldset><legend>¿Cuánto pagas al mes, más o menos, en cuotas y gastos fijos? Casa o alquiler, carro, tarjetas, préstamos, luz.</legend><div class="chips"><label class="ch"><input type="radio" name="gastos" value="a">Menos de $500</label><label class="ch"><input type="radio" name="gastos" value="b">$500 a $1,000</label><label class="ch"><input type="radio" name="gastos" value="c">$1,000 a $2,000</label><label class="ch"><input type="radio" name="gastos" value="d">$2,000 a $4,000</label><label class="ch"><input type="radio" name="gastos" value="e">Más de $4,000</label><label class="ch"><input type="radio" name="gastos" value="ns">No lo sé</label></div></fieldset>
       <fieldset><legend>¿Tienes cédula panameña, o carnet de residencia vigente si eres extranjero?</legend><div class="chips"><label class="ch"><input type="radio" name="ced" value="si">Sí</label><label class="ch"><input type="radio" name="ced" value="no">No</label></div></fieldset>
       <fieldset><legend>¿Tienes un proyecto o plan claro para el dinero?</legend><div class="chips"><label class="ch"><input type="radio" name="proy" value="si">Sí</label><label class="ch"><input type="radio" name="proy" value="no">No</label></div></fieldset>
-      <fieldset><legend>¿Tienes una propiedad para dar en garantía?</legend><div class="chips"><label class="ch"><input type="radio" name="prop" value="si">Sí, libre de gravamen</label><label class="ch"><input type="radio" name="prop" value="hip">Sí, pero está hipotecada</label><label class="ch"><input type="radio" name="prop" value="no">No tengo</label></div></fieldset>
+      <fieldset><legend>¿Tienes alguna propiedad a tu nombre?</legend><div class="chips"><label class="ch"><input type="radio" name="prop" value="si">Sí, libre de gravamen</label><label class="ch"><input type="radio" name="prop" value="hip">Sí, pero está hipotecada</label><label class="ch"><input type="radio" name="prop" value="no">No tengo</label></div></fieldset>
       <fieldset data-si-prop="si"><legend>¿Cuánto vale tu propiedad, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="valor" value="a">Menos de $50,000</label><label class="ch"><input type="radio" name="valor" value="b">$50,000 a $100,000</label><label class="ch"><input type="radio" name="valor" value="c">$100,000 a $200,000</label><label class="ch"><input type="radio" name="valor" value="d">$200,000 a $400,000</label><label class="ch"><input type="radio" name="valor" value="e">Más de $400,000</label><label class="ch"><input type="radio" name="valor" value="ns">No lo sé</label></div></fieldset>
        <fieldset data-si-prop="si"><legend>¿Tiene avalúo reciente?</legend><div class="chips"><label class="ch"><input type="radio" name="aval" value="rec">Sí, del último año</label><label class="ch"><input type="radio" name="aval" value="viejo">Sí, pero más viejo</label><label class="ch"><input type="radio" name="aval" value="no">No</label></div></fieldset>
       <fieldset><legend>Suman puntos: ¿qué tiene tu negocio? Marca todo lo que aplique.</legend><div class="chips"><label class="ch"><input type="checkbox" name="extra" value="ofi">Oficina o local</label><label class="ch"><input type="checkbox" name="extra" value="mail">Correo con dominio propio (no Gmail)</label><label class="ch"><input type="checkbox" name="extra" value="tel">Teléfono del negocio</label><label class="ch"><input type="checkbox" name="extra" value="web">Página web</label></div></fieldset>
@@ -648,7 +648,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
      <div class="pr-envio" id="pr-envio" hidden>
       <p class="subh">Envíanos tus resultados</p>
       <p class="why">Completa tus datos y un promotor revisa tus resultados y te escribe por WhatsApp.</p>
-      <div class="pr-campos"><label>Nombre<input id="pr-nom" autocomplete="name" aria-describedby="pr-nom-e"><span class="pr-e" id="pr-nom-e"></span></label><label>WhatsApp<input id="pr-wa" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="pr-wa-e"><span class="pr-e" id="pr-wa-e"></span></label><label>Correo<input id="pr-mail" type="email" autocomplete="email" aria-describedby="pr-mail-e"><span class="pr-e" id="pr-mail-e"></span></label></div>
+      <div class="pr-campos"><label>Nombre<input id="pr-nom" autocomplete="name" aria-describedby="pr-nom-e"><span class="pr-e" id="pr-nom-e"></span></label><label>Nombre de tu negocio, como sale en el aviso de operación<input id="pr-emp" autocomplete="organization" maxlength="100"></label><label>WhatsApp<input id="pr-wa" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="pr-wa-e"><span class="pr-e" id="pr-wa-e"></span></label><label>Correo<input id="pr-mail" type="email" autocomplete="email" aria-describedby="pr-mail-e"><span class="pr-e" id="pr-mail-e"></span></label></div>
       <div class="pr-cta"><button class="btn" type="button" id="pr-enviar" hidden>Enviar resultados</button><button class="btn ghost2" type="button" id="pr-pdf" hidden>Descargar informe</button></div>
       <p class="fine" id="pr-msg" aria-live="polite"></p>
      </div>
@@ -929,6 +929,24 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const HIPOTECA_APC_600 = true; // true: la hipoteca pide APC de 600 o más; false: basta 570
   const DECL_CORTA = false; // true: sin las declaraciones de 2 años la prueba se detiene como con el aviso
   const PROD = [['com','Préstamo comercial'],['lin','Línea de crédito'],['tar','Tarjeta de crédito'],['hip','Préstamo con garantía de tu propiedad'],['ind','Crédito para independientes'],['int','Interino de construcción']];
+  // TERMINOS_V1 (Selvin, 28 dic): bloque de aceptación con firma en el informe completo. BORRADOR: lo revisa su abogada.
+  // Condiciones del contrato vigente de Promotor Financiero (Selvin, 16 y 28 dic).
+  const TERMINOS_REVISADO = false; // en true se quita la línea "pendiente de revisión legal"
+  const TERMINOS_INTRO = 'Al firmar, aceptas los servicios de Promotor Financiero y estos términos:';
+  const TERMINOS = [
+   'Aceptas contratar a Promotor Financiero para evaluar tu perfil y gestionar tu solicitud de financiamiento ante bancos y otras entidades financieras, con base en esta evaluación y bajo las condiciones que siguen.',
+   'La evaluación cuesta US$25. No es reembolsable ni se descuenta de la comisión.',
+   'Si se aprueba y se desembolsa un financiamiento gestionado por Promotor Financiero, pagas una comisión sobre el monto desembolsado: 5% en préstamos con garantía de propiedad e hipotecas, y 10% en préstamos comerciales, crédito para independientes, tarjetas y líneas de crédito. Otros productos, según acuerdo.',
+   'La comisión se paga dentro de los 3 días hábiles siguientes al desembolso.',
+   'Los pagos atrasados generan un recargo de 2% mensual.',
+   'Protección de 12 meses y penalidad de US$500, según el contrato de servicios con Promotor Financiero.',
+   'Promotor Financiero no es un banco y no garantiza la aprobación: cada entidad decide con sus propios criterios.',
+   'Autorizas a Promotor Financiero a consultar tu historial de crédito en la APC (APC Experian) para esta evaluación y para tu solicitud.',
+   'Declaras que la información y los documentos que entregas son verdaderos y completos, y autorizas a Promotor Financiero a presentarlos a las entidades financieras con las que se gestione tu solicitud.',
+   'Si firmas por una sociedad, declaras que eres su representante legal o que tienes poder para obligarla.'
+  ];
+  const firmaValor = (lab, c) => lab.indexOf('Negocio') === 0 ? ((c && c.emp) || '') : ''; // EMPRESA_V1: sale impresa si la escribió en la evaluación
+  const FIRMAS = [['Nombre completo', 'Cédula o carnet'], ['Negocio o sociedad', 'RUC'], ['Representante legal', 'Cédula del representante'], ['Firma', 'Fecha']];
   const FAQS = [
    ['¿Qué es una línea de crédito?','Es un monto que el banco te aprueba y deja disponible. Usas lo que necesitas, cuando lo necesitas, y pagas intereses solo por lo que usas. Lo que vas pagando vuelve a quedar disponible. Sirve mucho para capital de trabajo.'],
    ['¿Qué diferencia hay entre un préstamo comercial y un préstamo personal?','El préstamo comercial es para el negocio: capital de trabajo, equipo, inventario o crecer, y el banco mira las declaraciones y los movimientos del negocio. El préstamo personal que gestionamos se llama crédito para independientes: va a tu nombre como persona natural con aviso de operación y pide un APC de 700. No es para asalariados.'],
@@ -1165,7 +1183,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    let h = '<div class="pf-top">INFORME PRELIMINAR</div><div class="pf-brand"><b>PROMOTOR FINANCIERO</b><span>Informe preliminar · ' + fecha + '</span></div>';
    h += '<h1>Informe preliminar</h1><p class="sm">Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.</p>';
    { const q = recuadroDe(a, res), B = { si: '3px solid #1d2229', poco: '2.5px dashed #1d2229', no: '2px dotted #1d2229' }[q.st], IC = { si: '✓', poco: '!', no: '✕' }[q.st], AC = { si: '#2e9b5a', poco: '#e0a11b', no: '#c8121a' }[q.st];
-    h += '<div style="border:' + B + ';border-left:10px solid ' + AC + ';border-radius:8px;background:#f3f1ec;padding:12px 18px;margin:12px 0 4px;break-inside:avoid">' + (c.nombre ? '<div style="font-size:11px">Cliente: <b>' + esc(c.nombre) + '</b></div>' : '') + '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px">' + q.lb + '</div><div style="font-size:18px;font-weight:700;margin:2px 0">' + esc(q.n) + '</div>' + (q.g != null ? '<div style="font-size:13px;margin-top:4px">Con garantía de su propiedad: <b>' + q.g + '%</b></div>' : '') + '</div><div style="text-align:right"><div style="font-size:54px;font-weight:800;line-height:1;color:#1d2229">' + q.v + '%</div><div style="font-size:14px;font-weight:700;margin-top:4px"><span style="display:inline-block;width:20px;height:20px;line-height:18px;text-align:center;border:1.5px solid #1d2229;border-radius:50%;margin-right:6px;font-size:12px">' + IC + '</span>' + q.e + '</div></div></div></div>' + (q.g != null ? '<p class="sm">' + AVISO_GARANTIA + '</p>' : ''); }
+    h += '<div style="border:' + B + ';border-left:10px solid ' + AC + ';border-radius:8px;background:#f3f1ec;padding:12px 18px;margin:12px 0 4px;break-inside:avoid">' + (c.emp ? '<div style="font-size:11px">Negocio: <b>' + esc(c.emp) + '</b></div>' : '') + (c.nombre ? '<div style="font-size:11px">' + (c.emp ? 'Representante' : 'Cliente') + ': <b>' + esc(c.nombre) + '</b></div>' : '') + '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px">' + q.lb + '</div><div style="font-size:18px;font-weight:700;margin:2px 0">' + esc(q.n) + '</div>' + (q.g != null ? '<div style="font-size:13px;margin-top:4px">Con garantía de su propiedad: <b>' + q.g + '%</b></div>' : '') + '</div><div style="text-align:right"><div style="font-size:54px;font-weight:800;line-height:1;color:#1d2229">' + q.v + '%</div><div style="font-size:14px;font-weight:700;margin-top:4px"><span style="display:inline-block;width:20px;height:20px;line-height:18px;text-align:center;border:1.5px solid #1d2229;border-radius:50%;margin-right:6px;font-size:12px">' + IC + '</span>' + q.e + '</div></div></div></div>' + (q.g != null ? '<p class="sm">' + AVISO_GARANTIA + '</p>' : ''); }
    const enc = [['Cliente', nom]];
    if (c.wa) enc.push(['WhatsApp', esc(c.wa)]);
    if (c.mail) enc.push(['Correo', esc(c.mail)]);
@@ -1199,8 +1217,9 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const fl = res.stop ? [[1, res.stop.replace('Hoy no aplica: p', 'P')]] : res.falta.map((x, i) => [i + 1, esc(x.t)]);
    h += '<h2>6. Qué te falta</h2>' + (fl.length ? tabla(['#','Qué arreglar'], fl, 'c1') : '<p>No te falta nada de lo que preguntamos. El siguiente paso es tu evaluación.</p>');
    h += '<h2>7. Tu plan de 90 días</h2>' + tabla(['Mes','Qué hacer','Qué mejora'], planDe(a, res), 'c5');
-   h += '<h2>8. Preguntas frecuentes</h2><dl class="faq">' + FAQS.map(q => '<dt>' + q[0] + '</dt><dd>' + q[1] + '</dd>').join('') + '</dl>';
-   h += '<h2>9. Siguiente paso con Promotor Financiero</h2><p>' + (puedeAgendar(a, res) ? (porGarantia(a, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar por ese. ' : '') + 'Ya puedes agendar tu reunión con Promotor Financiero en <a href="' + CAL_URL + '">calendly.com/promotorfinanciero/30min</a>. Ahí revisamos tus documentos, confirmamos tu APC y te decimos con qué banco y producto ir. La evaluación tiene un costo, según tu perfil.' : 'Primero completa lo que te falta (punto 6). Cuando llegues a ' + AGENDA_MIN + '% en lo que buscas, podrás agendar tu reunión.') + ' Escríbenos a info@promotorfinanciero.com o por WhatsApp al +507 6881-2937.</p>';
+   h += '<h2>8. Términos y aceptación</h2><p>' + TERMINOS_INTRO + '</p><ol>' + TERMINOS.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
+    '<table class="firmas"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
+    (TERMINOS_REVISADO ? '' : '<p class="sm">Texto pendiente de revisión legal.</p>');
    const pn = preparaDe(a, res);
    if (pn) h += '<h2>Recomendación: prepara tu negocio para el banco</h2><p>Para fortalecer tu perfil ante el banco, te recomendamos completar lo que el banco ve de tu negocio:</p><ul>' + pn.f.map(k => '<li>' + PREPARA_ITEMS[k] + '</li>').join('') + '</ul><p>Podemos hacerlo por ti con nuestro servicio Prepara tu negocio para el banco, que también deja tus documentos en orden.</p><p class="sm">' + preparaPrecio(pn) + ' <a href="' + PREPARA_WA + '">Escríbenos por WhatsApp</a></p>';
    h += '<h2>Aviso</h2><p class="sm">Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
@@ -1280,13 +1299,16 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    y += 22; doc.setFont('helvetica', 'bold'); doc.setFontSize(19); color('ink'); doc.text(corto ? 'Resumen de tu evaluación' : 'Informe preliminar', M, y); y += 4;
    rico([{ t: 'Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.' }], 8, { c: 'mut' });
    { // RECUADRO_PCT_V1: porcentaje grande con su estado; se distingue por palabra, ícono y borde (se lee en blanco y negro)
-    const q = recuadroDe(a, res), bh = c.nombre ? 92 : 80, top = y + 6, x0 = M + 22;
+    const q = recuadroDe(a, res), bh = 80 + (c.nombre ? 12 : 0) + (c.emp ? 14 : 0), top = y + 6, x0 = M + 22;
     color('z', true); doc.setDrawColor.apply(doc, K.ink);
     if (q.st === 'poco') { doc.setLineWidth(1.8); doc.setLineDashPattern([5, 3], 0); } else if (q.st === 'no') { doc.setLineWidth(1.4); doc.setLineDashPattern([1.2, 2.4], 0); } else doc.setLineWidth(2.6);
     doc.roundedRect(M, top, CW, bh, 5, 5, 'FD'); doc.setLineDashPattern([], 0);
     color({ si: 'g', poco: 'y', no: 'r' }[q.st], true); doc.rect(M + 1.4, top + 1.4, 8, bh - 2.8, 'F');
     let ty = top + 16;
-    if (c.nombre) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); color('ink'); doc.text('Cliente: ', x0, ty); doc.setFont('helvetica', 'bold'); doc.text(doc.splitTextToSize(c.nombre, CW * 0.55)[0], x0 + doc.getTextWidth('Cliente: '), ty); ty += 14; }
+    // EMPRESA_V1: con empresa sale "Nombre de la empresa" y el nombre pasa a "Representante"
+    const linea = (et, v) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); color('ink'); doc.text(et, x0, ty); doc.setFont('helvetica', 'bold'); doc.text(doc.splitTextToSize(v, CW * 0.5)[0], x0 + doc.getTextWidth(et), ty); ty += 14; };
+    if (c.emp) linea('Negocio: ', c.emp);
+    if (c.nombre) linea(c.emp ? 'Representante: ' : 'Cliente: ', c.nombre);
     doc.setFont('helvetica', 'bold'); doc.setFontSize(8); color('ink'); doc.text(q.lb.toUpperCase(), x0, ty + 2);
     doc.setFontSize(14); doc.text(doc.splitTextToSize(q.n, CW * 0.52)[0], x0, ty + 20);
     if (q.g != null) { doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('Con garantía de su propiedad: ', x0, ty + 40); doc.setFont('helvetica', 'bold'); doc.text(q.g + '%', x0 + doc.getTextWidth('Con garantía de su propiedad: '), ty + 40); }
@@ -1373,15 +1395,25 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    // 7. plan
    h2('7. Tu plan de 90 días', 110);
    tabla(['Mes', 'Qué hacer', 'Qué mejora'], planDe(a, res), { 0: { cellWidth: 46 }, 2: { cellWidth: CW * 0.32 } });
-   // 8. preguntas frecuentes
-   h2('8. Preguntas frecuentes');
-   FAQS.forEach(q => { rico([{ t: q[0], b: true }], 8.3, { after: 0 }); rico([{ t: q[1] }], 8.1, { after: 3 }); });
-   // 9. siguiente paso
-   h2('9. Siguiente paso con Promotor Financiero');
-   const sig = puedeAgendar(a, res)
-    ? [{ t: (porGarantia(a, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar por ese. ' : '') + 'Ya puedes agendar tu reunión con Promotor Financiero en ' }, { t: 'calendly.com/promotorfinanciero/30min', b: true, url: CAL_URL }, { t: '. Ahí revisamos tus documentos, confirmamos tu APC y te decimos con qué banco y producto ir. La evaluación tiene un costo, según tu perfil.' }]
-    : [{ t: 'Primero completa lo que te falta (punto 6). Cuando llegues a ' + AGENDA_MIN + '% en lo que buscas, podrás agendar tu reunión.' }];
-   rico(sig.concat([{ t: ' Escríbenos a info@promotorfinanciero.com o por WhatsApp al +507 6881-2937.' }]), 8.5);
+   // 8. términos y aceptación (TERMINOS_V1): reemplaza las preguntas frecuentes y el siguiente paso, que ya están en la web y en el resumen del cliente
+   h2('8. Términos y aceptación', 320);
+   rico([{ t: TERMINOS_INTRO }], 7.6, { after: 1 });
+   TERMINOS.forEach((t, i) => rico([{ t: (i + 1) + '. ', b: true }, { t }], 7.2, { after: 0 })); // letra chica para que quepa en dos hojas (Selvin, 28 dic)
+   salto(FIRMAS.length * 34 + 16);
+   y += 2;
+   FIRMAS.forEach(fila => {
+    y += 24;
+    fila.forEach((lab, j) => {
+     const x0 = M + j * (CW / 2 + 6), w = CW / 2 - 12;
+     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); color('mut');
+     doc.text(lab, x0, y + 9);
+     doc.setDrawColor.apply(doc, K.ink); doc.setLineWidth(0.7); doc.line(x0, y, x0 + w, y);
+     const val = firmaValor(lab, c); if (val) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); color('ink'); doc.text(doc.splitTextToSize(val, w)[0], x0 + 2, y - 3); }
+    });
+    y += 11;
+   });
+   y += 4;
+   if (!TERMINOS_REVISADO) rico([{ t: 'Texto pendiente de revisión legal.' }], 7, { c: 'mut' });
    { // PREPARA_NEGOCIO_V1
     const pn = preparaDe(a, res);
     if (pn) {
@@ -1462,7 +1494,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    nota.textContent = ok ? (porGarantia(a0, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar tu cita por ese. ' : '') + 'Con tu resultado ya puedes agendar tu cita: completa tus datos y toca "Agendar mi cita".' : 'Para agendar tu cita necesitas llegar a ' + AGENDA_MIN + '% en lo que buscas. Mientras tanto, completa tus datos y descarga tu resumen gratis para ver qué te falta.';
    if (ok && porGarantia(a0, res)) nota.insertAdjacentHTML('beforeend', '<small style="display:block;margin-top:6px;font-size:12.5px;line-height:1.4;opacity:.85">' + AVISO_GARANTIA + '</small>');
   };
-  const cliente = () => ({ nombre: (document.getElementById('pr-nom').value || '').trim(), wa: (document.getElementById('pr-wa').value || '').trim(), mail: (document.getElementById('pr-mail').value || '').trim() });
+  const cliente = () => ({ nombre: (document.getElementById('pr-nom').value || '').trim(), wa: (document.getElementById('pr-wa').value || '').trim(), mail: (document.getElementById('pr-mail').value || '').trim(), emp: ((document.getElementById('pr-emp') || {}).value || '').trim() }); // EMPRESA_V1: opcional
   const aviso = t => { msg.textContent = t; };
 
   // Descargar: baja directo el PDF del informe (hoja legal, mismo diseño); si no se puede, abre la vista de impresión
@@ -1555,6 +1587,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const cb = cambiosDe(leerPrimer(), a, res);
    if (cb) fd.append('⚠ CAMBIÓ RESPUESTAS', cambiosTexto(cb));
    fd.append('Nombre', c.nombre); fd.append('WhatsApp', c.wa); fd.append('email', c.mail);
+   if (c.emp) fd.append('Negocio', c.emp);
    fd.append('Declaración', a.acepto ? 'Aceptó: «' + DECLARA_TXT + '» (' + fechaPA(a.acepto) + ')' : 'No consta');
    try { fd.append('Ver informe completo', enlaceInforme(a, c, cb)); } catch (e) {}
    // AGENDA_INFORME_V2: al agendar siempre va el informe completo con las respuestas finales (antes solo iba el aviso)
@@ -1653,6 +1686,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    if (c.nombre) o.n = c.nombre.slice(0, 80);
    if (c.wa) o.w = c.wa.slice(0, 30);
    if (c.mail) o.m = c.mail.slice(0, 100);
+   if (c.emp) o.e = c.emp.slice(0, 100);
    if (cb) o.p = { t: cb.p.t, a: cb.p.a, pct: cb.p.pct, puede: !!cb.p.puede, c: !!cb.p.c, v: cb.vistos };
    return 'https://promotorfinanciero.com/?interno=1#r=' + b64u(JSON.stringify(o));
   };
@@ -1745,6 +1779,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    if (typeof o.n === 'string') document.getElementById('pr-nom').value = o.n;
    if (typeof o.w === 'string') document.getElementById('pr-wa').value = o.w;
    if (typeof o.m === 'string') document.getElementById('pr-mail').value = o.m;
+   if (typeof o.e === 'string') document.getElementById('pr-emp').value = o.e;
    const a = read(), res = calc(a);
    draw();
    if (!res) { document.getElementById('pi-pdf').hidden = true; cuerpo.innerHTML = '<div class="pi-hoja pi-reco"><h2>Este enlace no trae respuestas</h2><p>Abre el enlace entero del correo.</p></div>'; return true; }
