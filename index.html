@@ -937,12 +937,15 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    'Aceptas contratar a Promotor Financiero para evaluar tu perfil y gestionar tu solicitud de financiamiento ante bancos y otras entidades financieras, con base en esta evaluación y bajo las condiciones que siguen.',
    'La evaluación cuesta US$25. No es reembolsable ni se descuenta de la comisión.',
    'Si se aprueba y se desembolsa un financiamiento gestionado por Promotor Financiero, pagas una comisión sobre el monto desembolsado: 5% en préstamos con garantía de propiedad e hipotecas, y 10% en préstamos comerciales, crédito para independientes, tarjetas y líneas de crédito. Otros productos, según acuerdo.',
+   'La comisión se paga al momento del desembolso, en un plazo de ______ días.',
    'Los pagos atrasados generan un recargo de 2% mensual.',
    'Protección de 12 meses y penalidad de US$500, según el contrato de servicios con Promotor Financiero.',
    'Promotor Financiero no es un banco y no garantiza la aprobación: cada entidad decide con sus propios criterios.',
-   'Declaras que la información y los documentos que entregas son verdaderos y completos, y autorizas a Promotor Financiero a presentarlos a las entidades financieras con las que se gestione tu solicitud.'
+   'Autorizas a Promotor Financiero a consultar tu historial de crédito en la APC (APC Experian) para esta evaluación y para tu solicitud.',
+   'Declaras que la información y los documentos que entregas son verdaderos y completos, y autorizas a Promotor Financiero a presentarlos a las entidades financieras con las que se gestione tu solicitud.',
+   'Si firmas por una sociedad, declaras que eres su representante legal o que tienes poder para obligarla.'
   ];
-  const FIRMAS = [['Nombre completo', 'Cédula o carnet'], ['Firma', 'Fecha']];
+  const FIRMAS = [['Nombre completo', 'Cédula o carnet'], ['Sociedad (si firma por una empresa)', 'RUC'], ['Representante legal', 'Cédula del representante'], ['Firma', 'Fecha']];
   const FAQS = [
    ['¿Qué es una línea de crédito?','Es un monto que el banco te aprueba y deja disponible. Usas lo que necesitas, cuando lo necesitas, y pagas intereses solo por lo que usas. Lo que vas pagando vuelve a quedar disponible. Sirve mucho para capital de trabajo.'],
    ['¿Qué diferencia hay entre un préstamo comercial y un préstamo personal?','El préstamo comercial es para el negocio: capital de trabajo, equipo, inventario o crecer, y el banco mira las declaraciones y los movimientos del negocio. El préstamo personal que gestionamos se llama crédito para independientes: va a tu nombre como persona natural con aviso de operación y pide un APC de 700. No es para asalariados.'],
@@ -1389,23 +1392,23 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h2('7. Tu plan de 90 días', 110);
    tabla(['Mes', 'Qué hacer', 'Qué mejora'], planDe(a, res), { 0: { cellWidth: 46 }, 2: { cellWidth: CW * 0.32 } });
    // 8. términos y aceptación (TERMINOS_V1): reemplaza las preguntas frecuentes y el siguiente paso, que ya están en la web y en el resumen del cliente
-   h2('8. Términos y aceptación', 300);
-   rico([{ t: TERMINOS_INTRO }], 8.5);
-   TERMINOS.forEach((t, i) => rico([{ t: (i + 1) + '. ', b: true }, { t }], 8.3, { after: 1 }));
-   salto(FIRMAS.length * 40 + 20);
-   y += 6;
+   h2('8. Términos y aceptación', 320);
+   rico([{ t: TERMINOS_INTRO }], 7.6, { after: 1 });
+   TERMINOS.forEach((t, i) => rico([{ t: (i + 1) + '. ', b: true }, { t }], 7.2, { after: 0 })); // letra chica para que quepa en dos hojas (Selvin, 28 dic)
+   salto(FIRMAS.length * 34 + 16);
+   y += 2;
    FIRMAS.forEach(fila => {
-    y += 30;
+    y += 24;
     fila.forEach((lab, j) => {
      const x0 = M + j * (CW / 2 + 6), w = CW / 2 - 12;
-     doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); color('mut');
-     doc.text(lab, x0, y + 11);
+     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); color('mut');
+     doc.text(lab, x0, y + 9);
      doc.setDrawColor.apply(doc, K.ink); doc.setLineWidth(0.7); doc.line(x0, y, x0 + w, y);
     });
-    y += 14;
+    y += 11;
    });
-   y += 6;
-   if (!TERMINOS_REVISADO) rico([{ t: 'Texto pendiente de revisión legal.' }], 7.5, { c: 'mut' });
+   y += 4;
+   if (!TERMINOS_REVISADO) rico([{ t: 'Texto pendiente de revisión legal.' }], 7, { c: 'mut' });
    { // PREPARA_NEGOCIO_V1
     const pn = preparaDe(a, res);
     if (pn) {
