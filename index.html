@@ -1504,7 +1504,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
     const blob = await hacerPdf(a, res, c, corto);
     const url = URL.createObjectURL(blob), l = document.createElement('a');
     const nom = c.nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '-').replace(/^-+|-+$/g, '');
-    l.href = url; l.download = (corto ? 'Resumen-evaluacion' : 'Informe-preliminar') + (nom ? '-' + nom : '') + '.pdf';
+    l.href = url; l.download = (corto ? 'Resumen-evaluacion' : 'Evaluacion-y-solicitud') + (nom ? '-' + nom : '') + '.pdf';
     document.body.appendChild(l); l.click(); l.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     decir('Listo: el informe se descargó en PDF.');
