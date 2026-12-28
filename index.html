@@ -677,11 +677,12 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   e.preventDefault();
   var falta = [].slice.call(f.querySelectorAll('input[required]')).filter(function (i) { return !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim())); });
   if (falta.length) { msg.textContent = 'Revisa tu nombre, WhatsApp y correo.'; falta[0].focus(); return; }
-  var fd = new FormData(f);
+  var fd = new FormData();
+  fd.append('Solicitud', 'Cotización de oficina virtual en Atrium Tower, Obarrio'); // primero, para que se entienda de un vistazo
+  new FormData(f).forEach(function (v, k) { fd.append(k, v); });
   fd.append('access_key', '19c770a4-c271-4a65-9af4-f0ba6aa8410f');
   fd.append('subject', 'Cotización: Oficina virtual');
-  fd.append('from_name', 'Promotor Financiero · web');
-  fd.append('Servicio', 'Oficina virtual en Atrium Tower, Obarrio');
+  fd.append('from_name', 'Cotización · Oficina virtual');
   env.disabled = true; msg.textContent = 'Enviando...';
   try {
    var r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
