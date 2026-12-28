@@ -937,12 +937,17 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    'Aceptas contratar a Promotor Financiero para evaluar tu perfil y gestionar tu solicitud de financiamiento ante bancos y otras entidades financieras, con base en esta evaluación y bajo las condiciones que siguen.',
    'Si se aprueba un financiamiento gestionado por Promotor Financiero, pagas una comisión por cada producto obtenido: 5% del monto desembolsado en hipotecas; 10% del monto desembolsado en préstamos comerciales, también con garantía de propiedad, y en crédito para independientes; 10% del límite aprobado en tarjetas de crédito; y 10% del monto aprobado en líneas de crédito. Otros productos, según acuerdo.',
    'La comisión se paga dentro de los 3 días hábiles siguientes al desembolso, formalización o activación de cada producto. Promotor Financiero no cobra comisión por adelantado.',
+   'Productos complementarios: si por esta gestión el banco te aprueba u ofrece productos adicionales, como una tarjeta de crédito, una línea de crédito o un sobregiro, también pagas su comisión. Promotor Financiero puede reducirla o exonerarla a su criterio.',
    'Protección de gestión: si obtienes la aprobación o el desembolso con entidades gestionadas o presentadas por Promotor Financiero dentro de los 12 meses siguientes a la firma, la comisión sigue siendo válida y exigible.',
+   'La comisión se sigue debiendo aunque el proceso termine o se cancele, si la aprobación o el desembolso viene de la gestión hecha por Promotor Financiero.',
    'Cancelación: si cancelas el proceso después de firmar y de iniciada la gestión ante el banco, pagas una penalidad administrativa de US$500.',
+   'Gastos externos: la comisión no incluye notaría, avalúos, timbres, impuestos, aranceles, gastos legales ni costos bancarios. Esos los pagas tú directamente.',
    'Promotor Financiero no es un banco y no garantiza la aprobación: cada entidad decide con sus propios criterios.',
    'Autorizas a Promotor Financiero a consultar tu historial de crédito en la APC (APC Experian) para esta evaluación y para tu solicitud.',
    'Declaras que la información y los documentos que entregas son verdaderos y completos, y autorizas a Promotor Financiero a presentarlos a las entidades financieras con las que se gestione tu solicitud.',
-   'Si firmas por una sociedad, declaras que eres su representante legal o que tienes poder para obligarla.'
+   'Si firmas por una sociedad, declaras que eres su representante legal o que tienes poder para obligarla.',
+   'Confidencialidad: tú y Promotor Financiero guardan reserva sobre la información financiera, bancaria, comercial y los documentos que se compartan.',
+   'Ley y jurisdicción: estos términos se rigen por las leyes de la República de Panamá, y cualquier controversia se resuelve ante los tribunales competentes de la Ciudad de Panamá.',
   ];
   const firmaValor = (lab, c) => lab.indexOf('Negocio') === 0 ? ((c && c.emp) || '') : ''; // EMPRESA_V1: sale impresa si la escribió en la evaluación
   const FIRMAS = [['Nombre completo', 'Cédula o carnet'], ['Negocio o sociedad', 'RUC'], ['Representante legal', 'Cédula del representante'], ['Firma', 'Fecha']];
