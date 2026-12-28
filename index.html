@@ -1520,7 +1520,26 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   };
   // Web3Forms (plan gratis): llega al correo de la cuenta con todo el informe en texto; sin PDF adjunto ni copia al cliente
   let yaEnviado = false;
+  // CORREO_SEGUIMIENTO_V1: con menos de 60% manda los datos al Apps Script de info@, que envía el correo 1 (le falta formalidad) o el 2 (crédito o ventas).
+  // Vacío = apagado. Selvin pega aquí la URL de su aplicación web de Apps Script.
+  const CORREO_SEGUIMIENTO_URL = '';
+  let seguimientoEnviado = false;
+  const seguimientoDe = (a, res) => {
+   const pct = res.stop ? 0 : pctBusca(a, res);
+   if (pct >= AGENDA_MIN) return null;
+   const ventasMal = !!(MONTO_MED[a.monto] && VENTAS[a.ing]) && !facturaVerde(a);
+   const faltan = ['web', 'mail'].filter(k => !(a.extra || []).includes(k)).concat(a.refc === 'si' ? [] : ['refc'], (a.extra || []).includes('ofi') ? [] : ['ofi']);
+   if (!res.stop && creditoVerde(a) && facturaVerde(a) && faltan.length) return { tipo: 1, faltan };
+   return { tipo: 2, motivo: a.apc === 'a' ? 'apc' : ventasMal ? 'ventas' : 'otro' };
+  };
+  const enviarSeguimiento = (a, res, c) => {
+   if (!CORREO_SEGUIMIENTO_URL || seguimientoEnviado || !a.acepto || !c.mail) return;
+   const s = seguimientoDe(a, res); if (!s) return;
+   seguimientoEnviado = true;
+   try { fetch(CORREO_SEGUIMIENTO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ nombre: c.nombre, email: c.mail, declara: DECLARA_TXT }, s)) }); } catch (e) {}
+  };
   const enviarW3 = async (a, res, c, agendo, descargo) => {
+   if (!agendo) enviarSeguimiento(a, res, c);
    const fd = new FormData();
    fd.append('access_key', WEB3_KEY);
    const tel = c.wa.replace(/[^\d+]/g, '');
