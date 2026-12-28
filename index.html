@@ -975,11 +975,12 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const PREPARA_ITEMS = {
    web: 'Página web del negocio, publicada a tu nombre.',
    mail: 'Correo con el dominio de tu negocio. Para el negocio, evita usar Gmail.',
-   refc: 'Cartas de referencia comerciales: te damos el modelo y las firman tus proveedores o clientes.'
+   refc: 'Cartas de referencia comerciales: te damos el modelo y las firman tus proveedores o clientes.',
+   ofi: 'Oficina virtual: dirección comercial en Obarrio para tu negocio.' // Selvin, 28 dic: cuando no marca oficina o local
   };
   const preparaDe = (a, res) => {
    if (!res || res.stop || !completo(a) || pctBusca(a, res) < AGENDA_MIN || !creditoVerde(a) || !facturaVerde(a)) return null;
-   const f = ['web', 'mail'].filter(k => !a.extra.includes(k)).concat(a.refc === 'si' ? [] : ['refc']);
+   const f = ['web', 'mail'].filter(k => !a.extra.includes(k)).concat(a.refc === 'si' ? [] : ['refc'], a.extra.includes('ofi') ? [] : ['ofi']);
    return f.length ? { f, precio: a.extra.includes('web') ? PREPARA_PRECIO.conWeb : PREPARA_PRECIO.sinWeb } : null;
   };
   const preparaPrecio = p => p.precio === PREPARA_PRECIO.conWeb ? 'Como ya tienes página web: US$' + p.precio + ', pago único.' : 'Paquete completo: US$' + p.precio + ', pago único, sin cuota mensual. La web queda a tu nombre y te pasamos el acceso.';
@@ -1385,7 +1386,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    return {
     'Resultado': R.t + (res.stop ? '. ' + res.stop : '. Mejor probabilidad: ' + R.best[1] + ', ' + R.best[2] + '%.'),
     'Lo que busca': a.busca ? BUSCA[a.busca] : 'Sin respuesta',
-    'Prepara tu negocio': (pn => pn ? 'Sugerido (US$' + pn.precio + '): le falta ' + pn.f.map(k => ({ web: 'página web', mail: 'correo con dominio', refc: 'carta de referencia comercial' })[k]).join(', ') : 'No aplica')(preparaDe(a, res)),
+    'Prepara tu negocio': (pn => pn ? 'Sugerido (US$' + pn.precio + '): le falta ' + pn.f.map(k => ({ web: 'página web', mail: 'correo con dominio', refc: 'carta de referencia comercial', ofi: 'oficina (sugerir oficina virtual)' })[k]).join(', ') : 'No aplica')(preparaDe(a, res)),
     'Puede agendar': puedeAgendar(a, res) ? (porGarantia(a, res) ? 'Sí, por el préstamo con garantía de su propiedad (' + res.r.hip + '%); en lo que busca no llega' : 'Sí, llega al mínimo de ' + AGENDA_MIN + '%') : 'No todavía',
     'Para qué es': paraDe(a),
     'Monto que necesita': montoDe(a),
