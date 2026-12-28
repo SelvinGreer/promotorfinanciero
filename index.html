@@ -1224,7 +1224,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h += '<h2>8. Términos y aceptación</h2><p>' + TERMINOS_INTRO + '</p><ol>' + TERMINOS.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
     '<table class="firmas" style="margin-top:18px"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
     (TERMINOS_REVISADO ? '' : '<p class="sm">Texto pendiente de revisión legal.</p>');
-   h += '<h2>Aviso</h2><p class="sm">Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
+   h += '<h2>Aviso</h2><p class="sm">Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
    h += '<div class="pf-foot"><span>promotorfinanciero.com · Panamá, Obarrio, Atrium Tower</span><span>Evaluación financiera y acuerdo de servicio</span></div>';
    return h;
   };
@@ -1418,7 +1418,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    if (!TERMINOS_REVISADO) rico([{ t: 'Texto pendiente de revisión legal.' }], 7, { c: 'mut' });
    // PREPARA_NEGOCIO: la recomendación ya no va en el informe completo (Selvin, 28 dic); sigue en el correo a info@
    h2('Aviso');
-   rico([{ t: 'Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
+   rico([{ t: 'Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
    // pie en cada hoja
    const n = doc.getNumberOfPages();
    for (let i = 1; i <= n; i++) {
@@ -1459,7 +1459,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
     'Plan de 90 días': planDe(a, res).map(m => m[0] + ': ' + m[1] + ' (' + m[2] + ')').join('\n'),
     'Respuestas': ['Lo que busca: ' + (a.busca ? BUSCA[a.busca] : 'Sin respuesta'), 'Monto: ' + montoDe(a), 'Negocio vende: ' + ingDe(a), 'Ingresos personales: ' + ingpDe(a), 'Cuotas y gastos fijos: ' + gastosDe(a), 'Tipo: ' + (a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural' : 'Sin respuesta')].concat(a.prop === 'si' ? ['Valor de la propiedad: ' + valorDe(a), 'Avalúo de la propiedad: ' + stTxt('aval', a.aval)] : []).concat(a.busca === 'int' ? ['Obra: ' + stTxt('obra', a.obra), 'Terreno: ' + stTxt('terr', a.terr), 'Planos y permiso: ' + stTxt('plan', a.plan), 'Presupuesto de constructora: ' + stTxt('presu', a.presu), 'Aporte propio: ' + stTxt('aporte', a.aporte)].concat(a.obra === 'vender' ? ['Preventas: ' + stTxt('prev', a.prev)] : []) : []).join('\n'),
     'Preguntas frecuentes': FAQS.map(q => q[0] + ' ' + q[1]).join(' || '),
-    'Aviso': 'Informe preliminar hecho con las respuestas de la prueba en línea. No es una aprobación ni una oferta de ningún banco. Los porcentajes son orientativos.'
+    'Aviso': 'Evaluación financiera hecha con las respuestas de la prueba en línea. No es una aprobación ni una oferta de ningún banco. Los porcentajes son orientativos.'
    };
   };
   const draw = () => {
@@ -1585,7 +1585,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    try { fd.append('Ver informe completo', enlaceInforme(a, c, cb)); } catch (e) {}
    // AGENDA_INFORME_V2: al agendar siempre va el informe completo con las respuestas finales (antes solo iba el aviso)
    if (descargo) fd.append('Descargó', 'Sí: no llegó al ' + AGENDA_MIN + '% y descargó el resumen gratis (no el informe completo).');
-   fd.append('subject', (agendo ? 'AGENDÓ · ' : descargo ? 'DESCARGÓ · ' : '') + (cb ? 'CAMBIÓ RESPUESTAS · ' : '') + 'Informe preliminar – ' + tel + ' – ' + c.nombre);
+   fd.append('subject', (agendo ? 'AGENDÓ · ' : descargo ? 'DESCARGÓ · ' : '') + (cb ? 'CAMBIÓ RESPUESTAS · ' : '') + 'Evaluación financiera – ' + tel + ' – ' + c.nombre);
    if (agendo) fd.append('Agendó', 'Sí: tocó Agendar y se le abrió el calendario.' + (yaEnviado ? ' Ya había enviado sus resultados antes en esta visita; este informe trae sus respuestas finales.' : ''));
    const tx = textos(a, res, c); Object.keys(tx).forEach(k => fd.append(k, tx[k]));
    try {
