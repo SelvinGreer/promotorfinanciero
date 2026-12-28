@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sube tus documentos | Promotor Financiero</title>
+<meta name="description" content="Sube tus documentos a Promotor Financiero antes de tu reunión, o tráelos el día de tu cita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%2762 15 78 170%27%3E%3Cpolygon points=%2778,17.5 99.5,17.5 108.7,32.5 99.7,48 89,51 78,48.3 68.7,32.5%27 fill=%27%23e3141b%27/%3E%3Cpolygon points=%2778,53 89,56.5 89,182 63,148%27 fill=%27%23c8121a%27/%3E%3Cpolygon points=%2789,56.5 100,53 115,148 89,182%27 fill=%27%23e3141b%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a3038;--panel:rgba(36,42,50,.94);--ink:#f5f6f8;--mute:#aab3bf;--line:#434b56;--red:#e3141b;--red2:#b5121a;--ok:#3fb27f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120vw 90vh at 50% 0%,#353c46 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .45em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-top:6px}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 60px}
+.top{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Archivo,sans-serif;margin-bottom:28px}
+.top svg{width:16px;height:34px}
+.mute{color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;margin:0 0 16px}
+.card.lead{border-left:4px solid var(--red);background:linear-gradient(90deg,rgba(227,20,27,.14),rgba(36,42,50,.94) 55%)}
+.campos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.campos.dos{grid-template-columns:repeat(2,1fr)}
+.verif{display:flex;gap:12px;align-items:flex-start;margin-top:6px}.verif label{flex:1}.verif .btn{margin-top:27px;min-height:46px}
+input[readonly]{opacity:.7}
+@media(max-width:680px){.campos,.campos.dos{grid-template-columns:1fr}.verif{flex-direction:column;align-items:stretch}.verif .btn{margin-top:0}}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#1f242b;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid rgba(227,20,27,.55);outline-offset:1px;border-color:var(--red)}
+.mal{border-color:#ff5a5f!important}
+.e{color:#ff8a8e;font-size:13px;font-weight:500;min-height:0}
+.doc{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.doc:first-of-type{border-top:0}
+.doc h3{font-size:17px;font-weight:600;margin:0}
+.doc p{margin:2px 0 0;font-size:14px}
+.doc .ico{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-right:8px;vertical-align:-3px}
+.doc.lleno .ico{background:var(--ok);border-color:var(--ok)}
+.pick{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--red);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap;background:rgba(36,42,50,.72)}
+.pick:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.lista{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lista li{display:flex;align-items:center;gap:10px;font-size:14px;background:#1f242b;border-radius:10px;padding:7px 10px}
+.lista li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista li em{font-style:normal;color:var(--mute);font-size:12.5px}
+.lista li.ok em{color:var(--ok)}
+.lista li.no em{color:#ff8a8e}
+.lista button{background:none;border:0;color:var(--mute);font:600 18px Inter,sans-serif;cursor:pointer;padding:0 4px}
+.lista button:hover{color:#fff}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:999px;font:600 16px Inter,sans-serif;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}
+#enviar{display:flex;margin:6px auto 0}
+.barra{height:8px;background:#1f242b;border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.barra i{display:block;height:100%;width:0;background:var(--red);transition:width .25s ease}
+.fine{font-size:13px;color:var(--mute)}
+.msg{font-size:15px;font-weight:500;margin-top:10px}
+.msg.bien{color:#7fe0b4}.msg.malo{color:#ff8a8e}
+.listo{text-align:center;padding:34px 20px}
+.listo .chk{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <a class="top" href="/"><svg viewBox="62 15 78 170" aria-hidden="true"><polygon points="78,17.5 99.5,17.5 108.7,32.5 99.7,48 89,51 78,48.3 68.7,32.5" fill="#e3141b"/><polygon points="78,53 89,56.5 89,182 63,148" fill="#c8121a"/><polygon points="89,56.5 100,53 115,148 89,182" fill="#e3141b"/></svg>Promotor Financiero</a>
+
+ <div id="formulario">
+  <h1>Sube tus documentos</h1>
+  <p class="mute">Es opcional y es para quien ya agendó su reunión. Si los subes antes, llegamos a tu reunión con tu caso revisado. Si prefieres, tráelos impresos el día de tu cita en Atrium Tower.</p>
+
+  <div class="card lead" id="paso1">
+   <h2>Primero, tu correo</h2>
+   <p class="fine">Usa el mismo correo con que agendaste tu reunión. Revisamos que tengas tu cita.</p>
+   <div class="verif">
+    <label class="f">Correo<input type="email" id="mail" autocomplete="email" maxlength="100"><span class="e" id="mail-e"></span></label>
+    <button class="btn" type="button" id="verificar">Continuar</button>
+   </div>
+   <p class="msg" id="msg1" aria-live="polite"></p>
+  </div>
+
+  <div id="resto" hidden>
+  <div class="card">
+   <h2>Tus datos</h2>
+   <div class="campos dos">
+    <label class="f">Nombre<input type="text" id="nom" autocomplete="name" maxlength="80"><span class="e" id="nom-e"></span></label>
+    <label class="f">WhatsApp<input type="tel" id="wa" inputmode="tel" autocomplete="tel" maxlength="30"><span class="e" id="wa-e"></span></label>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2>Tus documentos</h2>
+   <p class="fine">PDF o foto (JPG, PNG o HEIC), de hasta 10 MB cada uno. Sube solo lo que tengas: lo que falte lo traes a tu reunión.</p>
+   <div id="docs"></div>
+  </div>
+
+  <div class="card">
+   <h2>¿Para qué usarás el dinero?</h2>
+   <label class="f"><span class="fine" style="font-weight:400">Opcional. Unas líneas bastan: qué vas a comprar o hacer y cómo te ayuda a vender más.</span><textarea id="plan" maxlength="1500"></textarea></label>
+  </div>
+
+  <div class="card">
+   <label class="check"><input type="checkbox" id="acepto"><span id="acepto-txt">Autorizo a Promotor Financiero a recibir y guardar estos documentos para evaluar mi caso y, con mi aprobación, presentarlo a entidades financieras. Si no sigo con el proceso, se borran a los 90 días. Puedo pedir que los borren antes escribiendo a info@promotorfinanciero.com.</span></label>
+   <span class="e" id="acepto-e"></span>
+   <div class="barra" id="barra" hidden><i></i></div>
+   <p class="msg" id="msg" aria-live="polite"></p>
+   <button class="btn" type="button" id="enviar">Enviar documentos</button>
+   <p class="fine" style="margin-top:14px">Tus archivos van a una carpeta privada de Promotor Financiero. Nadie más puede verlos.</p>
+  </div>
+  </div>
+ </div>
+
+ <div class="card listo" id="listo" hidden>
+  <div class="chk"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1 style="font-size:34px">Recibimos tus documentos</h1>
+  <p id="listo-txt" class="mute"></p>
+  <p class="mute">Te escribimos por WhatsApp si necesitamos algo más.</p>
+  <a class="btn" href="/">Volver a la página</a>
+ </div>
+</div>
+
+<script>
+// DOCUMENTOS_V1: el cliente sube sus documentos; van a una carpeta privada del Drive de info@ (Apps Script).
+// Pega aquí la dirección de la aplicación web de Apps Script (termina en /exec). Vacía = la subida no está activa.
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz2rIMOEibklLPox0u6hfFtom43nQfDu3gog4xQZGIBF_F8s-HQzElNSCY0tCIXTP6W/exec';
+
+const MAX_MB = 10;
+const DOCS = [
+ ['ced', 'Cédula o carnet de residencia', 'Vigente, por ambos lados.'],
+ ['aviso', 'Aviso de operación o idoneidad profesional', 'Con 2 años o más.'],
+ ['decl', 'Declaraciones de renta', 'De los 2 últimos años.'],
+ ['mov', 'Estados de cuenta del negocio', 'Los últimos 6 meses.'],
+ ['ef', 'Estado financiero o certificado de ingresos', 'Si lo tienes, firmado por contador idóneo.'],
+ ['otro', 'Otros documentos', 'Por ejemplo, de tu propiedad si buscas un préstamo con garantía.']
+];
+const TIPOS = ['application/pdf', 'image/jpeg', 'image/png', 'image/heic', 'image/heif'];
+const $ = id => document.getElementById(id);
+const sid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+const sel = {}; DOCS.forEach(d => { sel[d[0]] = []; });
+
+// Datos del enlace: ?nombre=Juan%20Perez&tel=60001234&correo=juan@correo.com
+{
+ const q = new URLSearchParams(location.search);
+ const tel = (q.get('tel') || q.get('whatsapp') || '').replace(/[^\d+]/g, '').slice(0, 30);
+ if (q.get('nombre')) $('nom').value = q.get('nombre').trim().slice(0, 80);
+ if (tel) $('wa').value = tel;
+ if (q.get('correo')) $('mail').value = q.get('correo').trim().slice(0, 100);
+}
+
+const mb = n => (n / 1048576).toFixed(n < 1048576 ? 2 : 1) + ' MB';
+const tipoDe = f => {
+ if (TIPOS.includes(f.type)) return f.type;
+ const e = (f.name.split('.').pop() || '').toLowerCase();
+ return { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif' }[e] || '';
+};
+
+$('docs').innerHTML = DOCS.map(([k, t, h]) =>
+ '<div class="doc" id="d-' + k + '"><div><h3><i class="ico"></i>' + t + '</h3><p class="mute">' + h + '</p></div>' +
+ '<label class="pick">Elegir archivos<input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,application/pdf,image/*" data-k="' + k + '"></label>' +
+ '<ul class="lista" id="l-' + k + '"></ul></div>').join('');
+
+const pinta = k => {
+ $('l-' + k).innerHTML = sel[k].map((x, i) => '<li class="' + (x.estado || '') + '"><span></span><em>' + (x.nota || mb(x.f.size)) + '</em>' + (x.estado === 'ok' ? '' : '<button type="button" aria-label="Quitar" data-k="' + k + '" data-i="' + i + '">×</button>') + '</li>').join('');
+ $('l-' + k).querySelectorAll('li span').forEach((s, i) => { s.textContent = sel[k][i].f.name; });
+ $('d-' + k).classList.toggle('lleno', sel[k].length > 0);
+};
+
+// Si una foto pasa de 10 MB, la achica en el navegador antes de subirla
+const achicar = f => new Promise(ok => {
+ if (!/^image\/(jpeg|png)$/.test(f.type)) return ok(null);
+ const img = new Image(), u = URL.createObjectURL(f);
+ img.onload = () => {
+  const s = Math.min(1, 2600 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(u);
+  c.toBlob(b => ok(b && b.size <= MAX_MB * 1048576 ? new File([b], f.name.replace(/\.[^.]*$/, '') + '.jpg', { type: 'image/jpeg' }) : null), 'image/jpeg', 0.85);
+ };
+ img.onerror = () => { URL.revokeObjectURL(u); ok(null); };
+ img.src = u;
+});
+
+document.addEventListener('change', async e => {
+ const inp = e.target; if (!inp.matches('input[type=file]')) return;
+ const k = inp.dataset.k;
+ for (let f of Array.from(inp.files)) {
+  const t = tipoDe(f);
+  if (!t) { aviso('"' + f.name + '" no es PDF ni foto. Súbelo en PDF.', 'malo'); continue; }
+  if (f.size > MAX_MB * 1048576) {
+   const chico = await achicar(f);
+   if (!chico) { aviso('"' + f.name + '" pasa de 10 MB. Mándalo en un PDF más liviano o tráelo a tu reunión.', 'malo'); continue; }
+   f = chico;
+  }
+  if (Object.values(sel).reduce((s, a) => s + a.length, 0) >= 30) { aviso('Puedes subir hasta 30 archivos.', 'malo'); break; }
+  sel[k].push({ f, t: tipoDe(f) });
+ }
+ inp.value = '';
+ pinta(k);
+});
+document.addEventListener('click', e => {
+ const b = e.target.closest('.lista button'); if (!b) return;
+ sel[b.dataset.k].splice(+b.dataset.i, 1); pinta(b.dataset.k);
+});
+
+const aviso = (t, c) => { $('msg').textContent = t; $('msg').className = 'msg' + (c ? ' ' + c : ''); };
+const marca = (id, t) => { $(id + '-e').textContent = t; const el = $(id); if (el && el.classList) el.classList.toggle('mal', !!t); return !t; };
+const datos = () => ({ nombre: $('nom').value.trim(), wa: $('wa').value.trim(), correo: verificado });
+const valida = () => {
+ const c = datos();
+ const a = marca('nom', c.nombre.length < 2 ? 'Escribe tu nombre.' : '');
+ const b = marca('wa', c.wa.replace(/\D/g, '').length < 7 ? 'Escribe tu WhatsApp.' : '');
+ const d = !!c.correo;
+ const e = marca('acepto', $('acepto').checked ? '' : 'Marca la casilla para poder enviar.');
+ return a && b && d && e ? c : null;
+};
+
+const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(f); });
+const manda = async o => {
+ const r = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ sid }, o)) });
+ return r.json();
+};
+const ERR = { tipo: 'no es PDF ni foto', tamano: 'pasa de 10 MB', limite: 'no se pudo recibir hoy, tráelo a tu reunión', servidor: 'no se pudo guardar' };
+
+if (!SCRIPT_URL) {
+ $('enviar').disabled = true; $('verificar').disabled = true;
+ aviso1('La subida en línea todavía no está activa. Trae tus documentos a tu reunión.');
+}
+
+// CALENDLY_V1: primero revisa que el correo tenga una cita de reunión en Calendly
+let verificado = '';
+const aviso1 = (t, c, html) => { const m = $('msg1'); m.textContent = t; m.className = 'msg' + (c ? ' ' + c : ''); if (html) m.insertAdjacentHTML('beforeend', html); };
+$('verificar').addEventListener('click', async () => {
+ if (!SCRIPT_URL || verificado) return;
+ const correo = $('mail').value.trim();
+ if (!marca('mail', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo) ? '' : 'Escribe tu correo.')) return;
+ $('verificar').disabled = true; aviso1('Revisando tu cita...');
+ try {
+  const r = await manda({ accion: 'verificar', correo });
+  if (r.ok) {
+   verificado = correo; $('mail').readOnly = true; $('verificar').hidden = true;
+   aviso1('Listo, encontramos tu cita.', 'bien'); $('resto').hidden = false;
+   return;
+  }
+  if (r.error === 'sincita') aviso1('No encontramos una cita con ese correo. Revisa que sea el mismo con que agendaste. ¿Todavía no agendas? ', 'malo', '<a href="/#prueba">Haz tu evaluación primero</a>.');
+  else if (r.error === 'intentos' || r.error === 'limite') aviso1('Hiciste muchos intentos. Escríbenos por WhatsApp o trae tus documentos a tu reunión.', 'malo');
+  else aviso1('No pudimos revisar tu cita en este momento. Prueba más tarde o trae tus documentos a tu reunión.', 'malo');
+ } catch (er) { aviso1('No pudimos conectar. Revisa tu internet y prueba otra vez.', 'malo'); }
+ $('verificar').disabled = false;
+});
+$('mail').addEventListener('keydown', e => { if (e.key === 'Enter') $('verificar').click(); });
+
+let enviando = false;
+$('enviar').addEventListener('click', async () => {
+ if (enviando || !SCRIPT_URL) return;
+ const c = valida(); if (!c) return aviso('Revisa los datos marcados.', 'malo');
+ const lista = []; DOCS.forEach(([k]) => sel[k].forEach(x => { if (x.estado !== 'ok') lista.push([k, x]); }));
+ const plan = $('plan').value.trim();
+ if (!lista.length && !plan) return aviso('Elige al menos un archivo, o trae tus documentos a tu reunión.', 'malo');
+ enviando = true; $('enviar').disabled = true; $('barra').hidden = false;
+ const barra = $('barra').firstElementChild, total = lista.length + 2; let hechos = 0;
+ const paso = () => { hechos++; barra.style.width = Math.round(hechos / total * 100) + '%'; };
+ try {
+  aviso('Preparando tu carpeta...');
+  const r0 = await manda(Object.assign({ accion: 'inicio', acepto: $('acepto-txt').textContent }, c));
+  if (!r0.ok) throw new Error(r0.error || 'inicio');
+  paso();
+  let fallos = 0;
+  for (const [k, x] of lista) {
+   aviso('Subiendo ' + (hechos) + ' de ' + lista.length + ': ' + x.f.name);
+   x.nota = 'Subiendo...'; pinta(k);
+   try {
+    const r = await manda({ accion: 'archivo', doc: k, nombreArchivo: x.f.name, tipo: x.t, datos: await b64(x.f) });
+    if (!r.ok) throw new Error(r.error);
+    x.estado = 'ok'; x.nota = 'Recibido';
+   } catch (er) { fallos++; x.estado = 'no'; x.nota = ERR[er.message] || 'No se pudo subir'; }
+   pinta(k); paso();
+  }
+  aviso('Terminando...');
+  const r2 = await manda(Object.assign({ accion: 'fin', plan }, c));
+  paso();
+  if (fallos) {
+   aviso('Recibimos parte de tus archivos. Los marcados en rojo no se subieron: quítalos y prueba otra vez, o tráelos a tu reunión.', 'malo');
+   enviando = false; $('enviar').disabled = false; return;
+  }
+  const falta = (r2 && r2.falta) || [];
+  $('listo-txt').textContent = falta.length ? 'Lo que falta (' + falta.join(', ').toLowerCase() + ') lo puedes traer a tu reunión.' : 'Tienes lo básico. Si te pedimos algo más, te avisamos.';
+  $('formulario').hidden = true; $('listo').hidden = false; scrollTo(0, 0);
+ } catch (er) {
+  aviso(er && er.message === 'limite' ? 'Hoy no podemos recibir más archivos. Trae tus documentos a tu reunión.' : 'No pudimos conectar. Revisa tu internet y prueba otra vez, o trae tus documentos a tu reunión.', 'malo');
+  enviando = false; $('enviar').disabled = false;
+ }
+});
+</script>
+</body>
+</html>
