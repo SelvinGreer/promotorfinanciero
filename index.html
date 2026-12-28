@@ -1532,7 +1532,12 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const ventasMal = !!(MONTO_MED[a.monto] && VENTAS[a.ing]) && !facturaVerde(a);
    const faltan = ['web', 'mail'].filter(k => !(a.extra || []).includes(k)).concat(a.refc === 'si' ? [] : ['refc'], (a.extra || []).includes('ofi') ? [] : ['ofi']);
    if (!res.stop && creditoVerde(a) && facturaVerde(a) && faltan.length) return { tipo: 1, faltan };
-   return { tipo: 2, motivo: a.apc === 'a' ? 'apc' : ventasMal ? 'ventas' : 'otro' };
+   // Lo mismo que dice su resumen gratis: lo que le falta y sus próximos pasos
+   const ajeno = x => (a.busca !== 'hip' && /garantía/.test(x.t)) || (a.busca !== 'ind' && /independientes/.test(x.t));
+   const fx = res.stop ? [] : (res.falta || []).filter(x => x.t.indexOf('Suma puntos') !== 0 && !ajeno(x));
+   const falta = res.stop ? [res.stop.replace('Hoy no aplica: p', 'P')] : fx.slice(0, 5).map(x => x.t);
+   const pasos = res.stop ? planDe(a, res).slice(0, 2).map(m => m[1]) : fx.slice(0, 3).map(x => x.hacer);
+   return { tipo: 2, motivo: a.apc === 'a' ? 'apc' : ventasMal ? 'ventas' : 'otro', falta, pasos };
   };
   const enviarSeguimiento = (a, res, c) => {
    if (!CORREO_SEGUIMIENTO_URL || seguimientoEnviado || !a.acepto || !c.mail) return;
