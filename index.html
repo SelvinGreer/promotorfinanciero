@@ -1218,10 +1218,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h += '<h2>6. Qué te falta</h2>' + (fl.length ? tabla(['#','Qué arreglar'], fl, 'c1') : '<p>No te falta nada de lo que preguntamos. El siguiente paso es tu evaluación.</p>');
    h += '<h2>7. Tu plan de 90 días</h2>' + tabla(['Mes','Qué hacer','Qué mejora'], planDe(a, res), 'c5');
    h += '<h2>8. Términos y aceptación</h2><p>' + TERMINOS_INTRO + '</p><ol>' + TERMINOS.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
-    '<table class="firmas"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
+    '<table class="firmas" style="margin-top:18px"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
     (TERMINOS_REVISADO ? '' : '<p class="sm">Texto pendiente de revisión legal.</p>');
-   const pn = preparaDe(a, res);
-   if (pn) h += '<h2>Recomendación: prepara tu negocio para el banco</h2><p>Para fortalecer tu perfil ante el banco, te recomendamos completar lo que el banco ve de tu negocio:</p><ul>' + pn.f.map(k => '<li>' + PREPARA_ITEMS[k] + '</li>').join('') + '</ul><p>Podemos hacerlo por ti con nuestro servicio Prepara tu negocio para el banco, que también deja tus documentos en orden.</p><p class="sm">' + preparaPrecio(pn) + ' <a href="' + PREPARA_WA + '">Escríbenos por WhatsApp</a></p>';
    h += '<h2>Aviso</h2><p class="sm">Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
    h += '<div class="pf-foot"><span>promotorfinanciero.com · Panamá, Obarrio, Atrium Tower</span><span>Informe preliminar</span></div>';
    return h;
@@ -1399,8 +1397,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h2('8. Términos y aceptación', 320);
    rico([{ t: TERMINOS_INTRO }], 7.6, { after: 1 });
    TERMINOS.forEach((t, i) => rico([{ t: (i + 1) + '. ', b: true }, { t }], 7.2, { after: 0 })); // letra chica para que quepa en dos hojas (Selvin, 28 dic)
-   salto(FIRMAS.length * 34 + 16);
-   y += 2;
+   salto(FIRMAS.length * 34 + 30);
+   y += 16; // más aire entre los términos y las firmas (Selvin, 28 dic)
    FIRMAS.forEach(fila => {
     y += 24;
     fila.forEach((lab, j) => {
@@ -1414,16 +1412,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    });
    y += 4;
    if (!TERMINOS_REVISADO) rico([{ t: 'Texto pendiente de revisión legal.' }], 7, { c: 'mut' });
-   { // PREPARA_NEGOCIO_V1
-    const pn = preparaDe(a, res);
-    if (pn) {
-     h2('Recomendación: prepara tu negocio para el banco', 110);
-     rico([{ t: 'Para fortalecer tu perfil ante el banco, te recomendamos completar lo que el banco ve de tu negocio:' }], 8.5);
-     pn.f.forEach(k => rico([{ t: '• ', b: true }, { t: PREPARA_ITEMS[k] }], 8.5, { after: 1 }));
-     rico([{ t: 'Podemos hacerlo por ti con nuestro servicio Prepara tu negocio para el banco, que también deja tus documentos en orden.' }], 8.5);
-     rico([{ t: preparaPrecio(pn) + ' ' }, { t: 'Escríbenos por WhatsApp', b: true, url: PREPARA_WA }], 7.8, { c: 'mut' });
-    }
-   }
+   // PREPARA_NEGOCIO: la recomendación ya no va en el informe completo (Selvin, 28 dic); sigue en el correo a info@
    h2('Aviso');
    rico([{ t: 'Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
    // pie en cada hoja
