@@ -951,6 +951,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   ];
   const firmaValor = (lab, c) => lab.indexOf('Negocio') === 0 ? ((c && c.emp) || '') : ''; // EMPRESA_V1: sale impresa si la escribió en la evaluación
   const FIRMAS = [['Nombre completo', 'Cédula o carnet'], ['Negocio o sociedad', 'RUC'], ['Representante legal', 'Cédula del representante'], ['Firma', 'Fecha']];
+  const FIRMAS_PF = [['Nombre', 'Cargo'], ['Firma', 'Fecha']]; // firma de Promotor Financiero, en blanco para llenar a mano (Selvin, 28 dic)
   const FAQS = [
    ['¿Qué es una línea de crédito?','Es un monto que el banco te aprueba y deja disponible. Usas lo que necesitas, cuando lo necesitas, y pagas intereses solo por lo que usas. Lo que vas pagando vuelve a quedar disponible. Sirve mucho para capital de trabajo.'],
    ['¿Qué diferencia hay entre un préstamo comercial y un préstamo personal?','El préstamo comercial es para el negocio: capital de trabajo, equipo, inventario o crecer, y el banco mira las declaraciones y los movimientos del negocio. El préstamo personal que gestionamos se llama crédito para independientes: va a tu nombre como persona natural con aviso de operación y pide un APC de 700. No es para asalariados.'],
@@ -1223,6 +1224,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h += '<h2>7. Tu plan de 90 días</h2>' + tabla(['Mes','Qué hacer','Qué mejora'], planDe(a, res), 'c5');
    h += '<h2>8. Términos y aceptación</h2><p>' + TERMINOS_INTRO + '</p><ol>' + TERMINOS.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
     '<table class="firmas" style="margin-top:18px"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
+    '<p style="margin:22px 0 0"><b>Por Promotor Financiero</b></p><table class="firmas"><tbody>' + FIRMAS_PF.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">&nbsp;</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
     (TERMINOS_REVISADO ? '' : '<p class="sm">Texto pendiente de revisión legal.</p>');
    h += '<h2>Aviso</h2><p class="sm">Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
    h += '<div class="pf-foot"><span>promotorfinanciero.com · Panamá, Obarrio, Atrium Tower</span><span>Evaluación financiera y acuerdo de servicio</span></div>';
@@ -1411,6 +1413,19 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
      doc.text(lab, x0, y + 9);
      doc.setDrawColor.apply(doc, K.ink); doc.setLineWidth(0.7); doc.line(x0, y, x0 + w, y);
      const val = firmaValor(lab, c); if (val) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); color('ink'); doc.text(doc.splitTextToSize(val, w)[0], x0 + 2, y - 3); }
+    });
+    y += 11;
+   });
+   // firma de Promotor Financiero (Selvin, 28 dic): bloque aparte, en blanco
+   salto(FIRMAS_PF.length * 35 + 40);
+   y += 16; doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); color('ink'); doc.text('Por Promotor Financiero', M, y);
+   FIRMAS_PF.forEach(fila => {
+    y += 24;
+    fila.forEach((lab, j) => {
+     const x0 = M + j * (CW / 2 + 6), w = CW / 2 - 12;
+     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); color('mut');
+     doc.text(lab, x0, y + 9);
+     doc.setDrawColor.apply(doc, K.ink); doc.setLineWidth(0.7); doc.line(x0, y, x0 + w, y);
     });
     y += 11;
    });
