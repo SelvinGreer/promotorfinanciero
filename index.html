@@ -648,7 +648,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
      <div class="pr-envio" id="pr-envio" hidden>
       <p class="subh">Envíanos tus resultados</p>
       <p class="why">Completa tus datos y un promotor revisa tus resultados y te escribe por WhatsApp.</p>
-      <div class="pr-campos"><label>Nombre<input id="pr-nom" autocomplete="name" aria-describedby="pr-nom-e"><span class="pr-e" id="pr-nom-e"></span></label><label>WhatsApp<input id="pr-wa" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="pr-wa-e"><span class="pr-e" id="pr-wa-e"></span></label><label>Correo<input id="pr-mail" type="email" autocomplete="email" aria-describedby="pr-mail-e"><span class="pr-e" id="pr-mail-e"></span></label></div>
+      <div class="pr-campos"><label>Nombre<input id="pr-nom" autocomplete="name" aria-describedby="pr-nom-e"><span class="pr-e" id="pr-nom-e"></span></label><label>WhatsApp<input id="pr-wa" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="pr-wa-e"><span class="pr-e" id="pr-wa-e"></span></label><label>Correo<input id="pr-mail" type="email" autocomplete="email" aria-describedby="pr-mail-e"><span class="pr-e" id="pr-mail-e"></span></label><label>Nombre de la empresa, si tienes<input id="pr-emp" autocomplete="organization" maxlength="100"></label></div>
       <div class="pr-cta"><button class="btn" type="button" id="pr-enviar" hidden>Enviar resultados</button><button class="btn ghost2" type="button" id="pr-pdf" hidden>Descargar informe</button></div>
       <p class="fine" id="pr-msg" aria-live="polite"></p>
      </div>
@@ -945,6 +945,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    'Declaras que la información y los documentos que entregas son verdaderos y completos, y autorizas a Promotor Financiero a presentarlos a las entidades financieras con las que se gestione tu solicitud.',
    'Si firmas por una sociedad, declaras que eres su representante legal o que tienes poder para obligarla.'
   ];
+  const firmaValor = (lab, c) => lab.indexOf('Sociedad') === 0 ? ((c && c.emp) || '') : ''; // EMPRESA_V1: sale impresa si la escribió en la evaluación
   const FIRMAS = [['Nombre completo', 'Cédula o carnet'], ['Sociedad (si firma por una empresa)', 'RUC'], ['Representante legal', 'Cédula del representante'], ['Firma', 'Fecha']];
   const FAQS = [
    ['¿Qué es una línea de crédito?','Es un monto que el banco te aprueba y deja disponible. Usas lo que necesitas, cuando lo necesitas, y pagas intereses solo por lo que usas. Lo que vas pagando vuelve a quedar disponible. Sirve mucho para capital de trabajo.'],
@@ -1217,7 +1218,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h += '<h2>6. Qué te falta</h2>' + (fl.length ? tabla(['#','Qué arreglar'], fl, 'c1') : '<p>No te falta nada de lo que preguntamos. El siguiente paso es tu evaluación.</p>');
    h += '<h2>7. Tu plan de 90 días</h2>' + tabla(['Mes','Qué hacer','Qué mejora'], planDe(a, res), 'c5');
    h += '<h2>8. Términos y aceptación</h2><p>' + TERMINOS_INTRO + '</p><ol>' + TERMINOS.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
-    '<table class="firmas"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">&nbsp;</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
+    '<table class="firmas"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
     (TERMINOS_REVISADO ? '' : '<p class="sm">Texto pendiente de revisión legal.</p>');
    const pn = preparaDe(a, res);
    if (pn) h += '<h2>Recomendación: prepara tu negocio para el banco</h2><p>Para fortalecer tu perfil ante el banco, te recomendamos completar lo que el banco ve de tu negocio:</p><ul>' + pn.f.map(k => '<li>' + PREPARA_ITEMS[k] + '</li>').join('') + '</ul><p>Podemos hacerlo por ti con nuestro servicio Prepara tu negocio para el banco, que también deja tus documentos en orden.</p><p class="sm">' + preparaPrecio(pn) + ' <a href="' + PREPARA_WA + '">Escríbenos por WhatsApp</a></p>';
@@ -1404,6 +1405,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); color('mut');
      doc.text(lab, x0, y + 9);
      doc.setDrawColor.apply(doc, K.ink); doc.setLineWidth(0.7); doc.line(x0, y, x0 + w, y);
+     const val = firmaValor(lab, c); if (val) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); color('ink'); doc.text(doc.splitTextToSize(val, w)[0], x0 + 2, y - 3); }
     });
     y += 11;
    });
@@ -1489,7 +1491,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    nota.textContent = ok ? (porGarantia(a0, res) ? 'Con tu propiedad, el préstamo con garantía te sale en ' + res.r.hip + '%: puedes agendar tu cita por ese. ' : '') + 'Con tu resultado ya puedes agendar tu cita: completa tus datos y toca "Agendar mi cita".' : 'Para agendar tu cita necesitas llegar a ' + AGENDA_MIN + '% en lo que buscas. Mientras tanto, completa tus datos y descarga tu resumen gratis para ver qué te falta.';
    if (ok && porGarantia(a0, res)) nota.insertAdjacentHTML('beforeend', '<small style="display:block;margin-top:6px;font-size:12.5px;line-height:1.4;opacity:.85">' + AVISO_GARANTIA + '</small>');
   };
-  const cliente = () => ({ nombre: (document.getElementById('pr-nom').value || '').trim(), wa: (document.getElementById('pr-wa').value || '').trim(), mail: (document.getElementById('pr-mail').value || '').trim() });
+  const cliente = () => ({ nombre: (document.getElementById('pr-nom').value || '').trim(), wa: (document.getElementById('pr-wa').value || '').trim(), mail: (document.getElementById('pr-mail').value || '').trim(), emp: ((document.getElementById('pr-emp') || {}).value || '').trim() }); // EMPRESA_V1: opcional
   const aviso = t => { msg.textContent = t; };
 
   // Descargar: baja directo el PDF del informe (hoja legal, mismo diseño); si no se puede, abre la vista de impresión
@@ -1582,6 +1584,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const cb = cambiosDe(leerPrimer(), a, res);
    if (cb) fd.append('⚠ CAMBIÓ RESPUESTAS', cambiosTexto(cb));
    fd.append('Nombre', c.nombre); fd.append('WhatsApp', c.wa); fd.append('email', c.mail);
+   if (c.emp) fd.append('Empresa', c.emp);
    fd.append('Declaración', a.acepto ? 'Aceptó: «' + DECLARA_TXT + '» (' + fechaPA(a.acepto) + ')' : 'No consta');
    try { fd.append('Ver informe completo', enlaceInforme(a, c, cb)); } catch (e) {}
    // AGENDA_INFORME_V2: al agendar siempre va el informe completo con las respuestas finales (antes solo iba el aviso)
@@ -1680,6 +1683,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    if (c.nombre) o.n = c.nombre.slice(0, 80);
    if (c.wa) o.w = c.wa.slice(0, 30);
    if (c.mail) o.m = c.mail.slice(0, 100);
+   if (c.emp) o.e = c.emp.slice(0, 100);
    if (cb) o.p = { t: cb.p.t, a: cb.p.a, pct: cb.p.pct, puede: !!cb.p.puede, c: !!cb.p.c, v: cb.vistos };
    return 'https://promotorfinanciero.com/?interno=1#r=' + b64u(JSON.stringify(o));
   };
@@ -1772,6 +1776,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    if (typeof o.n === 'string') document.getElementById('pr-nom').value = o.n;
    if (typeof o.w === 'string') document.getElementById('pr-wa').value = o.w;
    if (typeof o.m === 'string') document.getElementById('pr-mail').value = o.m;
+   if (typeof o.e === 'string') document.getElementById('pr-emp').value = o.e;
    const a = read(), res = calc(a);
    draw();
    if (!res) { document.getElementById('pi-pdf').hidden = true; cuerpo.innerHTML = '<div class="pi-hoja pi-reco"><h2>Este enlace no trae respuestas</h2><p>Abre el enlace entero del correo.</p></div>'; return true; }
