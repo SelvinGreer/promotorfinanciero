@@ -678,7 +678,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   var falta = [].slice.call(f.querySelectorAll('input[required]')).filter(function (i) { return !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim())); });
   if (falta.length) { msg.textContent = 'Revisa tu nombre, WhatsApp y correo.'; falta[0].focus(); return; }
   var fd = new FormData();
-  fd.append('Solicitud', 'Cotización de oficina virtual en Atrium Tower, Obarrio'); // primero, para que se entienda de un vistazo
+  var quien = (f.querySelector('[name=Nombre]').value.trim() || 'Un cliente') + (f.querySelector('[name=Negocio]').value.trim() ? ', de ' + f.querySelector('[name=Negocio]').value.trim() + ',' : '');
+  fd.append('Solicitud', 'Nuevo cliente: ' + quien + ' está interesado en la Oficina virtual en Atrium Tower, Obarrio, que incluye dirección comercial, carta de dirección, sala de reuniones 4 horas al mes con café y agua, espacio para trabajar por día con internet, visitas del banco y representación física. Pide que le enviemos la cotización.'); // primero, para que se entienda de un vistazo
   new FormData(f).forEach(function (v, k) { fd.append(k, v); });
   fd.append('access_key', '19c770a4-c271-4a65-9af4-f0ba6aa8410f');
   fd.append('subject', 'Cotización: Oficina virtual');
