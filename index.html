@@ -983,7 +983,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const f = ['web', 'mail'].filter(k => !a.extra.includes(k)).concat(a.refc === 'si' ? [] : ['refc'], a.extra.includes('ofi') ? [] : ['ofi']);
    return f.length ? { f, precio: a.extra.includes('web') ? PREPARA_PRECIO.conWeb : PREPARA_PRECIO.sinWeb } : null;
   };
-  const preparaPrecio = p => p.precio === PREPARA_PRECIO.conWeb ? 'Como ya tienes página web: US$' + p.precio + ', pago único.' : 'Paquete completo: US$' + p.precio + ', pago único, sin cuota mensual. La web queda a tu nombre y te pasamos el acceso.';
+  const preparaPrecio = p => (p.precio === PREPARA_PRECIO.conWeb ? 'Como ya tienes página web, el paquete cuesta US$' + p.precio + ', pago único, sin cuota mensual.' : 'Paquete completo: US$' + p.precio + ', pago único, sin cuota mensual. La web queda a tu nombre y te pasamos el acceso.') + (p.f.includes('ofi') ? ' La oficina virtual se cotiza aparte.' : ''); // Selvin, 28 dic: oficina aparte, sin monto
   const calc = a => {
    if (!a.aviso) return null;
    const r = {}, falta = [], all = PROD.map(x => x[0]);
