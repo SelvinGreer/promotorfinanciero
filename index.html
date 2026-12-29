@@ -554,7 +554,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
     <div class="sheet pr-intro ev-box" id="prueba-inicio"><!-- PRUEBA_VENTANA_V1 · EV_UNIDO_V1: lo que recibes y el botón en un solo cuadro -->
      <div class="ev-recibes">
       <p class="tagline">Lo que recibes</p>
-      <p class="ev-txt">Un informe por escrito con tus números: dónde estás, qué te encaja y qué hacer si hoy no calificas. El informe completo tiene un costo, según tu perfil.</p>
+      <p class="ev-txt">Un informe por escrito con tus números: dónde estás, qué te encaja y qué hacer si hoy no calificas.</p>
       <ul class="ev-grid"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0M12 16l4-5M3 20h18"/></svg><span>Historial de crédito (APC)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 14l2 2 3.5-4"/></svg><span>Requisitos que cumples</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><span>Aviso y declaraciones</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 13.5h.01"/></svg><span>Movimientos bancarios</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Lo que suma puntos</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span>Tus probabilidades</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Qué te falta</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Plan de 90 días</span></li></ul>
      </div>
      <div class="ev-inicio">
@@ -931,19 +931,23 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const PROD = [['com','Préstamo comercial'],['lin','Línea de crédito'],['tar','Tarjeta de crédito'],['hip','Préstamo con garantía de tu propiedad'],['ind','Crédito para independientes'],['int','Interino de construcción']];
   // TERMINOS_V1 (Selvin, 28 dic): bloque de aceptación con firma en el informe completo. BORRADOR: lo revisa su abogada.
   // Condiciones del contrato vigente de Promotor Financiero (Selvin, 16 y 28 dic).
-  const TERMINOS_REVISADO = false; // en true se quita la línea "pendiente de revisión legal"
+  const TERMINOS_REVISADO = true; // en true se quita la línea "pendiente de revisión legal" (Selvin, 28 dic: "quitarlo por ahora"; revisión de su abogada sigue pendiente)
   const TERMINOS_INTRO = 'Al firmar, aceptas los servicios de Promotor Financiero y estos términos:';
   const TERMINOS = [
    'Aceptas contratar a Promotor Financiero para evaluar tu perfil y gestionar tu solicitud de financiamiento ante bancos y otras entidades financieras, con base en esta evaluación y bajo las condiciones que siguen.',
-   'La evaluación cuesta US$25. No es reembolsable ni se descuenta de la comisión.',
-   'Si se aprueba y se desembolsa un financiamiento gestionado por Promotor Financiero, pagas una comisión sobre el monto desembolsado: 5% en préstamos con garantía de propiedad e hipotecas, y 10% en préstamos comerciales, crédito para independientes, tarjetas y líneas de crédito. Otros productos, según acuerdo.',
-   'La comisión se paga dentro de los 3 días hábiles siguientes al desembolso.',
-   'Los pagos atrasados generan un recargo de 2% mensual.',
-   'Protección de 12 meses y penalidad de US$500, según el contrato de servicios con Promotor Financiero.',
+   'Si se aprueba un financiamiento gestionado por Promotor Financiero, pagas una comisión por cada producto obtenido: 5% del monto desembolsado en hipotecas; 10% del monto desembolsado en préstamos comerciales, también con garantía de propiedad, y en crédito para independientes; 10% del límite aprobado en tarjetas de crédito; y 10% del monto aprobado en líneas de crédito. Otros productos, según acuerdo.',
+   'La comisión se paga dentro de los 3 días hábiles siguientes al desembolso, formalización o activación de cada producto. Promotor Financiero no cobra comisión por adelantado.',
+   'Productos complementarios: si por esta gestión el banco te aprueba u ofrece productos adicionales, como una tarjeta de crédito, una línea de crédito o un sobregiro, también pagas su comisión. Promotor Financiero puede reducirla o exonerarla a su criterio.',
+   'Protección de gestión: si obtienes la aprobación o el desembolso con entidades gestionadas o presentadas por Promotor Financiero dentro de los 12 meses siguientes a la firma, la comisión sigue siendo válida y exigible.',
+   'La comisión se sigue debiendo aunque el proceso termine o se cancele, si la aprobación o el desembolso viene de la gestión hecha por Promotor Financiero.',
+   'Cancelación: si cancelas el proceso después de firmar y de iniciada la gestión ante el banco, pagas una penalidad administrativa de US$500.',
+   'Gastos externos: la comisión no incluye notaría, avalúos, timbres, impuestos, aranceles, gastos legales ni costos bancarios. Esos los pagas tú directamente.',
    'Promotor Financiero no es un banco y no garantiza la aprobación: cada entidad decide con sus propios criterios.',
    'Autorizas a Promotor Financiero a consultar tu historial de crédito en la APC (APC Experian) para esta evaluación y para tu solicitud.',
    'Declaras que la información y los documentos que entregas son verdaderos y completos, y autorizas a Promotor Financiero a presentarlos a las entidades financieras con las que se gestione tu solicitud.',
-   'Si firmas por una sociedad, declaras que eres su representante legal o que tienes poder para obligarla.'
+   'Si firmas por una sociedad, declaras que eres su representante legal o que tienes poder para obligarla.',
+   'Confidencialidad: tú y Promotor Financiero guardan reserva sobre la información financiera, bancaria, comercial y los documentos que se compartan.',
+   'Ley y jurisdicción: estos términos se rigen por las leyes de la República de Panamá, y cualquier controversia se resuelve ante los tribunales competentes de la Ciudad de Panamá.',
   ];
   const firmaValor = (lab, c) => lab.indexOf('Negocio') === 0 ? ((c && c.emp) || '') : ''; // EMPRESA_V1: sale impresa si la escribió en la evaluación
   const FIRMAS = [['Nombre completo', 'Cédula o carnet'], ['Negocio o sociedad', 'RUC'], ['Representante legal', 'Cédula del representante'], ['Firma', 'Fecha']];
@@ -1180,8 +1184,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const SP = [['ofi','Oficina o local del negocio'],['mail','Correo con el dominio del negocio'],['tel','Teléfono del negocio'],['web','Página web del negocio']];
    const nSp = SP.filter(([k]) => a.extra.includes(k)).length;
    const apcC = (LB.apc[a.apc] || ['y'])[0];
-   let h = '<div class="pf-top">INFORME PRELIMINAR</div><div class="pf-brand"><b>PROMOTOR FINANCIERO</b><span>Informe preliminar · ' + fecha + '</span></div>';
-   h += '<h1>Informe preliminar</h1><p class="sm">Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.</p>';
+   let h = '<div class="pf-top">EVALUACIÓN FINANCIERA</div><div class="pf-brand"><b>PROMOTOR FINANCIERO</b><span>Evaluación financiera · ' + fecha + '</span></div>';
+   h += '<h1>Evaluación financiera y acuerdo de servicio</h1><p class="sm">Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.</p>';
    { const q = recuadroDe(a, res), B = { si: '3px solid #1d2229', poco: '2.5px dashed #1d2229', no: '2px dotted #1d2229' }[q.st], IC = { si: '✓', poco: '!', no: '✕' }[q.st], AC = { si: '#2e9b5a', poco: '#e0a11b', no: '#c8121a' }[q.st];
     h += '<div style="border:' + B + ';border-left:10px solid ' + AC + ';border-radius:8px;background:#f3f1ec;padding:12px 18px;margin:12px 0 4px;break-inside:avoid">' + (c.emp ? '<div style="font-size:11px">Negocio: <b>' + esc(c.emp) + '</b></div>' : '') + (c.nombre ? '<div style="font-size:11px">' + (c.emp ? 'Representante' : 'Cliente') + ': <b>' + esc(c.nombre) + '</b></div>' : '') + '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px">' + q.lb + '</div><div style="font-size:18px;font-weight:700;margin:2px 0">' + esc(q.n) + '</div>' + (q.g != null ? '<div style="font-size:13px;margin-top:4px">Con garantía de su propiedad: <b>' + q.g + '%</b></div>' : '') + '</div><div style="text-align:right"><div style="font-size:54px;font-weight:800;line-height:1;color:#1d2229">' + q.v + '%</div><div style="font-size:14px;font-weight:700;margin-top:4px"><span style="display:inline-block;width:20px;height:20px;line-height:18px;text-align:center;border:1.5px solid #1d2229;border-radius:50%;margin-right:6px;font-size:12px">' + IC + '</span>' + q.e + '</div></div></div></div>' + (q.g != null ? '<p class="sm">' + AVISO_GARANTIA + '</p>' : ''); }
    const enc = [['Cliente', nom]];
@@ -1218,12 +1222,11 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h += '<h2>6. Qué te falta</h2>' + (fl.length ? tabla(['#','Qué arreglar'], fl, 'c1') : '<p>No te falta nada de lo que preguntamos. El siguiente paso es tu evaluación.</p>');
    h += '<h2>7. Tu plan de 90 días</h2>' + tabla(['Mes','Qué hacer','Qué mejora'], planDe(a, res), 'c5');
    h += '<h2>8. Términos y aceptación</h2><p>' + TERMINOS_INTRO + '</p><ol>' + TERMINOS.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
-    '<table class="firmas"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
+    '<table class="firmas" style="margin-top:18px"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
     (TERMINOS_REVISADO ? '' : '<p class="sm">Texto pendiente de revisión legal.</p>');
-   const pn = preparaDe(a, res);
-   if (pn) h += '<h2>Recomendación: prepara tu negocio para el banco</h2><p>Para fortalecer tu perfil ante el banco, te recomendamos completar lo que el banco ve de tu negocio:</p><ul>' + pn.f.map(k => '<li>' + PREPARA_ITEMS[k] + '</li>').join('') + '</ul><p>Podemos hacerlo por ti con nuestro servicio Prepara tu negocio para el banco, que también deja tus documentos en orden.</p><p class="sm">' + preparaPrecio(pn) + ' <a href="' + PREPARA_WA + '">Escríbenos por WhatsApp</a></p>';
-   h += '<h2>Aviso</h2><p class="sm">Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
-   h += '<div class="pf-foot"><span>promotorfinanciero.com · Panamá, Obarrio, Atrium Tower</span><span>Informe preliminar</span></div>';
+   h += '<h2>Aviso</h2><p class="sm">Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
+   h += '<div style="margin:34px 0 0 auto;width:45%;border-top:1px solid #555;padding-top:3px;font-size:8pt;color:#5b626c">Por Promotor Financiero</div>'; // firma de Selvin, arriba del pie (28 dic)
+   h += '<div class="pf-foot"><span>promotorfinanciero.com · Panamá, Obarrio, Atrium Tower</span><span>Evaluación financiera y acuerdo de servicio</span></div>';
    return h;
   };
   // INFORME_PDF_V2: el PDF se dibuja directo con jsPDF (texto real, 2 hojas legales), sin captura de pantalla
@@ -1292,11 +1295,11 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const cel = v => (v && typeof v === 'object') ? Object.assign({ content: v.t }, v) : v;
    // cabecera
    color('red', true); doc.rect(M, y, CW, 17, 'F');
-   doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(255, 255, 255); doc.text(corto ? 'RESUMEN DE TU EVALUACIÓN' : 'INFORME PRELIMINAR', W - M - 8, y + 11.5, { align: 'right' });
+   doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(255, 255, 255); doc.text(corto ? 'RESUMEN DE TU EVALUACIÓN' : 'EVALUACIÓN FINANCIERA', W - M - 8, y + 11.5, { align: 'right' });
    y += 30;
    doc.setFontSize(8.5); color('ink'); doc.text('PROMOTOR FINANCIERO', M, y);
-   doc.setFont('helvetica', 'normal'); doc.setFontSize(8); color('mut'); doc.text((corto ? 'Resumen' : 'Informe preliminar') + ' · ' + fecha, W - M, y, { align: 'right' });
-   y += 22; doc.setFont('helvetica', 'bold'); doc.setFontSize(19); color('ink'); doc.text(corto ? 'Resumen de tu evaluación' : 'Informe preliminar', M, y); y += 4;
+   doc.setFont('helvetica', 'normal'); doc.setFontSize(8); color('mut'); doc.text((corto ? 'Resumen' : 'Evaluación financiera') + ' · ' + fecha, W - M, y, { align: 'right' });
+   y += 22; doc.setFont('helvetica', 'bold'); doc.setFontSize(19); color('ink'); doc.text(corto ? 'Resumen de tu evaluación' : 'Evaluación financiera y acuerdo de servicio', M, y); y += 4;
    rico([{ t: 'Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.' }], 8, { c: 'mut' });
    { // RECUADRO_PCT_V1: porcentaje grande con su estado; se distingue por palabra, ícono y borde (se lee en blanco y negro)
     const q = recuadroDe(a, res), bh = 80 + (c.nombre ? 12 : 0) + (c.emp ? 14 : 0), top = y + 6, x0 = M + 22;
@@ -1399,8 +1402,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    h2('8. Términos y aceptación', 320);
    rico([{ t: TERMINOS_INTRO }], 7.6, { after: 1 });
    TERMINOS.forEach((t, i) => rico([{ t: (i + 1) + '. ', b: true }, { t }], 7.2, { after: 0 })); // letra chica para que quepa en dos hojas (Selvin, 28 dic)
-   salto(FIRMAS.length * 34 + 16);
-   y += 2;
+   salto(FIRMAS.length * 34 + 30);
+   y += 16; // más aire entre los términos y las firmas (Selvin, 28 dic)
    FIRMAS.forEach(fila => {
     y += 24;
     fila.forEach((lab, j) => {
@@ -1414,25 +1417,21 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    });
    y += 4;
    if (!TERMINOS_REVISADO) rico([{ t: 'Texto pendiente de revisión legal.' }], 7, { c: 'mut' });
-   { // PREPARA_NEGOCIO_V1
-    const pn = preparaDe(a, res);
-    if (pn) {
-     h2('Recomendación: prepara tu negocio para el banco', 110);
-     rico([{ t: 'Para fortalecer tu perfil ante el banco, te recomendamos completar lo que el banco ve de tu negocio:' }], 8.5);
-     pn.f.forEach(k => rico([{ t: '• ', b: true }, { t: PREPARA_ITEMS[k] }], 8.5, { after: 1 }));
-     rico([{ t: 'Podemos hacerlo por ti con nuestro servicio Prepara tu negocio para el banco, que también deja tus documentos en orden.' }], 8.5);
-     rico([{ t: preparaPrecio(pn) + ' ' }, { t: 'Escríbenos por WhatsApp', b: true, url: PREPARA_WA }], 7.8, { c: 'mut' });
-    }
-   }
+   // PREPARA_NEGOCIO: la recomendación ya no va en el informe completo (Selvin, 28 dic); sigue en el correo a info@
    h2('Aviso');
-   rico([{ t: 'Este informe preliminar se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
+   rico([{ t: 'Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
+   // firma de Promotor Financiero (Selvin, 28 dic): una línea en el espacio de arriba del pie de la última hoja
+   if (y > H - 78) { doc.addPage(); y = M; }
+   { const x0 = M + CW / 2 + 6, w = CW / 2 - 12, ly = H - 50;
+     doc.setDrawColor.apply(doc, K.ink); doc.setLineWidth(0.7); doc.line(x0, ly, x0 + w, ly);
+     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); color('mut'); doc.text('Por Promotor Financiero', x0, ly + 9); }
    // pie en cada hoja
    const n = doc.getNumberOfPages();
    for (let i = 1; i <= n; i++) {
     doc.setPage(i); doc.setDrawColor.apply(doc, K.ln); doc.setLineWidth(0.5); doc.line(M, H - 30, W - M, H - 30);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); color('mut');
     doc.text('promotorfinanciero.com · Panamá, Obarrio, Atrium Tower', M, H - 19);
-    doc.text('Informe preliminar · Hoja ' + i + ' de ' + n, W - M, H - 19, { align: 'right' });
+    doc.text('Evaluación financiera y acuerdo de servicio · Hoja ' + i + ' de ' + n, W - M, H - 19, { align: 'right' });
    }
    return doc;
   };
@@ -1466,7 +1465,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
     'Plan de 90 días': planDe(a, res).map(m => m[0] + ': ' + m[1] + ' (' + m[2] + ')').join('\n'),
     'Respuestas': ['Lo que busca: ' + (a.busca ? BUSCA[a.busca] : 'Sin respuesta'), 'Monto: ' + montoDe(a), 'Negocio vende: ' + ingDe(a), 'Ingresos personales: ' + ingpDe(a), 'Cuotas y gastos fijos: ' + gastosDe(a), 'Tipo: ' + (a.perfil === 'soc' ? 'Sociedad anónima' : a.perfil === 'nat' ? 'Persona natural' : 'Sin respuesta')].concat(a.prop === 'si' ? ['Valor de la propiedad: ' + valorDe(a), 'Avalúo de la propiedad: ' + stTxt('aval', a.aval)] : []).concat(a.busca === 'int' ? ['Obra: ' + stTxt('obra', a.obra), 'Terreno: ' + stTxt('terr', a.terr), 'Planos y permiso: ' + stTxt('plan', a.plan), 'Presupuesto de constructora: ' + stTxt('presu', a.presu), 'Aporte propio: ' + stTxt('aporte', a.aporte)].concat(a.obra === 'vender' ? ['Preventas: ' + stTxt('prev', a.prev)] : []) : []).join('\n'),
     'Preguntas frecuentes': FAQS.map(q => q[0] + ' ' + q[1]).join(' || '),
-    'Aviso': 'Informe preliminar hecho con las respuestas de la prueba en línea. No es una aprobación ni una oferta de ningún banco. Los porcentajes son orientativos.'
+    'Aviso': 'Evaluación financiera hecha con las respuestas de la prueba en línea. No es una aprobación ni una oferta de ningún banco. Los porcentajes son orientativos.'
    };
   };
   const draw = () => {
@@ -1503,7 +1502,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   btnPdf.hidden = !/[?&]interno=1\b/.test(location.search);
   const imprimir = (a, res, c) => {
    rep.innerHTML = '<div class="pf-rep">' + informe(a, res, c) + '</div>';
-   const t = document.title; document.title = 'Informe preliminar' + (c.nombre ? ' - ' + c.nombre : '') + ' - Promotor Financiero';
+   const t = document.title; document.title = 'Evaluación financiera y acuerdo de servicio' + (c.nombre ? ' - ' + c.nombre : '') + ' - Promotor Financiero';
    addEventListener('afterprint', () => { document.title = t; }, { once: true });
    try { window.print(); } catch (e) { aviso('Tu navegador no abrió la vista de impresión. Prueba desde otro navegador.'); }
   };
@@ -1515,7 +1514,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
     const blob = await hacerPdf(a, res, c, corto);
     const url = URL.createObjectURL(blob), l = document.createElement('a');
     const nom = c.nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '-').replace(/^-+|-+$/g, '');
-    l.href = url; l.download = (corto ? 'Resumen-evaluacion' : 'Informe-preliminar') + (nom ? '-' + nom : '') + '.pdf';
+    l.href = url; l.download = (corto ? 'Resumen-evaluacion' : 'Evaluacion-y-solicitud') + (nom ? '-' + nom : '') + '.pdf';
     document.body.appendChild(l); l.click(); l.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     decir('Listo: el informe se descargó en PDF.');
@@ -1592,7 +1591,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    try { fd.append('Ver informe completo', enlaceInforme(a, c, cb)); } catch (e) {}
    // AGENDA_INFORME_V2: al agendar siempre va el informe completo con las respuestas finales (antes solo iba el aviso)
    if (descargo) fd.append('Descargó', 'Sí: no llegó al ' + AGENDA_MIN + '% y descargó el resumen gratis (no el informe completo).');
-   fd.append('subject', (agendo ? 'AGENDÓ · ' : descargo ? 'DESCARGÓ · ' : '') + (cb ? 'CAMBIÓ RESPUESTAS · ' : '') + 'Informe preliminar – ' + tel + ' – ' + c.nombre);
+   fd.append('subject', (agendo ? 'AGENDÓ · ' : descargo ? 'DESCARGÓ · ' : '') + (cb ? 'CAMBIÓ RESPUESTAS · ' : '') + 'Evaluación financiera – ' + tel + ' – ' + c.nombre);
    if (agendo) fd.append('Agendó', 'Sí: tocó Agendar y se le abrió el calendario.' + (yaEnviado ? ' Ya había enviado sus resultados antes en esta visita; este informe trae sus respuestas finales.' : ''));
    const tx = textos(a, res, c); Object.keys(tx).forEach(k => fd.append(k, tx[k]));
    try {
