@@ -1963,6 +1963,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
 <script>
 // CONTADOR_VISITAS_V1: cada visita se guarda en la hoja de Google de Selvin. No cuenta robots ni a quien abrió la web con ?interno=1.
 // EMBUDO_V1: también guarda (una vez por sesión) cuando empieza la evaluación, cuando llega al resultado, cuando abre Agendar y cuando toca "Agenda una llamada": window.pfEvento('empezo'|'termino'|'agendo'|'llamada').
+// TOQUE_V1: la Pregunta 1 se guarda al primer toque de pantalla; una visita que cargó escondida queda como /#oculta.
 // EMBUDO_V2: "empezo" cuenta al responder la primera pregunta; window.pfEvento('pregunta', n, clave) guarda cada pregunta nueva a la que llega (una vez por sesión).
 // El total solo se ve con ?interno=1 y la clave del contador. ?contar=1 vuelve a contar este navegador.
 (function () {
@@ -1995,13 +1996,24 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   else if (/google/.test(t) || p.get('gclid')) o = 'Google';
   else if (t.trim()) o = 'Otro';
   var d = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? 'Tablet' : (/Mobi|Android|iPhone/i.test(ua) ? 'Celular' : 'Computadora');
+  // TOQUE_V1: si la página cargó escondida (sin que nadie la viera todavía), la visita queda como /#oculta
+  if (!ev && (document.prerendering || (document.visibilityState && document.visibilityState !== 'visible'))) clave = 'oculta';
   var datos = JSON.stringify({ p: location.pathname + (clave ? '#' + String(clave).replace(/[^\w-]/g, '').slice(0, 30) : ''), o: o, r: ref, u: utm, d: d, v: vid, e: ev || '', q: nq || 0 });
   try { if (navigator.sendBeacon && navigator.sendBeacon(URL_VISITAS, new Blob([datos], { type: 'text/plain' }))) return; } catch (e) {}
   try { fetch(URL_VISITAS, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: datos }); } catch (e) {}
  }
  function contar() { enviar(''); }
+ // TOQUE_V1: la "Pregunta 1" se guarda cuando la persona toca la pantalla por primera vez (o ya la había tocado).
+ // Así la hoja separa a quien llegó (visita) de quien de verdad interactuó (Pregunta 1) y de quien respondió (Pregunta 2).
+ var toco = false, pend1 = null;
+ function alTocar() {
+  if (toco) return; toco = true;
+  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'click', 'change'].forEach(function (t) { removeEventListener(t, alTocar, true); });
+  if (pend1) { var x = pend1; pend1 = null; enviar('pregunta', 1, x); }
+ }
+ ['pointerdown', 'touchstart', 'keydown', 'wheel', 'click', 'change'].forEach(function (t) { addEventListener(t, alTocar, { capture: true, passive: true }); });
  window.pfEvento = function (ev, nq, clave) {
-  if (ev === 'pregunta') { nq = parseInt(nq, 10); if (nq >= 1 && nq <= 60) { contar(); enviar('pregunta', nq, clave); } return; }
+  if (ev === 'pregunta') { nq = parseInt(nq, 10); if (nq >= 1 && nq <= 60) { contar(); if (nq === 1 && !toco) pend1 = clave || ''; else enviar('pregunta', nq, clave); } return; }
   if (/^(empezo|termino|agendo|llamada)$/.test(ev)) { contar(); enviar(ev); }
  };
  (window.pfCola || []).forEach(function (a) { window.pfEvento.apply(null, [].concat(a)); }); window.pfCola = []; // pasos que pasaron antes de cargar el contador
