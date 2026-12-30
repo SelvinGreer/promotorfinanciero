@@ -613,7 +613,6 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   <div class="pr-prog"><span id="pr-paso" aria-live="polite">Pregunta 1 de 11</span><div class="pr-barra"><i id="pr-barra"></i></div></div>
   <div class="pr-body" id="pr-body" tabindex="-1">
      <form class="prueba" onsubmit="return false">
-       <fieldset data-declara="1"><legend>Antes de empezar</legend><p class="why" style="margin:0 0 12px">Para darte un resultado útil, necesitamos que respondas con la verdad. Marca la casilla para continuar.</p><label class="pr-declara"><input type="checkbox" name="acepto" value="si">Declaro que la información que voy a dar es verdadera y completa, y entiendo que Promotor Financiero la usará para evaluar mi caso, y acepto que Promotor Financiero me contacte por correo o WhatsApp sobre mi evaluación, opciones de financiamiento y servicios para preparar mi negocio.</label></fieldset>
       <fieldset><legend>¿Qué financiamiento buscas?</legend><div class="chips"><label class="ch"><input type="radio" name="busca" value="com">Préstamo comercial</label><label class="ch"><input type="radio" name="busca" value="lin">Línea de crédito</label><label class="ch"><input type="radio" name="busca" value="hip">Préstamo con garantía de tu propiedad</label><label class="ch"><input type="radio" name="busca" value="tar">Tarjeta de crédito</label><label class="ch"><input type="radio" name="busca" value="ind">Crédito para independientes (préstamo personal)</label><label class="ch"><input type="radio" name="busca" value="int">Interino de construcción</label><label class="ch"><input type="radio" name="busca" value="otro">Otro</label></div></fieldset>
       <fieldset><legend>¿Para qué es el financiamiento?</legend><div class="chips"><label class="ch"><input type="radio" name="para" value="capital">Capital de trabajo</label><label class="ch"><input type="radio" name="para" value="equipo">Equipo o inventario</label><label class="ch"><input type="radio" name="para" value="expandir">Expandir o remodelar</label><label class="ch"><input type="radio" name="para" value="propiedad">Comprar una propiedad</label><label class="ch"><input type="radio" name="para" value="deudas">Consolidar deudas</label><label class="ch"><input type="radio" name="para" value="otro">Otro</label></div><input class="pr-txt" id="pr-para-otro" maxlength="120" placeholder="Cuéntanos en pocas palabras (opcional)" aria-label="Para qué es el financiamiento, en pocas palabras"></fieldset>
       <fieldset><legend>¿Cuánto necesitas, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="monto" value="a">Menos de $10,000</label><label class="ch"><input type="radio" name="monto" value="b">$10,000 a $25,000</label><label class="ch"><input type="radio" name="monto" value="c">$25,000 a $50,000</label><label class="ch"><input type="radio" name="monto" value="d">$50,000 a $100,000</label><label class="ch"><input type="radio" name="monto" value="e">$100,000 a $250,000</label><label class="ch"><input type="radio" name="monto" value="f">Más de $250,000</label><label class="ch"><input type="radio" name="monto" value="ns">Aún no lo sé</label></div></fieldset>
@@ -641,6 +640,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
       <fieldset data-si-prop="si"><legend>¿Cuánto vale tu propiedad, más o menos?</legend><div class="chips"><label class="ch"><input type="radio" name="valor" value="a">Menos de $50,000</label><label class="ch"><input type="radio" name="valor" value="b">$50,000 a $100,000</label><label class="ch"><input type="radio" name="valor" value="c">$100,000 a $200,000</label><label class="ch"><input type="radio" name="valor" value="d">$200,000 a $400,000</label><label class="ch"><input type="radio" name="valor" value="e">Más de $400,000</label><label class="ch"><input type="radio" name="valor" value="ns">No lo sé</label></div></fieldset>
        <fieldset data-si-prop="si"><legend>¿Tiene avalúo reciente?</legend><div class="chips"><label class="ch"><input type="radio" name="aval" value="rec">Sí, del último año</label><label class="ch"><input type="radio" name="aval" value="viejo">Sí, pero más viejo</label><label class="ch"><input type="radio" name="aval" value="no">No</label></div></fieldset>
       <fieldset><legend>Suman puntos: ¿qué tiene tu negocio? Marca todo lo que aplique.</legend><div class="chips"><label class="ch"><input type="checkbox" name="extra" value="ofi">Oficina o local</label><label class="ch"><input type="checkbox" name="extra" value="mail">Correo con dominio propio (no Gmail)</label><label class="ch"><input type="checkbox" name="extra" value="tel">Teléfono del negocio</label><label class="ch"><input type="checkbox" name="extra" value="web">Página web</label></div></fieldset>
+       <fieldset data-declara="1"><!-- DECLARACION_V2: la casilla va al final, antes del resultado (Selvin, 30 dic) --><legend>Último paso: confirma tus respuestas</legend><p class="why" style="margin:0 0 12px">Marca la casilla para ver tu resultado.</p><label class="pr-declara"><input type="checkbox" name="acepto" value="si">Declaro que la información que di es verdadera y completa, y entiendo que Promotor Financiero la usará para evaluar mi caso, y acepto que Promotor Financiero me contacte por correo o WhatsApp sobre mi evaluación, opciones de financiamiento y servicios para preparar mi negocio.</label></fieldset>
      </form>
      <div id="pr-final" hidden>
      <div class="opts" aria-live="polite"><small>Tus probabilidades de financiamiento</small><div id="pr-res"></div></div>
@@ -995,8 +995,9 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   };
   const AVISO_GARANTIA = 'Esta opción usa tu propiedad como respaldo. Si no pagas, el banco puede quedarse con ella.'; // letra pequeña bajo la opción de agendar por garantía
   const puedeAgendar = (a, res) => !!res && !res.stop && completo(a) && (pctBusca(a, res) >= AGENDA_MIN || porGarantia(a, res));
-  // DECLARACION_V1: antes del cuestionario el cliente declara que lo que llena es verdadero; se guarda la hora en que lo aceptó
-  const DECLARA_TXT = 'Declaro que la información que voy a dar es verdadera y completa, y entiendo que Promotor Financiero la usará para evaluar mi caso, y acepto que Promotor Financiero me contacte por correo o WhatsApp sobre mi evaluación, opciones de financiamiento y servicios para preparar mi negocio.';
+  // DECLARACION_V1: el cliente declara que lo que llenó es verdadero; se guarda la hora en que lo aceptó
+  // DECLARACION_V2: la casilla ya no va al empezar sino al final, justo antes del resultado; sin marcarla no ve el resultado ni se envía nada
+  const DECLARA_TXT = 'Declaro que la información que di es verdadera y completa, y entiendo que Promotor Financiero la usará para evaluar mi caso, y acepto que Promotor Financiero me contacte por correo o WhatsApp sobre mi evaluación, opciones de financiamiento y servicios para preparar mi negocio.';
   let aceptoEn = null;
   qz.addEventListener('change', e => { if (e.target && e.target.name === 'acepto') aceptoEn = e.target.checked ? Date.now() : null; });
   const read = () => {
@@ -1594,6 +1595,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    try { fetch(CORREO_SEGUIMIENTO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ nombre: c.nombre, email: c.mail, declara: DECLARA_TXT }, s)) }); } catch (e) {}
   };
   const enviarW3 = async (a, res, c, agendo, descargo) => {
+   if (!a.acepto) return false; // DECLARACION_V2: sin la casilla marcada no se envía nada
    enviarSeguimiento(a, res, c, agendo);
    const fd = new FormData();
    fd.append('access_key', WEB3_KEY);
@@ -1621,7 +1623,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   };
   const btnPie = document.getElementById('pr-enviar-pie');
   const enviarResultados = async () => {
-   const a = read(), res = calc(a); if (!res) return;
+   const a = read(), res = calc(a); if (!res || !a.acepto) return; // DECLARACION_V2
    const c = validar();
    if (!c) return aviso('Completa tus datos para enviar tus resultados.');
    btnEnv.disabled = btnPie.disabled = true; aviso('Enviando…');
@@ -1634,7 +1636,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   // DESCARGA_CLIENTE_V1: con menos de 60% el cliente descarga un resumen gratis de 1 hoja (sin Agendar); el informe completo es el de la evaluación pagada.
   // Los resultados llegan igual a info@ con el enlace al informe completo para el equipo.
   btnPie.addEventListener('click', async () => {
-   const a = read(), res = calc(a); if (!res) return;
+   const a = read(), res = calc(a); if (!res || !a.acepto) return; // DECLARACION_V2
    const c = validar();
    if (!c) return aviso('Completa tus datos para descargar tu resumen.');
    enviarW3(a, res, c, false, true);
@@ -1643,7 +1645,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   // AGENDA_ENVIA_V1: al tocar Agendar, primero pide los datos que falten, abre el calendario y manda el informe a info@
   document.getElementById('pr-agenda').addEventListener('click', e => {
    e.preventDefault();
-   const a = read(), res = calc(a); if (!res) return;
+   const a = read(), res = calc(a); if (!res || !a.acepto) return; // DECLARACION_V2
    const c = validar();
    if (!c) return aviso('Completa tus datos para enviar tus resultados y agendar tu cita.');
    // CITA_CONFIRMADA_V1: el calendario se abre encima de la página (ventana de Calendly) con su nombre y correo ya puestos,
@@ -1830,6 +1832,10 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const lblPaso = document.getElementById('pr-paso'), barra = document.getElementById('pr-barra'), cuerpo = document.getElementById('pr-body');
   const TOTAL = pasos.length;
   let paso = 0, antes = 0, volverA = null;
+  // DECLARACION_V2: paso de la casilla (el último) y de dónde vino si llegó por un corte
+  const DECL = pasos.findIndex(fs => fs.dataset.declara);
+  let antesDecl = null, nDecl = 0;
+  const acepto = () => !!aceptoEn;
   const activo = i => { const d = pasos[i] && pasos[i].dataset; if (!d) return true; const a = read(); return (!d.siBusca || a.busca === d.siBusca) && (!d.siProp || a.prop === d.siProp) && (!d.siObra || a.obra === d.siObra); };
   const visibles = () => pasos.map((_, i) => i).filter(activo);
   const sigDe = i => { for (let j = i + 1; j < TOTAL; j++) if (activo(j)) return j; return TOTAL; };
@@ -1844,16 +1850,16 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const enFin = paso === TOTAL;
    pasos.forEach((fs, i) => fs.classList.toggle('act', i === paso));
    fin.hidden = !enFin;
-   const vis = visibles(), pos = vis.indexOf(paso);
-   lblPaso.textContent = enFin ? 'Tu resultado' : 'Pregunta ' + (pos + 1) + ' de ' + vis.length;
+   const vis = visibles(), pos = vis.indexOf(paso), esDecl = paso === DECL;
+   lblPaso.textContent = enFin ? 'Tu resultado' : esDecl ? 'Último paso' : 'Pregunta ' + (pos + 1) + ' de ' + vis.length;
    // EMBUDO_V2: guarda hasta qué pregunta llega (y "Empezó" solo cuando ya respondió la primera). Si el contador aún no cargó, queda en cola.
    if (!enFin && !modal.hidden && pos >= 0) {
     const pfEv = window.pfEvento || function () { (window.pfCola = window.pfCola || []).push([].slice.call(arguments)); };
     const clave = (pasos[paso].querySelector('input') || {}).name || '';
-    pfEv('pregunta', pos + 1, clave);
+    pfEv('pregunta', esDecl && nDecl ? nDecl : pos + 1, clave); // si llegó a la casilla por un corte, cuenta como la pregunta que sigue a la última que respondió
     if (pos >= 1) pfEv('empezo');
    }
-   barra.style.width = (enFin ? 100 : Math.round(pos / vis.length * 100)) + '%';
+   barra.style.width = (enFin ? 100 : esDecl ? 96 : Math.round(pos / vis.length * 100)) + '%';
    bAtras.disabled = paso === 0;
    bSig.hidden = enFin;
    if (!enFin) { bSig.textContent = sigDe(paso) === TOTAL ? 'Ver mi resultado' : 'Siguiente'; bSig.disabled = !respondido(paso); }
@@ -1886,7 +1892,11 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   cuerpo.addEventListener('scroll', verMas, { passive: true });
   addEventListener('resize', verMas);
   mas.addEventListener('click', () => { env.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-  const ir = i => { paso = Math.max(0, Math.min(TOTAL, i)); pintar(); };
+  const ir = i => {
+   paso = Math.max(0, Math.min(TOTAL, i));
+   if (paso === TOTAL && !acepto() && DECL >= 0) paso = DECL; // DECLARACION_V2: sin la casilla marcada no se ve el resultado
+   pintar();
+  };
   const enfocar = () => {
    const el = paso === TOTAL ? cuerpo : (pasos[paso].querySelector('input:checked') || pasos[paso].querySelector('input'));
    if (el) el.focus({ preventScroll: true });
@@ -1894,12 +1904,16 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const siguiente = () => {
    if (paso < TOTAL && !respondido(paso)) return;
    const res = calc(read());
-   if (res && res.stop) { antes = paso; ir(TOTAL); } // corte: va directo al resultado
-   else { const j = sigDe(paso); if (j === TOTAL) antes = paso; ir(j); }
+   if (res && res.stop && paso !== DECL) { // corte: va directo al resultado, pasando antes por la casilla
+    antes = paso;
+    if (!acepto()) { antesDecl = paso; nDecl = visibles().indexOf(paso) + 2; }
+    ir(TOTAL);
+   }
+   else { const j = sigDe(paso); if (j === TOTAL) antes = paso; if (j === DECL) { antesDecl = null; nDecl = 0; } ir(j); }
    enfocar();
   };
   bSig.addEventListener('click', siguiente);
-  bAtras.addEventListener('click', () => { ir(paso === TOTAL ? antes : antDe(paso)); enfocar(); });
+  bAtras.addEventListener('click', () => { ir(paso === TOTAL ? antes : paso === DECL && antesDecl != null ? antesDecl : antDe(paso)); enfocar(); });
   qz.querySelector('.prueba').addEventListener('change', e => {
    const t = e.target;
    if (paso < TOTAL) bSig.disabled = !respondido(paso);
