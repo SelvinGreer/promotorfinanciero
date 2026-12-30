@@ -931,6 +931,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const PROD = [['com','Préstamo comercial'],['lin','Línea de crédito'],['tar','Tarjeta de crédito'],['hip','Préstamo con garantía de tu propiedad'],['ind','Crédito para independientes'],['int','Interino de construcción']];
   // TERMINOS_V1 (Selvin, 28 dic): bloque de aceptación con firma en el informe completo. BORRADOR: lo revisa su abogada.
   // Condiciones del contrato vigente de Promotor Financiero (Selvin, 16 y 28 dic).
+  const TITULO_INFORME = 'EVALUACIÓN Y CONTRATO DE GESTIÓN FINANCIERA'; // título del informe completo (Selvin, 30 dic)
   const TERMINOS_REVISADO = true; // en true se quita la línea "pendiente de revisión legal" (Selvin, 28 dic: "quitarlo por ahora"; revisión de su abogada sigue pendiente)
   const TERMINOS_INTRO = 'Al firmar, aceptas los servicios de Promotor Financiero y estos términos:';
   const TERMINOS = [
@@ -1185,7 +1186,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const nSp = SP.filter(([k]) => a.extra.includes(k)).length;
    const apcC = (LB.apc[a.apc] || ['y'])[0];
    let h = '<div class="pf-top">EVALUACIÓN FINANCIERA</div><div class="pf-brand"><b>PROMOTOR FINANCIERO</b><span>Evaluación financiera · ' + fecha + '</span></div>';
-   h += '<h1>EVALUACIÓN FINANCIERA Y ACUERDO DE SERVICIO</h1><p class="sm">Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.</p>';
+   h += '<h1>' + TITULO_INFORME + '</h1><p class="sm">Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.</p>';
    { const q = recuadroDe(a, res), B = { si: '3px solid #1d2229', poco: '2.5px dashed #1d2229', no: '2px dotted #1d2229' }[q.st], IC = { si: '✓', poco: '!', no: '✕' }[q.st], AC = { si: '#2e9b5a', poco: '#e0a11b', no: '#c8121a' }[q.st];
     h += '<div style="border:' + B + ';border-left:10px solid ' + AC + ';border-radius:8px;background:#f3f1ec;padding:12px 18px;margin:12px 0 4px;break-inside:avoid">' + (c.emp ? '<div style="font-size:11px">Negocio: <b>' + esc(c.emp) + '</b></div>' : '') + (c.nombre ? '<div style="font-size:11px">' + (c.emp ? 'Representante' : 'Cliente') + ': <b>' + esc(c.nombre) + '</b></div>' : '') + '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div><div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:4px">' + q.lb + '</div><div style="font-size:18px;font-weight:700;margin:2px 0">' + esc(q.n) + '</div>' + (q.g != null ? '<div style="font-size:13px;margin-top:4px">Con garantía de su propiedad: <b>' + q.g + '%</b></div>' : '') + '</div><div style="text-align:right"><div style="font-size:54px;font-weight:800;line-height:1;color:#1d2229">' + q.v + '%</div><div style="font-size:14px;font-weight:700;margin-top:4px"><span style="display:inline-block;width:20px;height:20px;line-height:18px;text-align:center;border:1.5px solid #1d2229;border-radius:50%;margin-right:6px;font-size:12px">' + IC + '</span>' + q.e + '</div></div></div></div>' + (q.g != null ? '<p class="sm">' + AVISO_GARANTIA + '</p>' : ''); }
    const enc = [['Cliente', nom]];
@@ -1301,7 +1302,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    y += 30;
    doc.setFontSize(8.5); color('ink'); doc.text('PROMOTOR FINANCIERO', M, y);
    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); color('mut'); doc.text((corto ? 'Resumen' : 'Evaluación financiera') + ' · ' + fecha, W - M, y, { align: 'right' });
-   y += 22; doc.setFont('helvetica', 'bold'); doc.setFontSize(19); color('ink'); doc.text(corto ? 'Resumen de tu evaluación' : 'EVALUACIÓN FINANCIERA Y ACUERDO DE SERVICIO', M, y); // título en mayúsculas (Selvin, 30 dic) y += 4;
+   y += 22; doc.setFont('helvetica', 'bold'); color('ink'); { const tit = corto ? 'Resumen de tu evaluación' : TITULO_INFORME; let fs = 19; doc.setFontSize(fs); while (fs > 13 && doc.getTextWidth(tit) > CW) doc.setFontSize(fs -= 0.5); doc.text(tit, M, y); } // título en mayúsculas; la letra se achica sola si no cabe en una línea (Selvin, 30 dic) y += 4;
    rico([{ t: 'Hecho con las respuestas de la prueba en línea, como trabajo previo a tu evaluación. Nadie las ha revisado todavía.' }], 8, { c: 'mut' });
    { // RECUADRO_PCT_V1: porcentaje grande con su estado; se distingue por palabra, ícono y borde (se lee en blanco y negro)
     const q = recuadroDe(a, res), bh = 80 + (c.nombre ? 12 : 0) + (c.emp ? 14 : 0), top = y + 6, x0 = M + 22;
