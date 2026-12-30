@@ -935,7 +935,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   const TERMINOS_INTRO = 'Al firmar, aceptas los servicios de Promotor Financiero y estos términos:';
   const TERMINOS = [
    'Aceptas contratar a Promotor Financiero para evaluar tu perfil y gestionar tu solicitud de financiamiento ante bancos y otras entidades financieras, con base en esta evaluación y bajo las condiciones que siguen.',
-   'Si se aprueba un financiamiento gestionado por Promotor Financiero, pagas una comisión por cada producto obtenido: 5% del monto desembolsado en hipotecas; 10% del monto desembolsado en préstamos comerciales, también con garantía de propiedad, y en crédito para independientes; 10% del límite aprobado en tarjetas de crédito; y 10% del monto aprobado en líneas de crédito. Otros productos, según acuerdo.',
+   'Si se aprueba un financiamiento gestionado por Promotor Financiero, pagas una comisión por cada producto obtenido: 5% en hipotecas y 10% en préstamos comerciales (también con garantía de propiedad), crédito para independientes, tarjetas y líneas de crédito, sobre el monto desembolsado o, en tarjetas y líneas, sobre el monto aprobado. Otros productos, según acuerdo.', // resumido (Selvin, 30 dic)
    'La comisión se paga dentro de los 3 días hábiles siguientes al desembolso, formalización o activación de cada producto. Promotor Financiero no cobra comisión por adelantado.',
    'Productos complementarios: si por esta gestión el banco te aprueba u ofrece productos adicionales, como una tarjeta de crédito, una línea de crédito o un sobregiro, también pagas su comisión. Promotor Financiero puede reducirla o exonerarla a su criterio.',
    'Protección de gestión: si obtienes la aprobación o el desembolso con entidades gestionadas o presentadas por Promotor Financiero dentro de los 12 meses siguientes a la firma, la comisión sigue siendo válida y exigible.',
@@ -1221,10 +1221,10 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const fl = res.stop ? [[1, res.stop.replace('Hoy no aplica: p', 'P')]] : res.falta.map((x, i) => [i + 1, esc(x.t)]);
    h += '<h2>6. Qué te falta</h2>' + (fl.length ? tabla(['#','Qué arreglar'], fl, 'c1') : '<p>No te falta nada de lo que preguntamos. El siguiente paso es tu evaluación.</p>');
    h += '<h2>7. Tu plan de 90 días</h2>' + tabla(['Mes','Qué hacer','Qué mejora'], planDe(a, res), 'c5');
-   h += '<h2>8. Términos y aceptación</h2><p>' + TERMINOS_INTRO + '</p><ol>' + TERMINOS.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
+   h += '<h2>8. Términos y aceptación</h2><p style="font-size:7.5pt;line-height:1.35;text-align:justify">' + TERMINOS_INTRO + ' ' + TERMINOS.map((t, i) => '<b>' + (i + 1) + '.</b> ' + t).join(' ') + '</p>' + // TERMINOS_CORRIDO (30 dic)
     '<table class="firmas" style="margin-top:18px"><tbody>' + FIRMAS.map(f => '<tr>' + f.map(x => '<td style="padding:22px 12px 4px 0;width:50%">' + x + ': <span style="display:inline-block;width:60%;border-bottom:1px solid #555">' + (esc(firmaValor(x, c)) || '&nbsp;') + '</span></td>').join('') + '</tr>').join('') + '</tbody></table>' +
     (TERMINOS_REVISADO ? '' : '<p class="sm">Texto pendiente de revisión legal.</p>');
-   h += '<h2>Aviso</h2><p class="sm">Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
+   h += '<p class="sm" style="margin-top:10px"><b>Aviso:</b> Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.</p>';
    h += '<div style="margin:34px 0 0 auto;width:45%;border-top:1px solid #555;padding-top:3px;font-size:8pt;color:#5b626c">Por Promotor Financiero</div>'; // firma de Selvin, arriba del pie (28 dic)
    h += '<div class="pf-foot"><span>promotorfinanciero.com · Panamá, Obarrio, Atrium Tower</span><span>Evaluación financiera y acuerdo de servicio</span></div>';
    return h;
@@ -1240,7 +1240,8 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    if (!(window.jspdf && window.jspdf.jsPDF)) await cargarJs(JSPDF_URL);
    if (!window.jspdf.jsPDF.API.autoTable) await cargarJs(AUTOTABLE_URL);
   };
-  const informeDoc = (a, res, c, corto) => { // RESUMEN_GRATIS_V1: corto = resumen gratis de 1 hoja para quien no llega al 60%
+  // AJUSTE_DOS_HOJAS (30 dic): si el informe completo no cabe en 2 hojas, se vuelve a dibujar un poco más compacto (nivel 1 a 4)
+  const informeDocNivel = (a, res, c, corto, nv) => { // RESUMEN_GRATIS_V1: corto = resumen gratis de 1 hoja para quien no llega al 60%
    const { jsPDF } = window.jspdf;
    const doc = new jsPDF({ unit: 'pt', format: 'legal', orientation: 'portrait' });
    const W = 612, H = 1008, M = 34, CW = W - M * 2, BOT = H - 40;
@@ -1252,6 +1253,7 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const SP = [['ofi','Oficina o local del negocio'],['mail','Correo con el dominio del negocio'],['tel','Teléfono del negocio'],['web','Página web del negocio']];
    const nSp = SP.filter(([k]) => a.extra.includes(k)).length;
    const lb = (k, v) => { const x = (LB[k] || {})[v]; return x ? { t: x[1], d: x[0] } : { t: 'Sin respuesta' }; };
+   const PAD = 2.6 - nv * 0.45; // relleno de las celdas: más chico en los niveles compactos
    let y = M;
    const color = (k, f) => (f ? doc.setFillColor : doc.setTextColor).apply(doc, K[k]);
    const salto = need => { if (y + need > BOT) { doc.addPage(); y = M; } };
@@ -1279,15 +1281,15 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
     });
     y += opt.after == null ? 3 : opt.after;
    };
-   const h2 = (t, need) => { salto(need || 60); y += 9; doc.setFont('helvetica', 'bold'); doc.setFontSize(11); color('red'); doc.text(t, M, y + 9); y += 15; };
+   const h2 = (t, need) => { salto(need || 60); y += 9 - nv * 1.5; doc.setFont('helvetica', 'bold'); doc.setFontSize(11); color('red'); doc.text(t, M, y + 9); y += 15 - nv * 0.5; };
    const tabla = (head, body, cols, extra) => {
     doc.autoTable(Object.assign({
      startY: y, head: [head], body, margin: { left: M, right: M, top: M, bottom: H - BOT }, theme: 'grid',
-     styles: { font: 'helvetica', fontSize: 8.3, cellPadding: { top: 2.6, bottom: 2.6, left: 5, right: 5 }, textColor: K.ink, lineColor: K.ln, lineWidth: 0.5, valign: 'middle', overflow: 'linebreak' },
+     styles: { font: 'helvetica', fontSize: 8.3 - nv * 0.15, cellPadding: { top: PAD, bottom: PAD, left: 5, right: 5 }, textColor: K.ink, lineColor: K.ln, lineWidth: 0.5, valign: 'middle', overflow: 'linebreak' },
      headStyles: { fillColor: K.ink, textColor: [255, 255, 255], fontStyle: 'bold' },
      alternateRowStyles: { fillColor: K.z },
      columnStyles: cols || {}, rowPageBreak: 'avoid',
-     didParseCell: d => { const v = d.cell.raw; if (v && typeof v === 'object' && !Array.isArray(v) && 'd' in v && v.d) d.cell.styles.cellPadding = { top: 2.6, bottom: 2.6, left: 15, right: 5 }; if (v && typeof v === 'object' && v.b) d.cell.styles.fontStyle = 'bold'; },
+     didParseCell: d => { const v = d.cell.raw; if (v && typeof v === 'object' && !Array.isArray(v) && 'd' in v && v.d) d.cell.styles.cellPadding = { top: PAD, bottom: PAD, left: 15, right: 5 }; if (v && typeof v === 'object' && v.b) d.cell.styles.fontStyle = 'bold'; },
      didDrawCell: d => { if (d.section !== 'body') return; const v = d.cell.raw; if (v && typeof v === 'object' && v.d) { color(v.d, true); doc.circle(d.cell.x + 8.5, d.cell.y + d.cell.height / 2, 2.9, 'F'); } if (v && typeof v === 'object' && v.bar != null) { const bw = d.cell.width - 12, bx = d.cell.x + 6, by = d.cell.y + d.cell.height / 2 - 2.5; color('bar', true); doc.roundedRect(bx, by, bw, 5, 2.5, 2.5, 'F'); if (v.bar > 0) { color(v.bc, true); doc.roundedRect(bx, by, Math.max(5, bw * v.bar / 100), 5, 2.5, 2.5, 'F'); } } }
     }, extra || {}));
     y = doc.lastAutoTable.finalY + 2;
@@ -1400,12 +1402,12 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    tabla(['Mes', 'Qué hacer', 'Qué mejora'], planDe(a, res), { 0: { cellWidth: 46 }, 2: { cellWidth: CW * 0.32 } });
    // 8. términos y aceptación (TERMINOS_V1): reemplaza las preguntas frecuentes y el siguiente paso, que ya están en la web y en el resumen del cliente
    h2('8. Términos y aceptación', 320);
-   rico([{ t: TERMINOS_INTRO }], 7.6, { after: 1 });
-   TERMINOS.forEach((t, i) => rico([{ t: (i + 1) + '. ', b: true }, { t }], 7.2, { after: 0 })); // letra chica para que quepa en dos hojas (Selvin, 28 dic)
+   // TERMINOS_CORRIDO (Selvin, 30 dic): la introducción y los 14 puntos en un solo párrafo corrido, para que todo quepa en dos hojas
+   rico([{ t: TERMINOS_INTRO + ' ' }].concat(...TERMINOS.map((t, i) => [{ t: (i + 1) + '. ', b: true }, { t: t + ' ' }])), 7.2, { after: 0 });
    salto(FIRMAS.length * 34 + 30);
-   y += 16; // más aire entre los términos y las firmas (Selvin, 28 dic)
+   y += 16 - nv * 2; // más aire entre los términos y las firmas (Selvin, 28 dic)
    FIRMAS.forEach(fila => {
-    y += 24;
+    y += 24 - nv * 2;
     fila.forEach((lab, j) => {
      const x0 = M + j * (CW / 2 + 6), w = CW / 2 - 12;
      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); color('mut');
@@ -1418,8 +1420,9 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    y += 4;
    if (!TERMINOS_REVISADO) rico([{ t: 'Texto pendiente de revisión legal.' }], 7, { c: 'mut' });
    // PREPARA_NEGOCIO: la recomendación ya no va en el informe completo (Selvin, 28 dic); sigue en el correo a info@
-   h2('Aviso');
-   rico([{ t: 'Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
+   // AVISO_EN_LINEA (30 dic): el aviso va como párrafo con "Aviso:" en negrita, sin título aparte, para ahorrar espacio
+   y += 6;
+   rico([{ t: 'Aviso: ', b: true }, { t: 'Esta evaluación financiera se hizo con las respuestas que diste en la prueba en línea. No es una aprobación ni una oferta de ningún banco: cada entidad decide con sus propios criterios. Los porcentajes son orientativos.' }], 8, { c: 'mut' });
    // firma de Promotor Financiero (Selvin, 28 dic): una línea en el espacio de arriba del pie de la última hoja
    if (y > H - 78) { doc.addPage(); y = M; }
    { const x0 = M + CW / 2 + 6, w = CW / 2 - 12, ly = H - 50;
@@ -1433,6 +1436,12 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
     doc.text('promotorfinanciero.com · Panamá, Obarrio, Atrium Tower', M, H - 19);
     doc.text('Evaluación financiera y acuerdo de servicio · Hoja ' + i + ' de ' + n, W - M, H - 19, { align: 'right' });
    }
+   return doc;
+  };
+  const informeDoc = (a, res, c, corto) => {
+   const meta = corto ? 1 : 2;
+   let doc;
+   for (let nv = 0; nv <= 4; nv++) { doc = informeDocNivel(a, res, c, corto, nv); if (doc.getNumberOfPages() <= meta) break; }
    return doc;
   };
   // Lo mismo en texto, para el correo
@@ -1557,7 +1566,14 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
   // Vacío = apagado. Selvin pega aquí la URL de su aplicación web de Apps Script.
   const CORREO_SEGUIMIENTO_URL = 'https://script.google.com/macros/s/AKfycbxYEVyCyFhxwpnCRgjvw2QF8ES_miJHN5CfcneJfyeWLB2jrRFoxF9GovctnJv0Uoau/exec'; // proyecto propio de correos (info@), no el de Documentos
   let seguimientoEnviado = false;
-  const seguimientoDe = (a, res) => {
+  const seguimientoDe = (a, res, agendo) => {
+   // CORREO_AGENDA_V1 (Selvin, 30 dic): quien puede agendar (60% o más, o por la garantía) recibe el correo 3 con el enlace para agendar,
+   // por si cerró el calendario sin terminar. Se manda al enviar resultados o al tocar Agendar.
+   if (puedeAgendar(a, res)) {
+    const g = porGarantia(a, res), k = g ? 'hip' : (PROD.find(([x]) => x === a.busca) ? a.busca : PROD.map(([x]) => x).filter(x => res.r[x] != null).sort((x, z) => res.r[z] - res.r[x])[0]);
+    return { tipo: 3, pct: g ? res.r.hip : pctBusca(a, res), producto: ((PROD.find(([x]) => x === k) || [])[1]) || '' };
+   }
+   if (agendo) return null;
    const pct = res.stop ? 0 : pctBusca(a, res);
    if (pct >= AGENDA_MIN) return null;
    const ventasMal = !!(MONTO_MED[a.monto] && VENTAS[a.ing]) && !facturaVerde(a);
@@ -1570,14 +1586,14 @@ html.tv{scroll-behavior:auto;scroll-padding-top:0}
    const pasos = res.stop ? planDe(a, res).slice(0, 2).map(m => m[1]) : fx.slice(0, 3).map(x => x.hacer);
    return { tipo: 2, motivo: a.apc === 'a' ? 'apc' : ventasMal ? 'ventas' : 'otro', falta, pasos };
   };
-  const enviarSeguimiento = (a, res, c) => {
+  const enviarSeguimiento = (a, res, c, agendo) => {
    if (!CORREO_SEGUIMIENTO_URL || seguimientoEnviado || !a.acepto || !c.mail) return;
-   const s = seguimientoDe(a, res); if (!s) return;
+   const s = seguimientoDe(a, res, agendo); if (!s) return;
    seguimientoEnviado = true;
    try { fetch(CORREO_SEGUIMIENTO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ nombre: c.nombre, email: c.mail, declara: DECLARA_TXT }, s)) }); } catch (e) {}
   };
   const enviarW3 = async (a, res, c, agendo, descargo) => {
-   if (!agendo) enviarSeguimiento(a, res, c);
+   enviarSeguimiento(a, res, c, agendo);
    const fd = new FormData();
    fd.append('access_key', WEB3_KEY);
    const tel = c.wa.replace(/[^\d+]/g, '');
